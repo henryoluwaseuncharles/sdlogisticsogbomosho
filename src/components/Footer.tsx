@@ -5,9 +5,9 @@ const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div>
             <h4 className="font-heading text-lg font-bold text-background mb-4">
-              dash<span className="text-primary">bite</span>
+              SD<span className="text-primary"> Logistics</span>
             </h4>
-            <p className="text-sm">Delivering happiness to your doorstep, one meal at a time.</p>
+            <p className="text-sm">Delivering food & packages anywhere in Ogbomosho — fast and reliable.</p>
           </div>
           <div>
             <h5 className="font-semibold text-background text-sm mb-3">Company</h5>
@@ -34,7 +34,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-10 pt-6 border-t border-background/10 text-center text-xs text-background/40">
-          © 2026 dashbite. All rights reserved.
+          © 2026 SD Logistics. All rights reserved.
         </div>
       </div>
     </footer>

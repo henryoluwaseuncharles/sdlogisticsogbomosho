@@ -12,10 +12,10 @@ const CTA = () => {
           viewport={{ once: true }}
         >
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground">
-            Hungry? We've got you.
+            Need it delivered? We've got you.
           </h2>
           <p className="mt-3 text-primary-foreground/70 max-w-md mx-auto">
-            Join thousands of happy customers getting their favorite meals delivered every day.
+            Join customers across Ogbomosho getting food & packages delivered daily with SD Logistics.
           </p>
           <Button
             size="lg"

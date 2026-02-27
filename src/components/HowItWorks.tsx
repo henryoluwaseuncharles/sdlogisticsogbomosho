@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { MapPin, Store, Bike as BikeIcon } from "lucide-react";
 
 const steps = [
-  { icon: MapPin, title: "Set your location", desc: "Enter your address and we'll show you what's nearby." },
-  { icon: Store, title: "Choose a restaurant", desc: "Browse menus, read reviews, and pick your favorites." },
-  { icon: BikeIcon, title: "Fast delivery", desc: "Track your order in real-time right to your door." },
+  { icon: MapPin, title: "Set your location", desc: "Enter your address anywhere in Ogbomosho." },
+  { icon: Store, title: "Pick a vendor", desc: "Browse menus from vendors like Item7go, Chicken Republic & more." },
+  { icon: BikeIcon, title: "We deliver", desc: "SD Logistics riders bring it straight to your door — fast." },
 ];
 
 const HowItWorks = () => {

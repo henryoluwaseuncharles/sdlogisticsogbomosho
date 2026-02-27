@@ -10,7 +10,7 @@ const Restaurants = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-end justify-between">
           <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
-            Popular near you
+            Our vendors in Ogbomosho
           </h2>
           <button className="text-sm font-semibold text-primary hover:underline">See all</button>
         </div>
