@@ -10,12 +10,12 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
         <Link to="/" className="font-heading text-2xl font-bold text-primary">
-          dash<span className="text-foreground">bite</span>
+          SD<span className="text-foreground"> Logistics</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-1 text-sm text-muted-foreground bg-muted rounded-full px-4 py-2">
           <MapPin className="w-4 h-4 text-primary" />
-          <span>Enter your address</span>
+          <span>Deliver to Ogbomosho</span>
         </div>
 
         <div className="flex items-center gap-3">

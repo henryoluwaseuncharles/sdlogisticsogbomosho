@@ -2,12 +2,12 @@ import { motion } from "framer-motion";
 import { Pizza, Salad, Beef, Coffee, IceCreamCone, Sandwich } from "lucide-react";
 
 const categories = [
-  { icon: Pizza, label: "Pizza", color: "bg-red-100 text-red-600" },
-  { icon: Beef, label: "Burgers", color: "bg-amber-100 text-amber-700" },
+  { icon: Pizza, label: "Local Food", color: "bg-red-100 text-red-600" },
+  { icon: Beef, label: "Grills", color: "bg-amber-100 text-amber-700" },
   { icon: Salad, label: "Healthy", color: "bg-green-100 text-green-600" },
-  { icon: Coffee, label: "Coffee", color: "bg-orange-100 text-orange-700" },
-  { icon: IceCreamCone, label: "Desserts", color: "bg-pink-100 text-pink-600" },
-  { icon: Sandwich, label: "Subs", color: "bg-sky-100 text-sky-600" },
+  { icon: Coffee, label: "Drinks", color: "bg-orange-100 text-orange-700" },
+  { icon: IceCreamCone, label: "Snacks", color: "bg-pink-100 text-pink-600" },
+  { icon: Sandwich, label: "Packages", color: "bg-sky-100 text-sky-600" },
 ];
 
 const Categories = () => {
