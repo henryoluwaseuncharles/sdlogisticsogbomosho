@@ -1,13 +1,17 @@
 import { MapPin, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
 
 const Navbar = () => {
+  const { totalItems } = useCart();
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <a href="/" className="font-heading text-2xl font-bold text-primary">
+        <Link to="/" className="font-heading text-2xl font-bold text-primary">
           dash<span className="text-foreground">bite</span>
-        </a>
+        </Link>
 
         <div className="hidden md:flex items-center gap-1 text-sm text-muted-foreground bg-muted rounded-full px-4 py-2">
           <MapPin className="w-4 h-4 text-primary" />
@@ -18,9 +22,14 @@ const Navbar = () => {
           <Button variant="ghost" size="sm" className="font-medium">
             Sign in
           </Button>
-          <Button size="sm" className="gap-2 rounded-full">
+          <Button size="sm" className="gap-2 rounded-full relative">
             <ShoppingBag className="w-4 h-4" />
             <span className="hidden sm:inline">Cart</span>
+            {totalItems > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center">
+                {totalItems}
+              </span>
+            )}
           </Button>
         </div>
       </div>
