@@ -1,0 +1,41 @@
+import { motion } from "framer-motion";
+import { Pizza, Salad, Beef, Coffee, IceCreamCone, Sandwich } from "lucide-react";
+
+const categories = [
+  { icon: Pizza, label: "Pizza", color: "bg-red-100 text-red-600" },
+  { icon: Beef, label: "Burgers", color: "bg-amber-100 text-amber-700" },
+  { icon: Salad, label: "Healthy", color: "bg-green-100 text-green-600" },
+  { icon: Coffee, label: "Coffee", color: "bg-orange-100 text-orange-700" },
+  { icon: IceCreamCone, label: "Desserts", color: "bg-pink-100 text-pink-600" },
+  { icon: Sandwich, label: "Subs", color: "bg-sky-100 text-sky-600" },
+];
+
+const Categories = () => {
+  return (
+    <section className="py-16 container mx-auto px-4">
+      <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+        What are you craving?
+      </h2>
+      <div className="mt-8 grid grid-cols-3 md:grid-cols-6 gap-4">
+        {categories.map((cat, i) => (
+          <motion.button
+            key={cat.label}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.07 }}
+            whileHover={{ y: -4 }}
+            className="flex flex-col items-center gap-3 p-5 rounded-2xl bg-card border border-border hover:shadow-lg transition-shadow cursor-pointer"
+          >
+            <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${cat.color}`}>
+              <cat.icon className="w-7 h-7" />
+            </div>
+            <span className="text-sm font-semibold text-foreground">{cat.label}</span>
+          </motion.button>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Categories;
