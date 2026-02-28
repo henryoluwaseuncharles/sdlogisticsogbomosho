@@ -3,20 +3,31 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import MobileCartDrawer from "@/components/MobileCartDrawer";
+import { getStoreStatus } from "@/lib/storeHours";
+import { useEffect, useState } from "react";
 
 const Navbar = () => {
   const { totalItems } = useCart();
+  const [status, setStatus] = useState(getStoreStatus());
+
+  useEffect(() => {
+    const interval = setInterval(() => setStatus(getStoreStatus()), 60000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <Link to="/" className="font-heading text-2xl font-bold text-primary">
+        <Link to="/" className="font-heading text-2xl font-bold text-primary flex items-center gap-2">
           SD<span className="text-foreground"> Logistics</span>
+          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${status.isOpen ? "bg-green-500/15 text-green-600" : "bg-destructive/15 text-destructive"}`}>
+            {status.isOpen ? "Open" : "Closed"}
+          </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-1 text-sm text-muted-foreground bg-muted rounded-full px-4 py-2">
           <MapPin className="w-4 h-4 text-primary" />
-          <span>Deliver to Ogbomosho</span>
+          <span>{status.label}</span>
         </div>
 
         <div className="flex items-center gap-3">
