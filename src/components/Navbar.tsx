@@ -2,6 +2,7 @@ import { MapPin, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
+import MobileCartDrawer from "@/components/MobileCartDrawer";
 
 const Navbar = () => {
   const { totalItems } = useCart();
@@ -22,15 +23,18 @@ const Navbar = () => {
           <Button variant="ghost" size="sm" className="font-medium">
             Sign in
           </Button>
-          <Button size="sm" className="gap-2 rounded-full relative">
+          {/* Desktop cart button */}
+          <Button size="sm" className="gap-2 rounded-full relative hidden lg:inline-flex">
             <ShoppingBag className="w-4 h-4" />
-            <span className="hidden sm:inline">Cart</span>
+            <span>Cart</span>
             {totalItems > 0 && (
               <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center">
                 {totalItems}
               </span>
             )}
           </Button>
+          {/* Mobile cart drawer */}
+          <MobileCartDrawer />
         </div>
       </div>
     </nav>
