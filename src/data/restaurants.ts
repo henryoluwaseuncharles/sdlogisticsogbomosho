@@ -1,5 +1,6 @@
 import waWewoImg from "@/assets/wa-wewo.jpg";
 import danjumaBakeryImg from "@/assets/danjuma-bakery.jpg";
+import item7goImg from "@/assets/item7go.jpg";
 
 export interface MenuItem {
   id: string;
@@ -28,20 +29,30 @@ export const restaurants: Restaurant[] = [
   {
     id: "item7go",
     name: "Item7go",
-    cuisine: "Fast Food",
+    cuisine: "Party Rice & Shawarma",
     rating: 4.8,
     time: "15-25",
     fee: "Free",
     tag: "Popular",
-    img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&h=400&fit=crop",
-    description: "Quick bites and affordable meals loved across Ogbomosho. From rice combos to wraps — always fresh.",
+    img: item7goImg,
+    description: "Party rice, shawarma, and more — so good! Ogbomosho's go-to spot for delicious plates.",
     menu: [
-      { id: "i7-1", name: "Jollof Rice & Chicken", description: "Smoky party-style jollof with grilled chicken", price: 2500, category: "Rice", popular: true, image: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=300&h=200&fit=crop" },
-      { id: "i7-2", name: "Fried Rice & Beef", description: "Veggie fried rice with peppered beef", price: 2500, category: "Rice", image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=300&h=200&fit=crop" },
-      { id: "i7-3", name: "Chicken Burger", description: "Crispy chicken patty, lettuce, mayo", price: 1800, category: "Burgers", popular: true },
-      { id: "i7-4", name: "Beef Shawarma", description: "Spiced beef, veggies, garlic sauce in wrap", price: 2000, category: "Wraps" },
-      { id: "i7-5", name: "Meat Pie", description: "Flaky pastry with seasoned minced meat", price: 800, category: "Snacks" },
-      { id: "i7-6", name: "Doughnut (3pc)", description: "Soft sugar-coated doughnuts", price: 600, category: "Snacks" },
+      // Plates
+      { id: "i7-1", name: "A Plate with Chicken", description: "Rice plate served with chicken", price: 3000, category: "Plates", popular: true },
+      { id: "i7-2", name: "A Plate with Beef", description: "Rice plate served with beef", price: 2000, category: "Plates", popular: true },
+      { id: "i7-3", name: "A Plate with Fish", description: "Rice plate served with fish", price: 2800, category: "Plates" },
+      { id: "i7-4", name: "A Plate with Croaker Fish", description: "Rice plate served with croaker fish", price: 3800, category: "Plates" },
+      // Extras
+      { id: "i7-5", name: "Extra Chicken", description: "Additional chicken portion", price: 1500, category: "Extras" },
+      { id: "i7-6", name: "Extra Rice", description: "Additional rice portion", price: 700, category: "Extras" },
+      { id: "i7-7", name: "Extra Plantain", description: "Additional fried plantain", price: 300, category: "Extras" },
+      { id: "i7-8", name: "Extra Fish", description: "Additional fish portion", price: 1000, category: "Extras" },
+      { id: "i7-9", name: "Croaker Fish", description: "Extra croaker fish portion", price: 2000, category: "Extras" },
+      { id: "i7-10", name: "Extra Beef", description: "Additional beef portion", price: 200, category: "Extras" },
+      // Shawarma & Desserts
+      { id: "i7-11", name: "Beef Shawarma", description: "Spiced beef shawarma wrap", price: 2800, category: "Shawarma", popular: true },
+      { id: "i7-12", name: "Chicken Shawarma", description: "Chicken shawarma wrap", price: 3000, category: "Shawarma" },
+      { id: "i7-13", name: "Coleslaw", description: "Fresh coleslaw side", price: 500, category: "Sides" },
     ],
   },
   {
