@@ -1,12 +1,15 @@
-import { ShoppingBag, Trash2 } from "lucide-react";
+import { ShoppingBag, Trash2, ChevronDown, ChevronUp, Bike } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import CheckoutDialog from "@/components/CheckoutDialog";
+import { restaurants } from "@/data/restaurants";
+import { Link } from "react-router-dom";
 
 const CartSidebar = () => {
   const { items, totalItems, totalPrice, clearCart } = useCart();
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutRestaurantId, setCheckoutRestaurantId] = useState<string | null>(null);
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
   if (items.length === 0) {
     return (
@@ -18,49 +21,102 @@ const CartSidebar = () => {
     );
   }
 
+  // Group items by restaurant
+  const grouped = items.reduce((acc, item) => {
+    if (!acc[item.restaurantId]) acc[item.restaurantId] = [];
+    acc[item.restaurantId].push(item);
+    return acc;
+  }, {} as Record<string, typeof items>);
+
+  const toggleGroup = (id: string) => {
+    setCollapsedGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const checkoutItems = checkoutRestaurantId ? grouped[checkoutRestaurantId] || [] : [];
+  const checkoutRestaurant = checkoutRestaurantId
+    ? restaurants.find((r) => r.id === checkoutRestaurantId)
+    : null;
+
   return (
     <>
-      <div className="bg-card border border-border rounded-2xl p-5">
-        <div className="flex items-center justify-between mb-4">
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
           <h3 className="font-heading font-bold text-foreground">Your order ({totalItems})</h3>
-          <button onClick={clearCart} className="text-muted-foreground hover:text-destructive transition-colors">
-            <Trash2 className="w-4 h-4" />
+          <button onClick={clearCart} className="text-xs text-muted-foreground hover:text-destructive transition-colors">
+            Clear Cart
           </button>
         </div>
 
-        <div className="space-y-3 max-h-72 overflow-y-auto">
-          {items.map((item) => (
-            <div key={item.id} className="flex items-center justify-between text-sm">
-              <div className="flex-1 min-w-0">
-                <p className="font-medium text-foreground truncate">{item.name}</p>
-                <p className="text-xs text-muted-foreground">₦{item.price.toLocaleString()} × {item.quantity}</p>
+        {Object.entries(grouped).map(([restaurantId, groupItems]) => {
+          const restaurant = restaurants.find((r) => r.id === restaurantId);
+          const groupTotal = groupItems.reduce((s, i) => s + i.price * i.quantity, 0);
+          const itemCount = groupItems.reduce((s, i) => s + i.quantity, 0);
+          const isCollapsed = collapsedGroups[restaurantId];
+
+          return (
+            <div key={restaurantId} className="bg-card border border-border rounded-2xl overflow-hidden">
+              {/* Vendor header */}
+              <div className="p-4 flex items-center justify-between">
+                <Link to={`/restaurant/${restaurantId}`} className="flex-1 min-w-0">
+                  <h4 className="font-heading font-bold text-foreground text-sm truncate hover:text-primary transition-colors">
+                    {restaurant?.name || restaurantId}
+                  </h4>
+                  <p className="text-xs text-muted-foreground">
+                    {itemCount} {itemCount === 1 ? "Item" : "Items"} · ₦{groupTotal.toLocaleString()}
+                  </p>
+                </Link>
+                <button
+                  onClick={() => toggleGroup(restaurantId)}
+                  className="text-xs text-primary flex items-center gap-1 shrink-0"
+                >
+                  {isCollapsed ? "View" : "Hide"}
+                  {isCollapsed ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
+                </button>
               </div>
-              <span className="font-bold text-foreground ml-3">₦{(item.price * item.quantity).toLocaleString()}</span>
+
+              {!isCollapsed && (
+                <div className="px-4 pb-4 space-y-3">
+                  <div className="border-t border-border pt-3 space-y-2">
+                    {groupItems.map((item) => (
+                      <div key={item.id} className="flex items-center justify-between text-sm">
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-foreground truncate">{item.name}</p>
+                          <p className="text-xs text-muted-foreground">₦{item.price.toLocaleString()} × {item.quantity}</p>
+                        </div>
+                        <span className="font-bold text-foreground ml-3">₦{(item.price * item.quantity).toLocaleString()}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Delivery fee */}
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Bike className="w-3.5 h-3.5" />
+                    <span>Delivery: </span>
+                    {restaurant?.fee === "Free" ? (
+                      <span className="text-accent font-semibold">Free</span>
+                    ) : (
+                      <span className="font-semibold text-foreground">{restaurant?.fee}</span>
+                    )}
+                  </div>
+
+                  <Button
+                    className="w-full rounded-full font-bold text-sm"
+                    onClick={() => setCheckoutRestaurantId(restaurantId)}
+                  >
+                    Checkout · ₦{groupTotal.toLocaleString()}
+                  </Button>
+                </div>
+              )}
             </div>
-          ))}
-        </div>
-
-        <div className="border-t border-border mt-4 pt-4 space-y-2">
-          <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">Subtotal</span>
-            <span className="font-medium text-foreground">₦{totalPrice.toLocaleString()}</span>
-          </div>
-          <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">Delivery</span>
-            <span className="font-medium text-accent">Free</span>
-          </div>
-          <div className="flex justify-between font-bold text-foreground pt-2 border-t border-border">
-            <span>Total</span>
-            <span>₦{totalPrice.toLocaleString()}</span>
-          </div>
-        </div>
-
-        <Button className="w-full mt-4 rounded-full font-bold" onClick={() => setCheckoutOpen(true)}>
-          Checkout · ₦{totalPrice.toLocaleString()}
-        </Button>
+          );
+        })}
       </div>
 
-      <CheckoutDialog open={checkoutOpen} onOpenChange={setCheckoutOpen} />
+      <CheckoutDialog
+        open={!!checkoutRestaurantId}
+        onOpenChange={(open) => { if (!open) setCheckoutRestaurantId(null); }}
+        restaurantId={checkoutRestaurantId}
+      />
     </>
   );
 };
