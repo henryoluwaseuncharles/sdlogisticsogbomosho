@@ -1,3 +1,5 @@
+import waWewoImg from "@/assets/wa-wewo.jpg";
+
 export interface MenuItem {
   id: string;
   name: string;
@@ -218,19 +220,41 @@ export const restaurants: Restaurant[] = [
   },
   {
     id: "wa-wewo",
-    name: "Wa Wewo",
+    name: "Wá Wewọ́",
     cuisine: "Local Fast Food",
     rating: 4.5,
     time: "15-20",
     fee: "Free",
     tag: null,
-    img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=400&fit=crop",
-    description: "Affordable and quick local meals. Rice, beans, spaghetti, and more — always ready.",
+    img: waWewoImg,
+    description: "Affordable and quick local meals. Rice, beans, swallow, and more — always ready. Take out available.",
     menu: [
-      { id: "ww-1", name: "Rice & Stew", description: "White rice with tomato stew and chicken", price: 1500, category: "Rice", popular: true },
-      { id: "ww-2", name: "Spaghetti & Egg Sauce", description: "Spaghetti with fried egg sauce", price: 1200, category: "Pasta" },
-      { id: "ww-3", name: "Beans & Bread", description: "Ewa agoyin with agege bread", price: 1000, category: "Local", popular: true },
-      { id: "ww-4", name: "Akara (5pc)", description: "Deep-fried bean cakes", price: 500, category: "Snacks" },
+      // Swallow
+      { id: "ww-1", name: "Amala", description: "Smooth amala served with your choice of soup", price: 400, category: "Swallow", popular: true },
+      { id: "ww-2", name: "Semo", description: "Semovita served with your choice of soup", price: 400, category: "Swallow" },
+      { id: "ww-3", name: "Eba", description: "Garri served with your choice of soup", price: 400, category: "Swallow" },
+      { id: "ww-4", name: "Fufu", description: "Fufu served with your choice of soup", price: 400, category: "Swallow" },
+      { id: "ww-5", name: "Iyan (Pounded Yam)", description: "Pounded yam served with your choice of soup", price: 500, category: "Swallow" },
+      // Rice & Grains
+      { id: "ww-6", name: "White Rice", description: "White rice with stew", price: 400, category: "Rice & Grains", popular: true },
+      { id: "ww-7", name: "Beans", description: "Cooked beans served hot", price: 400, category: "Rice & Grains" },
+      { id: "ww-8", name: "Jollof Rice", description: "Smoky party-style jollof rice", price: 500, category: "Rice & Grains", popular: true },
+      { id: "ww-9", name: "Fried Rice", description: "Veggie fried rice", price: 500, category: "Rice & Grains" },
+      { id: "ww-10", name: "Pasta", description: "Spaghetti or macaroni with sauce", price: 500, category: "Rice & Grains" },
+      // Sides
+      { id: "ww-11", name: "Plantain (3pcs)", description: "Fried ripe plantain", price: 200, category: "Sides" },
+      // Protein
+      { id: "ww-12", name: "Beef", description: "Peppered beef", price: 500, category: "Protein", popular: true },
+      { id: "ww-13", name: "Assorted Meat", description: "Mixed assorted meat", price: 500, category: "Protein" },
+      { id: "ww-14", name: "Boiled Egg", description: "Boiled egg", price: 400, category: "Protein" },
+      { id: "ww-15", name: "Fried Meat", description: "Deep fried seasoned meat", price: 500, category: "Protein" },
+      { id: "ww-16", name: "Goat Meat", description: "Peppered goat meat", price: 1500, category: "Protein" },
+      { id: "ww-17", name: "Assorted Goat Meat", description: "Mixed goat meat assorted", price: 1000, category: "Protein" },
+      { id: "ww-18", name: "Ponmo", description: "Peppered cow skin", price: 500, category: "Protein" },
+      { id: "ww-19", name: "Titus Fish", description: "Fried titus fish", price: 1200, category: "Protein" },
+      { id: "ww-20", name: "Peppered Panla (Small)", description: "Peppered stockfish - small size", price: 1000, category: "Protein" },
+      { id: "ww-21", name: "Peppered Panla (Medium)", description: "Peppered stockfish - medium size", price: 1200, category: "Protein" },
+      { id: "ww-22", name: "Peppered Panla (Large)", description: "Peppered stockfish - large size", price: 1500, category: "Protein" },
     ],
   },
 ];
