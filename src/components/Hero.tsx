@@ -46,10 +46,10 @@ const Hero = () => {
                 const message = query.trim()
                   ? `Hi SD Logistics! I'd like to order: ${query.trim()}. Please help me find a vendor in Ogbomosho.`
                   : "Hi SD Logistics! I'd like to place a custom order. Please help me find a vendor in Ogbomosho.";
-                window.open(`https://wa.link/uy3e6z?text=${encodeURIComponent(message)}`, "_blank");
+                window.open(`https://wa.me/2348130999548?text=${encodeURIComponent(message)}`, "_blank");
               }}
             >
-              Find vendors
+              Chat on WhatsApp
             </button>
           </div>
         </motion.div>
