@@ -1,6 +1,7 @@
 import waWewoImg from "@/assets/wa-wewo.jpg";
 import danjumaBakeryImg from "@/assets/danjuma-bakery.jpg";
 import item7goImg from "@/assets/item7go.jpg";
+import lagosKitchenImg from "@/assets/lagos-kitchen.jpg";
 
 export interface MenuItem {
   id: string;
@@ -94,19 +95,44 @@ export const restaurants: Restaurant[] = [
   {
     id: "lagos-kitchen",
     name: "Lagos Kitchen",
-    cuisine: "Nigerian & Continental",
+    cuisine: "Nigerian Cuisine",
     rating: 4.8,
     time: "25-35",
     fee: "₦300",
     tag: "New",
-    img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800&h=400&fit=crop",
+    img: lagosKitchenImg,
     description: "Bringing Lagos-style flavors to Ogbomosho. Sizzling grills, tasty rice dishes, and more.",
     menu: [
-      { id: "lk-1", name: "Ofada Rice & Sauce", description: "Local rice with spicy ofada sauce and assorted", price: 3000, category: "Rice", popular: true },
-      { id: "lk-2", name: "Peppered Chicken", description: "Grilled chicken in fiery pepper sauce", price: 2500, category: "Grills", popular: true },
-      { id: "lk-3", name: "Spaghetti Bolognese", description: "Spaghetti with rich meat sauce", price: 2000, category: "Pasta" },
-      { id: "lk-4", name: "Grilled Tilapia", description: "Whole grilled tilapia with pepper sauce", price: 3500, category: "Grills" },
-      { id: "lk-5", name: "Coleslaw", description: "Fresh cabbage and carrot salad", price: 500, category: "Sides" },
+      // Swallow
+      { id: "lk-1", name: "Amala", description: "Smooth amala with your choice of soup", price: 300, category: "Swallow", popular: true },
+      { id: "lk-2", name: "Eba", description: "Garri served with your choice of soup", price: 300, category: "Swallow" },
+      { id: "lk-3", name: "Fufu", description: "Fufu served with your choice of soup", price: 300, category: "Swallow" },
+      { id: "lk-4", name: "Semo", description: "Semovita served with your choice of soup", price: 300, category: "Swallow" },
+      { id: "lk-5", name: "Iyan (Pounded Yam)", description: "Pounded yam with your choice of soup", price: 500, category: "Swallow" },
+      // Soups
+      { id: "lk-6", name: "Efo Riro", description: "Vegetable soup", price: 0, category: "Soups (pick with swallow)" },
+      { id: "lk-7", name: "Egusi", description: "Melon seed soup", price: 0, category: "Soups (pick with swallow)" },
+      { id: "lk-8", name: "Ila (Okra)", description: "Okra soup", price: 0, category: "Soups (pick with swallow)" },
+      { id: "lk-9", name: "Ewedu", description: "Jute leaf soup", price: 0, category: "Soups (pick with swallow)" },
+      { id: "lk-10", name: "Gbegiri", description: "Bean soup", price: 0, category: "Soups (pick with swallow)" },
+      // Rice & Grains
+      { id: "lk-11", name: "Jollof Rice", description: "Smoky party-style jollof rice", price: 400, category: "Rice & Grains", popular: true },
+      { id: "lk-12", name: "Fried Rice", description: "Veggie fried rice", price: 400, category: "Rice & Grains" },
+      { id: "lk-13", name: "White Rice", description: "White rice with stew", price: 300, category: "Rice & Grains" },
+      { id: "lk-14", name: "Beans", description: "Cooked beans served hot", price: 300, category: "Rice & Grains" },
+      // Protein
+      { id: "lk-15", name: "Beef (Small)", description: "Peppered beef - small portion", price: 250, category: "Protein", popular: true },
+      { id: "lk-16", name: "Beef (Big)", description: "Peppered beef - big portion", price: 600, category: "Protein" },
+      { id: "lk-17", name: "Fish (Small)", description: "Fried fish - small", price: 1000, category: "Protein" },
+      { id: "lk-18", name: "Fish (Medium)", description: "Fried fish - medium", price: 1500, category: "Protein" },
+      { id: "lk-19", name: "Fish (Large)", description: "Fried fish - large", price: 2000, category: "Protein" },
+      { id: "lk-20", name: "Assorted Meat", description: "Mixed assorted meat", price: 500, category: "Protein" },
+      { id: "lk-21", name: "Ponmo", description: "Peppered cow skin", price: 300, category: "Protein" },
+      { id: "lk-22", name: "Goat Meat", description: "Peppered goat meat", price: 1000, category: "Protein" },
+      { id: "lk-23", name: "Egg", description: "Boiled egg", price: 400, category: "Protein" },
+      { id: "lk-24", name: "Wara", description: "Local cheese (wara)", price: 600, category: "Protein" },
+      // Sides
+      { id: "lk-25", name: "Plantain", description: "Fried ripe plantain", price: 100, category: "Sides" },
     ],
   },
   {
