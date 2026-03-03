@@ -2,6 +2,7 @@ import waWewoImg from "@/assets/wa-wewo.jpg";
 import danjumaBakeryImg from "@/assets/danjuma-bakery.jpg";
 import item7goImg from "@/assets/item7go.jpg";
 import lagosKitchenImg from "@/assets/lagos-kitchen.jpg";
+import alicePlaceImg from "@/assets/alice-place.jpg";
 
 export interface MenuItem {
   id: string;
@@ -59,19 +60,51 @@ export const restaurants: Restaurant[] = [
   {
     id: "alice-place",
     name: "Alice Place",
-    cuisine: "Nigerian Cuisine",
+    cuisine: "Nigerian & Continental",
     rating: 4.7,
     time: "20-30",
     fee: "Free",
     tag: "Top Rated",
-    img: "https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&h=400&fit=crop",
-    description: "Authentic home-style Nigerian dishes made with love. The best amala and soups in Ogbomosho.",
+    img: alicePlaceImg,
+    description: "Authentic home-style Nigerian and continental dishes made with love. The best spot in Ogbomosho.",
     menu: [
-      { id: "ap-1", name: "Amala & Ewedu", description: "Smooth amala with ewedu and gbegiri soup", price: 1500, category: "Swallow", popular: true },
-      { id: "ap-2", name: "Pounded Yam & Egusi", description: "Pounded yam with rich egusi soup and assorted meat", price: 2500, category: "Swallow", popular: true },
-      { id: "ap-3", name: "Eba & Okra Soup", description: "Garri with fresh okra soup and fish", price: 2000, category: "Swallow" },
-      { id: "ap-4", name: "Jollof Rice & Plantain", description: "Jollof rice with fried plantain and turkey", price: 2500, category: "Rice" },
-      { id: "ap-5", name: "Pepper Soup", description: "Spicy goat meat pepper soup", price: 2000, category: "Soups" },
+      // Rice & Grains
+      { id: "ap-1", name: "Fried Rice", description: "Veggie fried rice", price: 600, category: "Rice & Grains", popular: true },
+      { id: "ap-2", name: "Jollof Rice", description: "Smoky party-style jollof rice", price: 600, category: "Rice & Grains", popular: true },
+      { id: "ap-3", name: "Ofada Rice", description: "Local ofada rice", price: 600, category: "Rice & Grains" },
+      { id: "ap-4", name: "Ofada Rice & Sauce", description: "Ofada rice with spicy sauce", price: 600, category: "Rice & Grains" },
+      { id: "ap-5", name: "Ofada Sausage Rice", description: "Ofada rice with sausage", price: 600, category: "Rice & Grains" },
+      { id: "ap-6", name: "Mashed Beans", description: "Mashed beans dish", price: 600, category: "Rice & Grains" },
+      { id: "ap-7", name: "Pasta", description: "Spaghetti or macaroni with sauce", price: 600, category: "Rice & Grains" },
+      { id: "ap-8", name: "Rice and Beans", description: "Rice and beans combo", price: 700, category: "Rice & Grains" },
+      { id: "ap-9", name: "Chinese Food", description: "Chinese-style fried rice", price: 600, category: "Rice & Grains" },
+      // Swallow
+      { id: "ap-10", name: "Poundo Yam", description: "Poundo yam with soup", price: 600, category: "Swallow" },
+      { id: "ap-11", name: "Eba", description: "Garri with soup", price: 400, category: "Swallow" },
+      // Soups & Sides
+      { id: "ap-12", name: "Efo Riro", description: "Vegetable soup", price: 500, category: "Soups & Sides" },
+      { id: "ap-13", name: "Okro Soup", description: "Fresh okra soup", price: 700, category: "Soups & Sides" },
+      { id: "ap-14", name: "Moi Moi", description: "Steamed bean pudding", price: 500, category: "Soups & Sides" },
+      // Protein
+      { id: "ap-15", name: "Beef", description: "Peppered beef", price: 1200, category: "Protein", popular: true },
+      { id: "ap-16", name: "Hake Fish", description: "Fried hake fish", price: 1200, category: "Protein" },
+      { id: "ap-17", name: "Assorted Meat", description: "Mixed assorted meat", price: 1000, category: "Protein" },
+      { id: "ap-18", name: "Asun", description: "Spicy smoked goat meat", price: 2000, category: "Protein" },
+      { id: "ap-19", name: "Titus Fish", description: "Fried titus fish", price: 1200, category: "Protein" },
+      { id: "ap-20", name: "Turkey (Medium)", description: "Peppered turkey - medium", price: 4000, category: "Protein" },
+      { id: "ap-21", name: "Turkey (Large)", description: "Peppered turkey - large", price: 5000, category: "Protein" },
+      { id: "ap-22", name: "Bokoto", description: "Cow leg (bokoto)", price: 1200, category: "Protein" },
+      { id: "ap-23", name: "Croaker Fish", description: "Fried croaker fish", price: 1000, category: "Protein" },
+      { id: "ap-24", name: "Boiled Egg", description: "Boiled egg", price: 400, category: "Protein" },
+      { id: "ap-25", name: "Goat Meat", description: "Peppered goat meat", price: 2000, category: "Protein" },
+      // Specials
+      { id: "ap-26", name: "Catfish Pepper Soup", description: "Spicy catfish pepper soup", price: 1200, category: "Specials", popular: true },
+      // Snacks & Pastries
+      { id: "ap-27", name: "Meat Pie", description: "Flaky pastry with meat filling", price: 1000, category: "Snacks & Pastries" },
+      { id: "ap-28", name: "Burger", description: "Classic burger", price: 2500, category: "Snacks & Pastries" },
+      { id: "ap-29", name: "Chicken and Chips", description: "Fried chicken with fries", price: 2500, category: "Snacks & Pastries" },
+      { id: "ap-30", name: "Alice Roll", description: "Signature Alice pastry roll", price: 600, category: "Snacks & Pastries" },
+      { id: "ap-31", name: "Cake", description: "Freshly baked cake slice", price: 800, category: "Snacks & Pastries" },
     ],
   },
   {
