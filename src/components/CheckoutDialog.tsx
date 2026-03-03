@@ -13,7 +13,7 @@ import { useCart } from "@/contexts/CartContext";
 import { restaurants } from "@/data/restaurants";
 import { MapPin, Send } from "lucide-react";
 
-const WHATSAPP_LINK = "https://wa.link/uy3e6z";
+const WHATSAPP_NUMBER = "2348130999548";
 const LOCATION_KEY = "sd_logistics_location";
 
 interface CheckoutDialogProps {
@@ -72,7 +72,7 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
     ].join("\n");
 
     const encoded = encodeURIComponent(message);
-    window.open(`${WHATSAPP_LINK}?text=${encoded}`, "_blank");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank");
 
     // Only remove items from this vendor
     vendorItems.forEach((item) => removeItem(item.id));
