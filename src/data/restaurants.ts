@@ -1,8 +1,10 @@
 import waWewoImg from "@/assets/wa-wewo.jpg";
 import danjumaBakeryImg from "@/assets/danjuma-bakery.jpg";
 import item7goImg from "@/assets/item7go.jpg";
-import lagosKitchenImg from "@/assets/lagos-kitchen.jpg";
+import lagosKitchenImg from "@/assets/lagos-kitchen-new.jpg";
 import alicePlaceImg from "@/assets/alice-place.jpg";
+import alataMilkHoneyImg from "@/assets/alata-milk-honey.webp";
+import chickenRepublicImg from "@/assets/chicken-republic.jpg";
 
 export interface MenuItem {
   id: string;
@@ -137,19 +139,74 @@ export const restaurants: Restaurant[] = [
   {
     id: "alata-milk-and-honey",
     name: "Alata Milk and Honey",
-    cuisine: "Drinks & Smoothies",
+    cuisine: "Continental & African Dishes",
     rating: 4.6,
-    time: "10-20",
+    time: "20-35",
     fee: "Free",
     tag: "Fast",
-    img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&h=400&fit=crop",
-    description: "Refreshing drinks, smoothies, and milkshakes to cool you down. Fresh fruits blended to perfection.",
+    img: alataMilkHoneyImg,
+    description: "Oja Tuntun's finest — continental and African dishes, snacks, and drinks. Quality meals at great prices.",
     menu: [
-      { id: "amh-1", name: "Zobo Drink", description: "Chilled hibiscus drink with ginger and pineapple", price: 500, category: "Drinks", popular: true },
-      { id: "amh-2", name: "Chapman", description: "Classic Nigerian cocktail with Fanta, Sprite & bitters", price: 800, category: "Drinks", popular: true },
-      { id: "amh-3", name: "Banana Smoothie", description: "Fresh banana blended with milk and honey", price: 1000, category: "Smoothies" },
-      { id: "amh-4", name: "Tiger Nut Milk (Kunun Aya)", description: "Creamy tiger nut drink with coconut", price: 800, category: "Smoothies" },
-      { id: "amh-5", name: "Fresh Yoghurt Parfait", description: "Layered yoghurt with granola and fruits", price: 1200, category: "Desserts" },
+      // Continental Dishes
+      { id: "amh-1", name: "Jollof Rice", description: "Smoky party-style jollof rice", price: 500, category: "Continental Dishes", popular: true },
+      { id: "amh-2", name: "Fried Rice", description: "Veggie fried rice", price: 500, category: "Continental Dishes", popular: true },
+      { id: "amh-3", name: "White Rice", description: "White rice with stew", price: 400, category: "Continental Dishes" },
+      { id: "amh-4", name: "Native Rice", description: "Local-style native rice", price: 700, category: "Continental Dishes" },
+      { id: "amh-5", name: "Porridge Yam", description: "Spicy yam pottage", price: 800, category: "Continental Dishes" },
+      { id: "amh-6", name: "Wanke", description: "Rice and beans wanke style", price: 700, category: "Continental Dishes" },
+      { id: "amh-7", name: "Beans", description: "Cooked beans served hot", price: 800, category: "Continental Dishes" },
+      { id: "amh-8", name: "Beans Porridge", description: "Beans pottage with palm oil", price: 900, category: "Continental Dishes" },
+      { id: "amh-9", name: "Yam", description: "Boiled or fried yam", price: 500, category: "Continental Dishes" },
+      { id: "amh-10", name: "Yam-Fried Egg-Plantain Combo", description: "Yam with fried egg and plantain", price: 1000, category: "Continental Dishes" },
+      { id: "amh-11", name: "Egg Sauce", description: "Egg sauce stew", price: 500, category: "Continental Dishes" },
+      { id: "amh-12", name: "Fish Sauce", description: "Fish sauce stew", price: 1200, category: "Continental Dishes" },
+      { id: "amh-13", name: "Jollof Pasta", description: "Jollof-style spaghetti", price: 700, category: "Continental Dishes" },
+      { id: "amh-14", name: "White Pasta", description: "White spaghetti with sauce", price: 450, category: "Continental Dishes" },
+      { id: "amh-15", name: "Jollof Macaroni", description: "Jollof-style macaroni", price: 700, category: "Continental Dishes" },
+      { id: "amh-16", name: "Moin Moin", description: "Steamed bean pudding", price: 500, category: "Continental Dishes" },
+      { id: "amh-17", name: "Salad", description: "Fresh vegetable salad", price: 500, category: "Continental Dishes" },
+      { id: "amh-18", name: "Plantain", description: "Fried ripe plantain (per one)", price: 200, category: "Continental Dishes" },
+      // African Dishes
+      { id: "amh-19", name: "Amala / Eba / Semo", description: "Swallow served with your choice of soup", price: 500, category: "African Dishes", popular: true },
+      { id: "amh-20", name: "Poundo (Small)", description: "Poundo yam - small portion", price: 600, category: "African Dishes" },
+      { id: "amh-21", name: "Pounded Yam", description: "Pounded yam - regular", price: 800, category: "African Dishes" },
+      { id: "amh-22", name: "Soups", description: "Choice of egusi, efo, ewedu, ogbono etc.", price: 500, category: "African Dishes" },
+      // Proteins
+      { id: "amh-23", name: "Turkey (Small)", description: "Small turkey portion", price: 2000, category: "Proteins" },
+      { id: "amh-24", name: "Turkey (Medium)", description: "Medium turkey portion", price: 5000, category: "Proteins" },
+      { id: "amh-25", name: "Turkey (Large)", description: "Large turkey portion", price: 5500, category: "Proteins" },
+      { id: "amh-26", name: "Turkey (Extra Large)", description: "Extra large turkey", price: 6000, category: "Proteins" },
+      { id: "amh-27", name: "Chicken (Small)", description: "Chicken - small size", price: 4000, category: "Proteins", popular: true },
+      { id: "amh-28", name: "Chicken (Medium)", description: "Chicken - medium size", price: 4500, category: "Proteins" },
+      { id: "amh-29", name: "Chicken (Large)", description: "Chicken - large size", price: 5000, category: "Proteins" },
+      { id: "amh-30", name: "Chicken Wings", description: "Fried chicken wings", price: 500, category: "Proteins" },
+      { id: "amh-31", name: "Hake Fish", description: "Fried hake fish", price: 1000, category: "Proteins" },
+      { id: "amh-32", name: "Fried Titus Fish", description: "Fried titus fish", price: 1100, category: "Proteins" },
+      { id: "amh-33", name: "Boiled Titus Fish", description: "Boiled titus fish in pepper sauce", price: 1700, category: "Proteins" },
+      { id: "amh-34", name: "Beef (Small)", description: "Peppered beef - small", price: 500, category: "Proteins" },
+      { id: "amh-35", name: "Beef (Large)", description: "Peppered beef - large", price: 1000, category: "Proteins" },
+      { id: "amh-36", name: "Goat Meat", description: "Peppered goat meat", price: 1500, category: "Proteins" },
+      { id: "amh-37", name: "Hotdog", description: "Fried hotdog sausage", price: 500, category: "Proteins" },
+      { id: "amh-38", name: "Special Sauce", description: "Special sauce with diced proteins", price: 1000, category: "Proteins" },
+      { id: "amh-39", name: "Snail (Small)", description: "Peppered snail - small", price: 2000, category: "Proteins" },
+      { id: "amh-40", name: "Snail (Large)", description: "Peppered snail - large", price: 2500, category: "Proteins" },
+      { id: "amh-41", name: "Cow Assorted Meat", description: "Mixed cow assorted meat", price: 800, category: "Proteins" },
+      { id: "amh-42", name: "Goat Assorted Meat", description: "Mixed goat assorted meat", price: 1000, category: "Proteins" },
+      { id: "amh-43", name: "Bokoto", description: "Cow leg", price: 800, category: "Proteins" },
+      { id: "amh-44", name: "Cheese", description: "Fried cheese", price: 600, category: "Proteins" },
+      { id: "amh-45", name: "Boiled Egg", description: "Boiled egg", price: 500, category: "Proteins" },
+      { id: "amh-46", name: "Ponmo", description: "Peppered cow skin", price: 500, category: "Proteins" },
+      { id: "amh-47", name: "Gizzard", description: "Peppered gizzard", price: 2000, category: "Proteins" },
+      // Snacks
+      { id: "amh-48", name: "Meat Pie", description: "Flaky pastry with meat filling", price: 900, category: "Snacks" },
+      { id: "amh-49", name: "Chicken Pie", description: "Flaky pastry with chicken filling", price: 900, category: "Snacks" },
+      { id: "amh-50", name: "Sausage Roll", description: "Flaky pastry with sausage filling", price: 900, category: "Snacks" },
+      { id: "amh-51", name: "Doughnut", description: "Freshly made doughnut", price: 800, category: "Snacks" },
+      { id: "amh-52", name: "Egg Roll", description: "Boiled egg wrapped in dough and fried", price: 1000, category: "Snacks", popular: true },
+      // Containers & Packaging
+      { id: "amh-53", name: "Plastic Takeaway", description: "Plastic takeaway container", price: 300, category: "Containers" },
+      { id: "amh-54", name: "Foam Pack", description: "Foam takeaway pack", price: 100, category: "Containers" },
+      { id: "amh-55", name: "Alata Designed Package", description: "Branded Alata packaging", price: 1000, category: "Containers" },
     ],
   },
   {
@@ -161,7 +218,7 @@ export const restaurants: Restaurant[] = [
     fee: "₦300",
     tag: "New",
     img: lagosKitchenImg,
-    description: "Bringing Lagos-style flavors to Ogbomosho. Sizzling grills, tasty rice dishes, and more.",
+    description: "Bringing Lagos-style flavors to Ogbomosho. Affordable swallow, rice dishes, and proteins.",
     menu: [
       // Swallow
       { id: "lk-1", name: "Amala", description: "Smooth amala with your choice of soup", price: 300, category: "Swallow", popular: true },
@@ -221,14 +278,25 @@ export const restaurants: Restaurant[] = [
     time: "20-30",
     fee: "₦250",
     tag: "Popular",
-    img: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=800&h=400&fit=crop",
-    description: "Nigeria's favorite chicken spot. Crispy fried chicken, burgers, rice meals, and more.",
+    img: chickenRepublicImg,
+    description: "Nigeria's favorite chicken spot — Takie branch. Crispy chicken, rice combos, shawarma, and more.",
     menu: [
-      { id: "cr-1", name: "Crunchy Chicken Meal", description: "2pc crunchy fried chicken with jollof rice", price: 3500, category: "Meals", popular: true },
-      { id: "cr-2", name: "Chicken Wrap", description: "Grilled chicken in tortilla with veggies", price: 2500, category: "Wraps", popular: true },
-      { id: "cr-3", name: "Popcorn Chicken", description: "Bite-sized crispy chicken pieces", price: 1800, category: "Snacks" },
-      { id: "cr-4", name: "Chips & Ketchup", description: "Golden fries with ketchup", price: 1000, category: "Sides" },
-      { id: "cr-5", name: "Chicken Burger", description: "Crispy chicken fillet burger", price: 2200, category: "Burgers" },
+      { id: "cr-1", name: "Promo Pack", description: "Special promo meal deal", price: 1500, category: "Meals", popular: true },
+      { id: "cr-2", name: "Rice and Beans", description: "Rice and beans combo", price: 1900, category: "Meals", popular: true },
+      { id: "cr-3", name: "Jumbo Rice and Beans", description: "Extra large rice and beans plate", price: 3400, category: "Meals" },
+      { id: "cr-4", name: "Rice and Beans Big Plate", description: "Big plate rice and beans", price: 3400, category: "Meals" },
+      { id: "cr-5", name: "Double Rice and Beans", description: "Double portion rice and beans", price: 2900, category: "Meals" },
+      { id: "cr-6", name: "Shawarma", description: "Chicken shawarma wrap", price: 2800, category: "Wraps", popular: true },
+      { id: "cr-7", name: "Salad", description: "Fresh vegetable salad", price: 750, category: "Sides" },
+      { id: "cr-8", name: "Pasta Salad", description: "Pasta salad with dressing", price: 750, category: "Sides" },
+      { id: "cr-9", name: "Plantain", description: "Fried ripe plantain", price: 800, category: "Sides" },
+      { id: "cr-10", name: "Chicken", description: "Crispy fried chicken piece", price: 1500, category: "Chicken", popular: true },
+      // Drinks
+      { id: "cr-11", name: "Plastic Coke", description: "Coca-Cola plastic bottle", price: 650, category: "Drinks" },
+      { id: "cr-12", name: "Coke", description: "Coca-Cola bottle", price: 750, category: "Drinks" },
+      { id: "cr-13", name: "Fanta", description: "Fanta orange bottle", price: 750, category: "Drinks" },
+      { id: "cr-14", name: "Bottle Water", description: "Bottled water", price: 550, category: "Drinks" },
+      { id: "cr-15", name: "Monster", description: "Monster energy drink", price: 2000, category: "Drinks" },
     ],
   },
   {
