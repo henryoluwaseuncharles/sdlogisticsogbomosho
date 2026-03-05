@@ -67,7 +67,6 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
       `*Order:*`,
       ...orderLines,
       ``,
-      `🚚 *Delivery:* ${restaurant?.fee === "Free" ? "Free" : restaurant?.fee}`,
       `💰 *Total: ₦${vendorTotal.toLocaleString()}*`,
     ].join("\n");
 
@@ -135,10 +134,6 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
                   <span className="font-medium text-foreground">₦{(item.price * item.quantity).toLocaleString()}</span>
                 </div>
               ))}
-              <div className="flex justify-between text-xs text-muted-foreground pt-1">
-                <span>Delivery</span>
-                <span className="font-medium">{restaurant?.fee === "Free" ? "Free" : restaurant?.fee}</span>
-              </div>
               <div className="flex justify-between font-bold text-foreground pt-2 border-t border-border">
                 <span>Total</span>
                 <span>₦{vendorTotal.toLocaleString()}</span>
