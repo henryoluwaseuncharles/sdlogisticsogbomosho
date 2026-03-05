@@ -1,4 +1,4 @@
-import { ShoppingBag, Trash2, ChevronDown, ChevronUp, Bike } from "lucide-react";
+import { ShoppingBag, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -88,16 +88,6 @@ const CartSidebar = () => {
                     ))}
                   </div>
 
-                  {/* Delivery fee */}
-                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Bike className="w-3.5 h-3.5" />
-                    <span>Delivery: </span>
-                    {restaurant?.fee === "Free" ? (
-                      <span className="text-accent font-semibold">Free</span>
-                    ) : (
-                      <span className="font-semibold text-foreground">{restaurant?.fee}</span>
-                    )}
-                  </div>
 
                   <Button
                     className="w-full rounded-full font-bold text-sm"

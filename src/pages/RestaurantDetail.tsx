@@ -1,17 +1,26 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Star, Clock, Bike, Plus, Minus, Flame } from "lucide-react";
+import { ArrowLeft, Star, Clock, Plus, Minus, Flame, Send } from "lucide-react";
 import { restaurants } from "@/data/restaurants";
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import CartSidebar from "@/components/CartSidebar";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+
+const WHATSAPP_NUMBER = "2348130999548";
 
 const RestaurantDetail = () => {
   const { id } = useParams();
   const restaurant = restaurants.find((r) => r.id === id);
   const { items, addItem, updateQuantity } = useCart();
+  const [orderDescription, setOrderDescription] = useState("");
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [customerLocation, setCustomerLocation] = useState("");
 
   const categories = useMemo(() => {
     if (!restaurant) return [];
@@ -61,10 +70,6 @@ const RestaurantDetail = () => {
           <span className="font-bold text-foreground">{restaurant.rating}</span>
         </span>
         <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {restaurant.time} min</span>
-        <span className="flex items-center gap-1">
-          <Bike className="w-4 h-4" />
-          {restaurant.fee === "Free" ? <span className="text-accent font-semibold">Free delivery</span> : restaurant.fee}
-        </span>
       </div>
 
       <div className="container mx-auto px-4 py-2">
@@ -75,73 +80,129 @@ const RestaurantDetail = () => {
       <div className="container mx-auto px-4 py-6 flex gap-8">
         {/* Menu */}
         <div className="flex-1 min-w-0">
-          {categories.map((cat) => (
-            <div key={cat} className="mb-10">
-              <h2 className="font-heading text-xl font-bold text-foreground mb-4">{cat}</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {restaurant.menu
-                  .filter((m) => m.category === cat)
-                  .map((item, i) => {
-                    const qty = getItemQuantity(item.id);
-                    return (
-                      <motion.div
-                        key={item.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.05 }}
-                        className="flex gap-4 p-4 bg-card border border-border rounded-xl hover:shadow-md transition-shadow"
-                      >
-                        {item.image && (
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="w-24 h-24 rounded-lg object-cover shrink-0"
-                            loading="lazy"
-                          />
-                        )}
-                        <div className="flex-1 min-w-0 flex flex-col justify-between">
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <h3 className="font-semibold text-foreground text-sm">{item.name}</h3>
-                              {item.popular && <Flame className="w-3.5 h-3.5 text-primary" />}
-                            </div>
-                            <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{item.description}</p>
-                          </div>
-                          <div className="flex items-center justify-between mt-3">
-                            <span className="font-bold text-foreground">₦{item.price.toLocaleString()}</span>
-                            {qty === 0 ? (
-                              <Button
-                                size="sm"
-                                className="rounded-full h-8 gap-1 text-xs"
-                                onClick={() => addItem(item, restaurant.id)}
-                              >
-                                <Plus className="w-3.5 h-3.5" /> Add
-                              </Button>
-                            ) : (
-                              <div className="flex items-center gap-2">
-                                <button
-                                  onClick={() => updateQuantity(item.id, qty - 1)}
-                                  className="w-7 h-7 rounded-full bg-muted flex items-center justify-center hover:bg-border transition-colors"
-                                >
-                                  <Minus className="w-3.5 h-3.5 text-foreground" />
-                                </button>
-                                <span className="text-sm font-bold text-foreground w-4 text-center">{qty}</span>
-                                <button
-                                  onClick={() => updateQuantity(item.id, qty + 1)}
-                                  className="w-7 h-7 rounded-full bg-primary flex items-center justify-center hover:opacity-90 transition-opacity"
-                                >
-                                  <Plus className="w-3.5 h-3.5 text-primary-foreground" />
-                                </button>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
+          {restaurant.isDescriptionOnly ? (
+            <div className="max-w-lg">
+              <h2 className="font-heading text-xl font-bold text-foreground mb-2">What do you need?</h2>
+              <p className="text-sm text-muted-foreground mb-6">
+                Describe whatever you want to buy and the rider will tell you the price. Be as specific as possible!
+              </p>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="order-desc">Describe your items</Label>
+                  <Textarea
+                    id="order-desc"
+                    placeholder="e.g. 2 packs of Indomie, 1 tin of Peak Milk, 1 loaf of bread..."
+                    value={orderDescription}
+                    onChange={(e) => setOrderDescription(e.target.value)}
+                    className="min-h-[120px]"
+                    maxLength={1000}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="desc-name">Your name</Label>
+                  <Input id="desc-name" placeholder="e.g. Adewale" value={customerName} onChange={(e) => setCustomerName(e.target.value)} maxLength={100} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="desc-phone">Phone number</Label>
+                  <Input id="desc-phone" placeholder="e.g. 08012345678" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} maxLength={20} type="tel" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="desc-location">Delivery location in Ogbomosho</Label>
+                  <Input id="desc-location" placeholder="e.g. Takie, near LAUTECH gate" value={customerLocation} onChange={(e) => setCustomerLocation(e.target.value)} maxLength={200} />
+                </div>
+                <Button
+                  className="w-full rounded-full font-bold gap-2"
+                  disabled={!orderDescription.trim() || !customerName.trim() || !customerPhone.trim() || !customerLocation.trim()}
+                  onClick={() => {
+                    const message = [
+                      `🛒 *New Order — SD Logistics*`,
+                      ``,
+                      `🏪 *Vendor:* ${restaurant.name}`,
+                      `👤 *Name:* ${customerName.trim()}`,
+                      `📞 *Phone:* ${customerPhone.trim()}`,
+                      `📍 *Location:* ${customerLocation.trim()}`,
+                      ``,
+                      `📝 *Items Requested:*`,
+                      orderDescription.trim(),
+                      ``,
+                      `⚠️ *Rider will confirm price before purchase*`,
+                    ].join("\n");
+                    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+                  }}
+                >
+                  <Send className="w-4 h-4" /> Send order via WhatsApp
+                </Button>
               </div>
             </div>
-          ))}
+          ) : (
+            categories.map((cat) => (
+              <div key={cat} className="mb-10">
+                <h2 className="font-heading text-xl font-bold text-foreground mb-4">{cat}</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {restaurant.menu
+                    .filter((m) => m.category === cat)
+                    .map((item, i) => {
+                      const qty = getItemQuantity(item.id);
+                      return (
+                        <motion.div
+                          key={item.id}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: i * 0.05 }}
+                          className="flex gap-4 p-4 bg-card border border-border rounded-xl hover:shadow-md transition-shadow"
+                        >
+                          {item.image && (
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              className="w-24 h-24 rounded-lg object-cover shrink-0"
+                              loading="lazy"
+                            />
+                          )}
+                          <div className="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <h3 className="font-semibold text-foreground text-sm">{item.name}</h3>
+                                {item.popular && <Flame className="w-3.5 h-3.5 text-primary" />}
+                              </div>
+                              <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{item.description}</p>
+                            </div>
+                            <div className="flex items-center justify-between mt-3">
+                              <span className="font-bold text-foreground">₦{item.price.toLocaleString()}</span>
+                              {qty === 0 ? (
+                                <Button
+                                  size="sm"
+                                  className="rounded-full h-8 gap-1 text-xs"
+                                  onClick={() => addItem(item, restaurant.id)}
+                                >
+                                  <Plus className="w-3.5 h-3.5" /> Add
+                                </Button>
+                              ) : (
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    onClick={() => updateQuantity(item.id, qty - 1)}
+                                    className="w-7 h-7 rounded-full bg-muted flex items-center justify-center hover:bg-border transition-colors"
+                                  >
+                                    <Minus className="w-3.5 h-3.5 text-foreground" />
+                                  </button>
+                                  <span className="text-sm font-bold text-foreground w-4 text-center">{qty}</span>
+                                  <button
+                                    onClick={() => updateQuantity(item.id, qty + 1)}
+                                    className="w-7 h-7 rounded-full bg-primary flex items-center justify-center hover:opacity-90 transition-opacity"
+                                  >
+                                    <Plus className="w-3.5 h-3.5 text-primary-foreground" />
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                </div>
+              </div>
+            ))
+          )}
         </div>
 
         {/* Cart sidebar - desktop */}

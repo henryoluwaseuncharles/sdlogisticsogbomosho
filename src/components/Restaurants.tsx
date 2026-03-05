@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star, Clock, Bike } from "lucide-react";
+import { Star, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { restaurants } from "@/data/restaurants";
@@ -12,7 +12,6 @@ const Restaurants = () => {
           <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
             Our vendors in Ogbomosho
           </h2>
-          <button className="text-sm font-semibold text-primary hover:underline">See all</button>
         </div>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -53,9 +52,6 @@ const Restaurants = () => {
                   <div className="flex items-center gap-4 mt-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" /> {r.time} min
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Bike className="w-3.5 h-3.5" /> {r.fee === "Free" ? <span className="text-accent font-semibold">Free delivery</span> : r.fee}
                     </span>
                   </div>
                 </div>

@@ -23,8 +23,8 @@ export interface Restaurant {
   cuisine: string;
   rating: number;
   time: string;
-  fee: string;
   tag: string | null;
+  isDescriptionOnly?: boolean;
   img: string;
   description: string;
   menu: MenuItem[];
@@ -37,7 +37,6 @@ export const restaurants: Restaurant[] = [
     cuisine: "Party Rice & Shawarma",
     rating: 4.8,
     time: "15-25",
-    fee: "Free",
     tag: "Popular",
     img: item7goImg,
     description: "Party rice, shawarma, and more — so good! Ogbomosho's go-to spot for delicious plates.",
@@ -66,7 +65,6 @@ export const restaurants: Restaurant[] = [
     cuisine: "Nigerian & Continental",
     rating: 4.7,
     time: "20-30",
-    fee: "Free",
     tag: "Top Rated",
     img: alicePlaceImg,
     description: "Authentic home-style Nigerian and continental dishes made with love. The best spot in Ogbomosho.",
@@ -143,7 +141,6 @@ export const restaurants: Restaurant[] = [
     cuisine: "Continental & African Dishes",
     rating: 4.6,
     time: "20-35",
-    fee: "Free",
     tag: "Fast",
     img: alataMilkHoneyImg,
     description: "Oja Tuntun's finest — continental and African dishes, snacks, and drinks. Quality meals at great prices.",
@@ -216,7 +213,7 @@ export const restaurants: Restaurant[] = [
     cuisine: "Nigerian Cuisine",
     rating: 4.8,
     time: "25-35",
-    fee: "₦300",
+    
     tag: "New",
     img: lagosKitchenImg,
     description: "Bringing Lagos-style flavors to Ogbomosho. Affordable swallow, rice dishes, and proteins.",
@@ -259,17 +256,11 @@ export const restaurants: Restaurant[] = [
     cuisine: "Groceries & Essentials",
     rating: 4.5,
     time: "15-30",
-    fee: "₦200",
     tag: null,
+    isDescriptionOnly: true,
     img: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&h=400&fit=crop",
-    description: "Your go-to supermarket in Ogbomosho. Groceries, snacks, drinks, and household items delivered.",
-    menu: [
-      { id: "as-1", name: "Pack of Indomie (x5)", description: "Instant noodles, assorted flavors", price: 1500, category: "Groceries", popular: true },
-      { id: "as-2", name: "Coke (50cl x6)", description: "Coca-Cola pack of 6", price: 1800, category: "Drinks" },
-      { id: "as-3", name: "Golden Penny Spaghetti", description: "500g pack", price: 800, category: "Groceries" },
-      { id: "as-4", name: "Peak Milk (Tin)", description: "Evaporated milk, 170g tin", price: 600, category: "Groceries" },
-      { id: "as-5", name: "Bread (Sliced)", description: "Freshly baked sliced bread", price: 1200, category: "Bakery", popular: true },
-    ],
+    description: "Your go-to supermarket in Ogbomosho. Tell us what you need and the rider will get it for you — just describe your items and we'll confirm the price.",
+    menu: [],
   },
   {
     id: "chicken-republic",
@@ -277,7 +268,7 @@ export const restaurants: Restaurant[] = [
     cuisine: "Fast Food",
     rating: 4.7,
     time: "20-30",
-    fee: "₦250",
+    
     tag: "Popular",
     img: chickenRepublicImg,
     description: "Nigeria's favorite chicken spot — Takie branch. Crispy chicken, rice combos, shawarma, and more.",
@@ -306,7 +297,6 @@ export const restaurants: Restaurant[] = [
     cuisine: "Continental & Fast Food",
     rating: 4.6,
     time: "25-40",
-    fee: "Free",
     tag: "Popular",
     img: perozonaImg,
     description: "Continental dishes, pizza, burgers, shawarma, and cold drinks. Quality meals in Ogbomosho.",
@@ -335,29 +325,11 @@ export const restaurants: Restaurant[] = [
     ],
   },
   {
-    id: "bitemore",
-    name: "Bitemore",
-    cuisine: "Snacks & Fast Food",
-    rating: 4.5,
-    time: "15-25",
-    fee: "₦150",
-    tag: null,
-    img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=400&fit=crop",
-    description: "Quick bites, sharwama, burgers, and snacks to keep you going throughout the day.",
-    menu: [
-      { id: "bm-1", name: "Mega Shawarma", description: "Large beef shawarma with extra sauce", price: 2500, category: "Wraps", popular: true },
-      { id: "bm-2", name: "Mini Pizza", description: "Personal-size pizza with toppings", price: 2000, category: "Pizza" },
-      { id: "bm-3", name: "Spring Rolls (4pc)", description: "Crispy veggie spring rolls", price: 800, category: "Snacks" },
-      { id: "bm-4", name: "Sausage Roll (2pc)", description: "Flaky pastry with seasoned sausage", price: 600, category: "Snacks" },
-    ],
-  },
-  {
     id: "iya-samad",
     name: "Iya Samad",
     cuisine: "Local Dishes",
     rating: 4.9,
     time: "20-35",
-    fee: "Free",
     tag: "Top Rated",
     img: "https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&h=400&fit=crop",
     description: "Mama's cooking at its finest. Hearty local meals with generous portions and unbeatable taste.",
@@ -374,7 +346,6 @@ export const restaurants: Restaurant[] = [
     cuisine: "Eastern Nigerian",
     rating: 4.7,
     time: "25-35",
-    fee: "₦200",
     tag: null,
     img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop",
     description: "Igbo delicacies prepared with authentic recipes. Ofe Nsala, Abacha, and more.",
@@ -391,7 +362,6 @@ export const restaurants: Restaurant[] = [
     cuisine: "Continental & Seafood",
     rating: 4.6,
     time: "20-35",
-    fee: "Free",
     tag: "Fast",
     img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&h=400&fit=crop",
     description: "Premium continental dishes, seafood, BBQ, and shawarma. Bangees — where taste meets excellence.",
@@ -457,7 +427,7 @@ export const restaurants: Restaurant[] = [
     cuisine: "Local Fast Food",
     rating: 4.5,
     time: "15-20",
-    fee: "Free",
+    
     tag: null,
     img: waWewoImg,
     description: "Affordable and quick local meals. Rice, beans, swallow, and more — always ready. Take out available.",
@@ -496,7 +466,7 @@ export const restaurants: Restaurant[] = [
     cuisine: "Bakery & Pastries",
     rating: 4.6,
     time: "10-20",
-    fee: "₦200",
+    
     tag: "New",
     img: danjumaBakeryImg,
     description: "Fresh bread, pastries, and drinks daily. From meat pies to specialty loaves — Ogbomosho's favorite bakery spot.",
