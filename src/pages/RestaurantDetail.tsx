@@ -110,7 +110,14 @@ const RestaurantDetail = () => {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="desc-location">Delivery location in Ogbomosho</Label>
-                  <Input id="desc-location" placeholder="e.g. Takie, near LAUTECH gate" value={customerLocation} onChange={(e) => setCustomerLocation(e.target.value)} maxLength={200} />
+                  <Textarea
+                    id="desc-location"
+                    placeholder="e.g. Takie, near LAUTECH gate, opposite Zenith Bank, blue gate by the junction..."
+                    value={customerLocation}
+                    onChange={(e) => setCustomerLocation(e.target.value)}
+                    maxLength={500}
+                    className="min-h-[96px]"
+                  />
                 </div>
                 <Button
                   className="w-full rounded-full font-bold gap-2"

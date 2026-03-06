@@ -1,0 +1,19 @@
+{
+  "name": "SD Logistics",
+  "short_name": "SD Logistics",
+  "description": "Food and package delivery across Ogbomosho.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/sd-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

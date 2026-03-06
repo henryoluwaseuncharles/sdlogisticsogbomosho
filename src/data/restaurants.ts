@@ -7,6 +7,7 @@ import alataMilkHoneyImg from "@/assets/alata-milk-honey.webp";
 import chickenRepublicImg from "@/assets/chicken-republic.jpg";
 import perozonaImg from "@/assets/perozona.jpg";
 import augustBrotherImg from "@/assets/August brother.jpg";
+import iyaSamadImg from "@/assets/iya-samad.jpg";
 
 export interface MenuItem {
   id: string;
@@ -332,7 +333,7 @@ export const restaurants: Restaurant[] = [
     rating: 4.9,
     time: "20-35",
     tag: "Top Rated",
-    img: "https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&h=400&fit=crop",
+    img: iyaSamadImg,
     description: "Mama's cooking at its finest. Hearty local meals with generous portions and unbeatable taste.",
     menu: [
       { id: "is-1", name: "Jollof Rice", description: "Single portion", price: 500, category: "Rice", popular: true },
@@ -549,7 +550,7 @@ export const restaurants: Restaurant[] = [
   },
   {
     id: "august-kitchen",
-    name: "Agast Brother",
+    name: "August Brothers",
     cuisine: "Rice, Pasta, Shawarma & Chops",
     rating: 4.7,
     time: "20-35",

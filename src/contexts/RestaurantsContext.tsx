@@ -36,7 +36,16 @@ const loadInitialRestaurants = (): Restaurant[] => {
     if (!raw) return seedRestaurants;
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return seedRestaurants;
-    return parsed;
+    return parsed.map((restaurant) => {
+      if (!restaurant || typeof restaurant !== "object") return restaurant;
+      if (restaurant.id !== "iya-samad") return restaurant as Restaurant;
+
+      const seededIyaSamad = seedRestaurants.find((r) => r.id === "iya-samad");
+      if (!seededIyaSamad) return restaurant as Restaurant;
+
+      // Keep admin edits, but always align this vendor's image with current seed asset.
+      return { ...restaurant, img: seededIyaSamad.img } as Restaurant;
+    });
   } catch {
     return seedRestaurants;
   }

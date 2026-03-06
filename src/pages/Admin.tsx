@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
 import {
   signInWithFirebaseEmailPassword,
   toFirebaseAuthErrorMessage,
@@ -23,7 +24,6 @@ const Admin = () => {
     addMenuItem,
     updateMenuItem,
     removeMenuItem,
-    resetRestaurants,
   } = useRestaurants();
 
   const [selectedId, setSelectedId] = useState<string | null>(restaurants[0]?.id ?? null);
@@ -115,12 +115,14 @@ const Admin = () => {
     setCreateDescription("");
     setCreateDescriptionOnly(false);
     setSelectedId(newId);
+    toast.success(`Website updated: ${name} added.`);
   };
 
   const handleSaveVendor = () => {
     if (!selectedRestaurant) return;
+    const updatedName = vendorName.trim() || selectedRestaurant.name;
     updateRestaurant(selectedRestaurant.id, {
-      name: vendorName.trim() || selectedRestaurant.name,
+      name: updatedName,
       cuisine: vendorCuisine.trim() || selectedRestaurant.cuisine,
       rating: Number(vendorRating) || selectedRestaurant.rating,
       time: vendorTime.trim() || selectedRestaurant.time,
@@ -129,12 +131,14 @@ const Admin = () => {
       description: vendorDescription.trim(),
       isDescriptionOnly: vendorDescriptionOnly,
     });
+    toast.success(`Website updated: ${updatedName} saved.`);
   };
 
   const handleAddMenuItem = () => {
     if (!selectedRestaurant) return;
+    const itemName = newItemName.trim() || "New Item";
     addMenuItem(selectedRestaurant.id, {
-      name: newItemName.trim() || "New Item",
+      name: itemName,
       category: newItemCategory.trim() || "General",
       price: Number(newItemPrice) || 0,
       description: newItemDescription.trim(),
@@ -143,6 +147,23 @@ const Admin = () => {
     setNewItemCategory("General");
     setNewItemPrice("0");
     setNewItemDescription("");
+    toast.success(`Website updated: ${itemName} added to ${selectedRestaurant.name}.`);
+  };
+
+  const handleUpdateMenuItem = (
+    restaurantId: string,
+    itemId: string,
+    updates: {
+      name?: string;
+      category?: string;
+      price?: number;
+      description?: string;
+      popular?: boolean;
+    },
+    message: string
+  ) => {
+    updateMenuItem(restaurantId, itemId, updates);
+    toast.success(`Website updated: ${message}.`);
   };
 
   const handleLogin = async () => {
@@ -179,23 +200,6 @@ const Admin = () => {
     setIsUnlocked(false);
     setCurrentAdminEmail("");
     setLoginPassword("");
-  };
-
-  const handleResetWithPassword = async () => {
-    if (!currentAdminEmail) {
-      window.alert("No authenticated admin email found. Please log in again.");
-      return;
-    }
-    const input = window.prompt("Enter admin password to reset data:");
-    if (input === null) return;
-    try {
-      await signInWithFirebaseEmailPassword(currentAdminEmail, input);
-      resetRestaurants();
-    } catch (error) {
-      const message = error instanceof Error ? toFirebaseAuthErrorMessage(error.message) : "Reset cancelled.";
-      window.alert(message);
-      return;
-    }
   };
 
   if (!isUnlocked) {
@@ -252,7 +256,6 @@ const Admin = () => {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" onClick={() => void handleResetWithPassword}>Reset Data</Button>
             <Button variant="outline" onClick={handleLogout}>Logout</Button>
             <Link to="/">
               <Button>Back to site</Button>
@@ -310,6 +313,7 @@ const Admin = () => {
                     variant="destructive"
                     onClick={() => {
                       removeRestaurant(selectedRestaurant.id);
+                      toast.success(`Website updated: ${selectedRestaurant.name} removed.`);
                     }}
                   >
                     Delete Vendor
@@ -384,36 +388,56 @@ const Admin = () => {
                           <Input
                             defaultValue={item.name}
                             onBlur={(e) =>
-                              updateMenuItem(selectedRestaurant.id, item.id, { name: e.target.value.trim() || item.name })
+                              handleUpdateMenuItem(
+                                selectedRestaurant.id,
+                                item.id,
+                                { name: e.target.value.trim() || item.name },
+                                `${item.name} name changed`
+                              )
                             }
                           />
                           <Input
                             defaultValue={item.category}
                             onBlur={(e) =>
-                              updateMenuItem(selectedRestaurant.id, item.id, {
-                                category: e.target.value.trim() || item.category,
-                              })
+                              handleUpdateMenuItem(
+                                selectedRestaurant.id,
+                                item.id,
+                                { category: e.target.value.trim() || item.category },
+                                `${item.name} category changed`
+                              )
                             }
                           />
                           <Input
                             type="number"
                             defaultValue={item.price}
                             onBlur={(e) =>
-                              updateMenuItem(selectedRestaurant.id, item.id, {
-                                price: Number(e.target.value),
-                              })
+                              handleUpdateMenuItem(
+                                selectedRestaurant.id,
+                                item.id,
+                                { price: Number(e.target.value) },
+                                `${item.name} price changed`
+                              )
                             }
                           />
-                          <Button variant="destructive" onClick={() => removeMenuItem(selectedRestaurant.id, item.id)}>
+                          <Button
+                            variant="destructive"
+                            onClick={() => {
+                              removeMenuItem(selectedRestaurant.id, item.id);
+                              toast.success(`Website updated: ${item.name} removed.`);
+                            }}
+                          >
                             Delete Item
                           </Button>
                         </div>
                         <Textarea
                           defaultValue={item.description}
                           onBlur={(e) =>
-                            updateMenuItem(selectedRestaurant.id, item.id, {
-                              description: e.target.value,
-                            })
+                            handleUpdateMenuItem(
+                              selectedRestaurant.id,
+                              item.id,
+                              { description: e.target.value },
+                              `${item.name} description changed`
+                            )
                           }
                         />
                         <div className="flex items-center gap-2 text-sm">
@@ -421,9 +445,12 @@ const Admin = () => {
                             type="checkbox"
                             checked={!!item.popular}
                             onChange={(e) =>
-                              updateMenuItem(selectedRestaurant.id, item.id, {
-                                popular: e.target.checked,
-                              })
+                              handleUpdateMenuItem(
+                                selectedRestaurant.id,
+                                item.id,
+                                { popular: e.target.checked },
+                                `${item.name} popularity updated`
+                              )
                             }
                           />
                           <span>Popular item</span>

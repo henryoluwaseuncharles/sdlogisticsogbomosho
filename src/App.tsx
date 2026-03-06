@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import RestaurantDetail from "./pages/RestaurantDetail";
 import NotFound from "./pages/NotFound";
 import Admin from "./pages/Admin";
+import InstallAppButton from "@/components/InstallAppButton";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ const App = () => (
               <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <InstallAppButton />
           </BrowserRouter>
         </CartProvider>
       </RestaurantsProvider>

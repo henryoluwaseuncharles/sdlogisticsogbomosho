@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { useCart } from "@/contexts/CartContext";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { MapPin, Send } from "lucide-react";
@@ -118,12 +119,13 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
               <MapPin className="w-3.5 h-3.5 inline mr-1" />
               Delivery location in Ogbomosho
             </Label>
-            <Input
+            <Textarea
               id="checkout-location"
-              placeholder="e.g. Takie, near LAUTECH gate"
+              placeholder="e.g. Takie, near LAUTECH gate, opposite Zenith Bank, blue gate by the junction..."
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              maxLength={200}
+              maxLength={500}
+              className="min-h-[96px]"
             />
           </div>
 
