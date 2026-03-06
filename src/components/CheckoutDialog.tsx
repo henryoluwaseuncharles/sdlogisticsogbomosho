@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCart } from "@/contexts/CartContext";
-import { restaurants } from "@/data/restaurants";
+import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { MapPin, Send } from "lucide-react";
 
 const WHATSAPP_NUMBER = "2348130999548";
@@ -24,6 +24,7 @@ interface CheckoutDialogProps {
 
 const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProps) => {
   const { items, removeItem } = useCart();
+  const { restaurants } = useRestaurants();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");

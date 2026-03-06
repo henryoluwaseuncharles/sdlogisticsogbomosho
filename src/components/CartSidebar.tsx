@@ -3,11 +3,12 @@ import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import CheckoutDialog from "@/components/CheckoutDialog";
-import { restaurants } from "@/data/restaurants";
+import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { Link } from "react-router-dom";
 
 const CartSidebar = () => {
   const { items, totalItems, totalPrice, clearCart } = useCart();
+  const { restaurants } = useRestaurants();
   const [checkoutRestaurantId, setCheckoutRestaurantId] = useState<string | null>(null);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 

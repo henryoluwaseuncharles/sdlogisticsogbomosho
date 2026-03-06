@@ -1,0 +1,173 @@
+import { createContext, ReactNode, useContext, useMemo, useState } from "react";
+import { Restaurant, restaurants as seedRestaurants } from "@/data/restaurants";
+
+const STORAGE_KEY = "sd_restaurants_v1";
+
+type RestaurantInput = Omit<Restaurant, "id" | "menu"> & { id?: string; menu?: Restaurant["menu"] };
+type MenuItemInput = Omit<Restaurant["menu"][number], "id"> & { id?: string };
+
+interface RestaurantsContextType {
+  restaurants: Restaurant[];
+  addRestaurant: (input: RestaurantInput) => string;
+  updateRestaurant: (id: string, updates: Partial<Omit<Restaurant, "id" | "menu">>) => void;
+  removeRestaurant: (id: string) => void;
+  addMenuItem: (restaurantId: string, input: MenuItemInput) => string;
+  updateMenuItem: (
+    restaurantId: string,
+    itemId: string,
+    updates: Partial<Omit<Restaurant["menu"][number], "id">>
+  ) => void;
+  removeMenuItem: (restaurantId: string, itemId: string) => void;
+  resetRestaurants: () => void;
+}
+
+const RestaurantsContext = createContext<RestaurantsContextType | undefined>(undefined);
+
+const slugify = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const loadInitialRestaurants = (): Restaurant[] => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return seedRestaurants;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return seedRestaurants;
+    return parsed;
+  } catch {
+    return seedRestaurants;
+  }
+};
+
+export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
+  const [restaurants, setRestaurants] = useState<Restaurant[]>(loadInitialRestaurants);
+
+  const saveRestaurants = (next: Restaurant[]) => {
+    setRestaurants(next);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  };
+
+  const addRestaurant = (input: RestaurantInput) => {
+    const baseId = input.id?.trim() || slugify(input.name || "vendor");
+    let id = baseId || `vendor-${Date.now()}`;
+    let counter = 1;
+    while (restaurants.some((r) => r.id === id)) {
+      id = `${baseId}-${counter++}`;
+    }
+
+    const next: Restaurant = {
+      id,
+      name: input.name || "New Vendor",
+      cuisine: input.cuisine || "Cuisine",
+      rating: Number.isFinite(input.rating) ? input.rating : 4.5,
+      time: input.time || "20-30",
+      tag: input.tag ?? null,
+      img: input.img || "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&h=800&fit=crop",
+      description: input.description || "",
+      isDescriptionOnly: !!input.isDescriptionOnly,
+      menu: input.menu || [],
+    };
+
+    saveRestaurants([...restaurants, next]);
+    return id;
+  };
+
+  const updateRestaurant = (id: string, updates: Partial<Omit<Restaurant, "id" | "menu">>) => {
+    const next = restaurants.map((r) => (r.id === id ? { ...r, ...updates } : r));
+    saveRestaurants(next);
+  };
+
+  const removeRestaurant = (id: string) => {
+    const next = restaurants.filter((r) => r.id !== id);
+    saveRestaurants(next);
+  };
+
+  const addMenuItem = (restaurantId: string, input: MenuItemInput) => {
+    const baseItemId = input.id?.trim() || `${slugify(restaurantId)}-${Date.now()}`;
+    let itemId = baseItemId;
+
+    const target = restaurants.find((r) => r.id === restaurantId);
+    if (target) {
+      let counter = 1;
+      while (target.menu.some((m) => m.id === itemId)) {
+        itemId = `${baseItemId}-${counter++}`;
+      }
+    }
+
+    const next = restaurants.map((r) =>
+      r.id === restaurantId
+        ? {
+            ...r,
+            menu: [
+              ...r.menu,
+              {
+                id: itemId,
+                name: input.name || "New Item",
+                description: input.description || "",
+                price: Number.isFinite(input.price) ? input.price : 0,
+                category: input.category || "General",
+                image: input.image || undefined,
+                popular: !!input.popular,
+              },
+            ],
+          }
+        : r
+    );
+
+    saveRestaurants(next);
+    return itemId;
+  };
+
+  const updateMenuItem = (
+    restaurantId: string,
+    itemId: string,
+    updates: Partial<Omit<Restaurant["menu"][number], "id">>
+  ) => {
+    const next = restaurants.map((r) =>
+      r.id === restaurantId
+        ? {
+            ...r,
+            menu: r.menu.map((m) => (m.id === itemId ? { ...m, ...updates } : m)),
+          }
+        : r
+    );
+    saveRestaurants(next);
+  };
+
+  const removeMenuItem = (restaurantId: string, itemId: string) => {
+    const next = restaurants.map((r) =>
+      r.id === restaurantId ? { ...r, menu: r.menu.filter((m) => m.id !== itemId) } : r
+    );
+    saveRestaurants(next);
+  };
+
+  const resetRestaurants = () => {
+    localStorage.removeItem(STORAGE_KEY);
+    setRestaurants(seedRestaurants);
+  };
+
+  const value = useMemo(
+    () => ({
+      restaurants,
+      addRestaurant,
+      updateRestaurant,
+      removeRestaurant,
+      addMenuItem,
+      updateMenuItem,
+      removeMenuItem,
+      resetRestaurants,
+    }),
+    [restaurants]
+  );
+
+  return <RestaurantsContext.Provider value={value}>{children}</RestaurantsContext.Provider>;
+};
+
+export const useRestaurants = () => {
+  const ctx = useContext(RestaurantsContext);
+  if (!ctx) throw new Error("useRestaurants must be used within RestaurantsProvider");
+  return ctx;
+};

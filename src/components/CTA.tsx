@@ -23,7 +23,7 @@ const CTA = () => {
             className="mt-8 rounded-full gap-2 font-bold text-base px-8"
             onClick={() => window.open("https://wa.link/uy3e6z", "_blank")}
           >
-            Order now <ArrowRight className="w-4 h-4" />
+            Chat on WhatsApp <ArrowRight className="w-4 h-4" />
           </Button>
         </motion.div>
       </div>

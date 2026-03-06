@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import MobileCartDrawer from "@/components/MobileCartDrawer";
+import CartSidebar from "@/components/CartSidebar";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { getStoreStatus } from "@/lib/storeHours";
 import { useEffect, useState } from "react";
 
@@ -31,19 +33,28 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" className="font-medium">
-            Sign in
-          </Button>
           {/* Desktop cart button */}
-          <Button size="sm" className="gap-2 rounded-full relative hidden lg:inline-flex">
-            <ShoppingBag className="w-4 h-4" />
-            <span>Cart</span>
-            {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center">
-                {totalItems}
-              </span>
-            )}
-          </Button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button size="sm" className="gap-2 rounded-full relative hidden lg:inline-flex">
+                <ShoppingBag className="w-4 h-4" />
+                <span>Cart</span>
+                {totalItems > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center">
+                    {totalItems}
+                  </span>
+                )}
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto">
+              <SheetHeader>
+                <SheetTitle className="font-heading">Your Cart</SheetTitle>
+              </SheetHeader>
+              <div className="py-4">
+                <CartSidebar />
+              </div>
+            </SheetContent>
+          </Sheet>
           {/* Mobile cart drawer */}
           <MobileCartDrawer />
         </div>

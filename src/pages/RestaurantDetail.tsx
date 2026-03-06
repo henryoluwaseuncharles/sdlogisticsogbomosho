@@ -1,8 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Star, Clock, Plus, Minus, Flame, Send } from "lucide-react";
-import { restaurants } from "@/data/restaurants";
 import { useCart } from "@/contexts/CartContext";
+import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import CartSidebar from "@/components/CartSidebar";
@@ -10,11 +10,13 @@ import { useMemo, useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import MobileCartDrawer from "@/components/MobileCartDrawer";
 
 const WHATSAPP_NUMBER = "2348130999548";
 
 const RestaurantDetail = () => {
   const { id } = useParams();
+  const { restaurants } = useRestaurants();
   const restaurant = restaurants.find((r) => r.id === id);
   const { items, addItem, updateQuantity } = useCart();
   const [orderDescription, setOrderDescription] = useState("");
@@ -135,6 +137,14 @@ const RestaurantDetail = () => {
               </div>
             </div>
           ) : (
+            categories.length === 0 ? (
+              <div className="max-w-lg bg-card border border-border rounded-xl p-6">
+                <h2 className="font-heading text-xl font-bold text-foreground">Price list coming soon</h2>
+                <p className="text-sm text-muted-foreground mt-2">
+                  This vendor menu is being updated. Check back shortly.
+                </p>
+              </div>
+            ) : (
             categories.map((cat) => (
               <div key={cat} className="mb-10">
                 <h2 className="font-heading text-xl font-bold text-foreground mb-4">{cat}</h2>
@@ -202,6 +212,7 @@ const RestaurantDetail = () => {
                 </div>
               </div>
             ))
+            )
           )}
         </div>
 
@@ -211,6 +222,10 @@ const RestaurantDetail = () => {
             <CartSidebar />
           </div>
         </div>
+      </div>
+
+      <div className="fixed bottom-4 right-4 z-50 lg:hidden">
+        <MobileCartDrawer />
       </div>
     </div>
   );

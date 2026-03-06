@@ -6,6 +6,7 @@ import alicePlaceImg from "@/assets/alice-place.jpg";
 import alataMilkHoneyImg from "@/assets/alata-milk-honey.webp";
 import chickenRepublicImg from "@/assets/chicken-republic.jpg";
 import perozonaImg from "@/assets/perozona.jpg";
+import augustBrotherImg from "@/assets/August brother.jpg";
 
 export interface MenuItem {
   id: string;
@@ -334,10 +335,38 @@ export const restaurants: Restaurant[] = [
     img: "https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&h=400&fit=crop",
     description: "Mama's cooking at its finest. Hearty local meals with generous portions and unbeatable taste.",
     menu: [
-      { id: "is-1", name: "Amala Special", description: "Amala with ewedu, gbegiri, and assorted meat", price: 2000, category: "Swallow", popular: true },
-      { id: "is-2", name: "Beans & Plantain", description: "Honey beans with fried ripe plantain", price: 1500, category: "Local", popular: true },
-      { id: "is-3", name: "Yam Porridge", description: "Spicy yam pottage with palm oil and fish", price: 1500, category: "Local" },
-      { id: "is-4", name: "Moi Moi", description: "Steamed bean pudding with egg and fish", price: 500, category: "Sides" },
+      { id: "is-1", name: "Jollof Rice", description: "Single portion", price: 500, category: "Rice", popular: true },
+      { id: "is-2", name: "Fried Rice", description: "Single portion", price: 500, category: "Rice" },
+      { id: "is-3", name: "White Rice", description: "Single portion", price: 500, category: "Rice" },
+      { id: "is-4", name: "Beans", description: "Single portion", price: 500, category: "Rice" },
+      { id: "is-5", name: "White Spaghetti", description: "Single portion", price: 500, category: "Rice" },
+
+      { id: "is-6", name: "Small Bread", description: "Bread loaf (small)", price: 500, category: "Bread" },
+      { id: "is-7", name: "Big Bread", description: "Bread loaf (big)", price: 800, category: "Bread" },
+
+      { id: "is-8", name: "Amala", description: "Single wrap", price: 500, category: "Swallow", popular: true },
+      { id: "is-9", name: "Semo", description: "Single wrap", price: 500, category: "Swallow" },
+      { id: "is-10", name: "Eba", description: "Single wrap", price: 300, category: "Swallow" },
+      { id: "is-11", name: "Fufu", description: "Single wrap", price: 300, category: "Swallow" },
+      { id: "is-12", name: "Pounded Yam", description: "Single wrap", price: 500, category: "Swallow" },
+
+      { id: "is-13", name: "Gbegiri", description: "Soup", price: 0, category: "Soups" },
+      { id: "is-14", name: "Ewedu", description: "Soup", price: 0, category: "Soups" },
+      { id: "is-15", name: "Egusi", description: "Soup", price: 0, category: "Soups" },
+
+      { id: "is-16", name: "Wara", description: "Fried cheese (wara)", price: 500, category: "Sides" },
+      { id: "is-17", name: "Plantain", description: "Fried ripe plantain", price: 500, category: "Sides" },
+      { id: "is-18", name: "Moi Moi (Fish)", description: "Moi moi with fish", price: 550, category: "Sides" },
+      { id: "is-19", name: "Egg", description: "Boiled egg", price: 400, category: "Sides" },
+      { id: "is-20", name: "Bottle Water", description: "Bottled water", price: 250, category: "Drinks" },
+
+      { id: "is-21", name: "Assorted Meat", description: "Assorted meat portion", price: 500, category: "Protein" },
+      { id: "is-22", name: "Goat Meat", description: "Goat meat portion", price: 1500, category: "Protein", popular: true },
+      { id: "is-23", name: "Panla", description: "Fish portion", price: 550, category: "Protein" },
+      { id: "is-24", name: "Titus", description: "Fish portion", price: 1500, category: "Protein" },
+      { id: "is-25", name: "Ponmo", description: "Ponmo portion", price: 500, category: "Protein" },
+      { id: "is-26", name: "Fried Beef", description: "Fried beef portion", price: 300, category: "Protein" },
+      { id: "is-27", name: "Boiled Beef", description: "Boiled beef portion", price: 300, category: "Protein" },
     ],
   },
   {
@@ -348,13 +377,8 @@ export const restaurants: Restaurant[] = [
     time: "25-35",
     tag: null,
     img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop",
-    description: "Igbo delicacies prepared with authentic recipes. Ofe Nsala, Abacha, and more.",
-    menu: [
-      { id: "ig-1", name: "Ofe Nsala & Pounded Yam", description: "White soup with catfish and pounded yam", price: 3000, category: "Swallow", popular: true },
-      { id: "ig-2", name: "Abacha (African Salad)", description: "Cassava flakes with ugba and palm oil dressing", price: 1500, category: "Local" },
-      { id: "ig-3", name: "Ofe Oha & Fufu", description: "Ora leaf soup with assorted meat and fufu", price: 2500, category: "Swallow" },
-      { id: "ig-4", name: "Nkwobi", description: "Spicy cow foot in palm oil sauce", price: 3000, category: "Specials", popular: true },
-    ],
+    description: "Price list coming soon.",
+    menu: [],
   },
   {
     id: "bangees",
@@ -521,6 +545,65 @@ export const restaurants: Restaurant[] = [
       { id: "dj-45", name: "Big Sosa", description: "Large Sosa drink", price: 1500, category: "Drinks" },
       { id: "dj-46", name: "Bottle Water", description: "Bottled water", price: 300, category: "Drinks" },
       { id: "dj-47", name: "Purpy", description: "Purpy juice drink", price: 1800, category: "Drinks" },
+    ],
+  },
+  {
+    id: "august-kitchen",
+    name: "Agast Brother",
+    cuisine: "Rice, Pasta, Shawarma & Chops",
+    rating: 4.7,
+    time: "20-35",
+    tag: "New",
+    img: augustBrotherImg,
+    description: "Tasty rice specials, shawarma, pasta, protein, and drinks. Freshly made meals delivered fast in Ogbomosho.",
+    menu: [
+      // Rice
+      { id: "ag-1", name: "Chinese Rice", description: "Single portion", price: 1200, category: "Rice", popular: true },
+      { id: "ag-2", name: "August Special Rice", description: "Single portion", price: 1000, category: "Rice", popular: true },
+      { id: "ag-3", name: "Jollof Rice", description: "Single portion", price: 1000, category: "Rice" },
+      { id: "ag-4", name: "Fried Rice", description: "Single portion", price: 1000, category: "Rice" },
+      { id: "ag-5", name: "Village Rice", description: "Single portion", price: 1200, category: "Rice" },
+
+      // Yam and Fries
+      { id: "ag-6", name: "Yam Fries (7pcs)", description: "Crispy yam fries", price: 1500, category: "Yam & Fries", popular: true },
+      { id: "ag-7", name: "Yamarita (5pcs)", description: "Yam balls with filling", price: 1700, category: "Yam & Fries" },
+      { id: "ag-8", name: "Battered Yam (5pcs)", description: "Battered yam bites", price: 1700, category: "Yam & Fries" },
+      { id: "ag-9", name: "Yam Porridge", description: "Single portion", price: 1000, category: "Yam & Fries" },
+      { id: "ag-10", name: "Fries", description: "Potato fries", price: 2000, category: "Yam & Fries" },
+
+      // Protein and Assorted
+      { id: "ag-11", name: "Peppered Chicken", description: "Well-spiced chicken portion", price: 3500, category: "Protein & Assorted", popular: true },
+      { id: "ag-12", name: "Peppered Wings (3pcs)", description: "Three pieces of wings", price: 2000, category: "Protein & Assorted" },
+      { id: "ag-13", name: "Peppered Goat Meat", description: "Spicy goat meat", price: 1800, category: "Protein & Assorted" },
+      { id: "ag-14", name: "Asun", description: "Peppered goat asun", price: 2000, category: "Protein & Assorted" },
+      { id: "ag-15", name: "Boiled Egg", description: "Boiled egg side", price: 500, category: "Protein & Assorted" },
+
+      // Shawarma
+      { id: "ag-16", name: "Shawarma (Regular)", description: "Chicken or beef", price: 3700, category: "Shawarma", popular: true },
+      { id: "ag-17", name: "Shawarma (Jumbo)", description: "Chicken or beef", price: 5000, category: "Shawarma" },
+
+      // Pasta
+      { id: "ag-18", name: "Chicken Stir Fry Pasta", description: "Single portion", price: 1000, category: "Pasta" },
+      { id: "ag-19", name: "Seafood Pasta", description: "Single portion", price: 1500, category: "Pasta", popular: true },
+      { id: "ag-20", name: "August Creamy Special Pasta", description: "Single portion", price: 1500, category: "Pasta" },
+
+      // Pizza and Pastry
+      { id: "ag-21", name: "Pizza (Standard)", description: "Chicken or beef", price: 8000, category: "Pizza" },
+      { id: "ag-22", name: "Pizza (Large)", description: "Chicken or beef", price: 9500, category: "Pizza" },
+      { id: "ag-23", name: "Meat Pie", description: "Freshly baked", price: 1000, category: "Pastry" },
+      { id: "ag-24", name: "Chicken Pie", description: "Freshly baked", price: 1000, category: "Pastry" },
+      { id: "ag-25", name: "Salad", description: "Fresh mixed salad", price: 1000, category: "Pastry" },
+
+      // Drinks
+      { id: "ag-26", name: "Chi Active", description: "Fruit drink", price: 2000, category: "Drinks" },
+      { id: "ag-27", name: "Chi Exotic", description: "Fruit drink", price: 2000, category: "Drinks" },
+      { id: "ag-28", name: "Hollandia", description: "Yoghurt drink", price: 2200, category: "Drinks" },
+      { id: "ag-29", name: "Fresho", description: "Soft drink", price: 800, category: "Drinks" },
+      { id: "ag-30", name: "5 Alive Pulpy", description: "Fruit drink", price: 1500, category: "Drinks" },
+      { id: "ag-31", name: "Can Coke / Fanta / Sprite", description: "Can soft drink", price: 700, category: "Drinks" },
+      { id: "ag-32", name: "Can Schweppes", description: "Can soft drink", price: 700, category: "Drinks" },
+      { id: "ag-33", name: "Monster", description: "Energy drink", price: 1500, category: "Drinks" },
+      { id: "ag-34", name: "Water", description: "Bottled water", price: 250, category: "Drinks" },
     ],
   },
 ];

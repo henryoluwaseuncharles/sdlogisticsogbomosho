@@ -2,9 +2,11 @@ import { motion } from "framer-motion";
 import { Star, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
-import { restaurants } from "@/data/restaurants";
+import { useRestaurants } from "@/contexts/RestaurantsContext";
 
 const Restaurants = () => {
+  const { restaurants } = useRestaurants();
+
   return (
     <section className="py-16 bg-muted/50">
       <div className="container mx-auto px-4">
