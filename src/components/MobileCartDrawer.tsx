@@ -3,14 +3,19 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { useCart } from "@/contexts/CartContext";
 import CartSidebar from "@/components/CartSidebar";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-const MobileCartDrawer = () => {
+interface MobileCartDrawerProps {
+  buttonClassName?: string;
+}
+
+const MobileCartDrawer = ({ buttonClassName }: MobileCartDrawerProps) => {
   const { totalItems, totalPrice } = useCart();
 
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button size="sm" className="gap-2 rounded-full relative lg:hidden">
+        <Button size="sm" className={cn("gap-2 rounded-full relative lg:hidden", buttonClassName)}>
           <ShoppingBag className="w-4 h-4" />
           <span className="hidden sm:inline">Cart</span>
           {totalItems > 0 && (

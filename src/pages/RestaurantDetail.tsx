@@ -231,8 +231,8 @@ const RestaurantDetail = () => {
         </div>
       </div>
 
-      <div className="fixed bottom-4 right-4 z-50 lg:hidden">
-        <MobileCartDrawer />
+      <div className="fixed bottom-4 right-4 z-50">
+        <MobileCartDrawer buttonClassName="lg:inline-flex shadow-lg" />
       </div>
     </div>
   );
