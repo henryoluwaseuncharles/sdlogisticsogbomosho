@@ -30,6 +30,37 @@ const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
+const REQUIRED_MENU_PATCHES: Record<string, Restaurant["menu"][number][]> = {
+  "alice-place": [{ id: "ap-57", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
+  "alata-milk-and-honey": [{ id: "amh-56", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
+  "lagos-kitchen": [{ id: "lk-26", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
+  "iya-samad": [{ id: "is-28", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
+  "iya-igbo": [{ id: "ii-1", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
+  "wa-wewo": [
+    { id: "ww-23", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
+    { id: "ww-24", name: "Efo", description: "Soup", price: 0, category: "Soups" },
+    { id: "ww-25", name: "Ewedu", description: "Soup", price: 0, category: "Soups" },
+    { id: "ww-26", name: "Abula", description: "Soup", price: 0, category: "Soups" },
+    { id: "ww-27", name: "Egusi", description: "Soup", price: 0, category: "Soups" },
+  ],
+  "august-kitchen": [{ id: "ag-35", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
+};
+
+const ensureRequiredMenuPatches = (restaurant: Restaurant): Restaurant => {
+  const patches = REQUIRED_MENU_PATCHES[restaurant.id];
+  if (!patches?.length) return restaurant;
+
+  const normalizedNames = new Set(restaurant.menu.map((item) => item.name.trim().toLowerCase()));
+  const normalizedIds = new Set(restaurant.menu.map((item) => item.id));
+  const missing = patches.filter(
+    (patch) => !normalizedIds.has(patch.id) && !normalizedNames.has(patch.name.trim().toLowerCase())
+  );
+
+  if (missing.length === 0) return restaurant;
+
+  return { ...restaurant, menu: [...restaurant.menu, ...missing] };
+};
+
 const loadInitialRestaurants = (): Restaurant[] => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -38,13 +69,15 @@ const loadInitialRestaurants = (): Restaurant[] => {
     if (!Array.isArray(parsed)) return seedRestaurants;
     return parsed.map((restaurant) => {
       if (!restaurant || typeof restaurant !== "object") return restaurant;
-      if (restaurant.id !== "iya-samad") return restaurant as Restaurant;
+      if (restaurant.id !== "iya-samad") {
+        return ensureRequiredMenuPatches(restaurant as Restaurant);
+      }
 
       const seededIyaSamad = seedRestaurants.find((r) => r.id === "iya-samad");
-      if (!seededIyaSamad) return restaurant as Restaurant;
+      if (!seededIyaSamad) return ensureRequiredMenuPatches(restaurant as Restaurant);
 
       // Keep admin edits, but always align this vendor's image with current seed asset.
-      return { ...restaurant, img: seededIyaSamad.img } as Restaurant;
+      return ensureRequiredMenuPatches({ ...restaurant, img: seededIyaSamad.img } as Restaurant);
     });
   } catch {
     return seedRestaurants;
