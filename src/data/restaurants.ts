@@ -135,6 +135,7 @@ export const restaurants: Restaurant[] = [
       { id: "ap-55", name: "Chivita Exotic", description: "Chivita exotic juice", price: 2000, category: "Drinks" },
       // Desserts
       { id: "ap-56", name: "Ice Cream (Medium)", description: "Creamy ice cream - medium cup", price: 3000, category: "Desserts" },
+      { id: "ap-57", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -207,6 +208,7 @@ export const restaurants: Restaurant[] = [
       { id: "amh-53", name: "Plastic Takeaway", description: "Plastic takeaway container", price: 300, category: "Containers" },
       { id: "amh-54", name: "Foam Pack", description: "Foam takeaway pack", price: 100, category: "Containers" },
       { id: "amh-55", name: "Alata Designed Package", description: "Branded Alata packaging", price: 1000, category: "Containers" },
+      { id: "amh-56", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -250,6 +252,7 @@ export const restaurants: Restaurant[] = [
       { id: "lk-24", name: "Wara", description: "Local cheese (wara)", price: 600, category: "Protein" },
       // Sides
       { id: "lk-25", name: "Plantain", description: "Fried ripe plantain", price: 100, category: "Sides" },
+      { id: "lk-26", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -368,6 +371,7 @@ export const restaurants: Restaurant[] = [
       { id: "is-25", name: "Ponmo", description: "Ponmo portion", price: 500, category: "Protein" },
       { id: "is-26", name: "Fried Beef", description: "Fried beef portion", price: 300, category: "Protein" },
       { id: "is-27", name: "Boiled Beef", description: "Boiled beef portion", price: 300, category: "Protein" },
+      { id: "is-28", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -379,7 +383,7 @@ export const restaurants: Restaurant[] = [
     tag: null,
     img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop",
     description: "Price list coming soon.",
-    menu: [],
+    menu: [{ id: "ii-1", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
   },
   {
     id: "bangees",
@@ -483,6 +487,7 @@ export const restaurants: Restaurant[] = [
       { id: "ww-20", name: "Peppered Panla (Small)", description: "Peppered stockfish - small size", price: 1000, category: "Protein" },
       { id: "ww-21", name: "Peppered Panla (Medium)", description: "Peppered stockfish - medium size", price: 1200, category: "Protein" },
       { id: "ww-22", name: "Peppered Panla (Large)", description: "Peppered stockfish - large size", price: 1500, category: "Protein" },
+      { id: "ww-23", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -605,6 +610,7 @@ export const restaurants: Restaurant[] = [
       { id: "ag-32", name: "Can Schweppes", description: "Can soft drink", price: 700, category: "Drinks" },
       { id: "ag-33", name: "Monster", description: "Energy drink", price: 1500, category: "Drinks" },
       { id: "ag-34", name: "Water", description: "Bottled water", price: 250, category: "Drinks" },
+      { id: "ag-35", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
 ];
