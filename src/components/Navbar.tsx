@@ -19,12 +19,20 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-      <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <Link to="/" className="font-heading text-2xl font-bold text-primary flex items-center gap-2">
-          SD<span className="text-foreground"> Logistics</span>
-          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${status.isOpen ? "bg-green-500/15 text-green-600" : "bg-destructive/15 text-destructive"}`}>
-            {status.isOpen ? "Open" : "Closed"}
-          </span>
+      <div className="container mx-auto flex items-center justify-between h-20 px-4">
+        <Link to="/" className="flex items-center">
+          <div className="flex flex-col leading-tight">
+            <div className="font-heading text-2xl font-bold flex items-center gap-2">
+              <span className="text-primary">SD</span>
+              <span className="text-foreground">Logistics</span>
+              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${status.isOpen ? "bg-green-500/15 text-green-600" : "bg-destructive/15 text-destructive"}`}>
+                {status.isOpen ? "Open" : "Closed"}
+              </span>
+            </div>
+            <span className="text-sm md:text-base font-bold text-foreground">
+              {status.greeting}
+            </span>
+          </div>
         </Link>
 
         <div className="hidden md:flex items-center gap-1 text-sm text-muted-foreground bg-muted rounded-full px-4 py-2">
