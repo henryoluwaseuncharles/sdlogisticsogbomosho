@@ -44,11 +44,11 @@ const Navbar = () => {
           {/* Desktop cart button */}
           <Sheet>
             <SheetTrigger asChild>
-              <Button size="sm" className="gap-2 rounded-full relative hidden lg:inline-flex">
+              <Button className="gap-2 rounded-full relative hidden lg:inline-flex h-11 px-5 text-base font-semibold shadow-lg">
                 <ShoppingBag className="w-4 h-4" />
                 <span>Cart</span>
                 {totalItems > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center">
                     {totalItems}
                   </span>
                 )}

@@ -224,7 +224,7 @@ const RestaurantDetail = () => {
         </div>
 
         {/* Cart sidebar - desktop */}
-        <div className="hidden lg:block w-80 shrink-0">
+        <div className="hidden lg:block w-96 shrink-0">
           <div className="sticky top-20">
             <CartSidebar />
           </div>
