@@ -1,5 +1,5 @@
-const CACHE_NAME = "sd-logistics-v1";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/sd-icon.svg"];
+const CACHE_NAME = "sd-logistics-v2";
+const APP_SHELL = ["/manifest.webmanifest", "/sd-icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -28,8 +28,26 @@ self.addEventListener("fetch", (event) => {
 
   if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request).catch(() => caches.match("/index.html").then((cached) => cached || Response.error()))
+      fetch(event.request).catch(async () => {
+        const cachedIndex = await caches.match("/index.html");
+        if (cachedIndex) return cachedIndex;
+        const cachedRoot = await caches.match("/");
+        return cachedRoot || Response.error();
+      })
     );
+    return;
+  }
+
+  // Cache static assets, but avoid caching HTML responses to reduce stale app shell issues.
+  const cacheableDestinations = ["script", "style", "image", "font"];
+  const shouldCacheResponse =
+    cacheableDestinations.includes(event.request.destination) ||
+    event.request.url.endsWith(".webmanifest") ||
+    event.request.url.endsWith(".ico") ||
+    event.request.url.endsWith(".svg");
+
+  if (!shouldCacheResponse) {
+    event.respondWith(fetch(event.request));
     return;
   }
 

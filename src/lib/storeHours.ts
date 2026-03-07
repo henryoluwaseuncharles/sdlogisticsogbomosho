@@ -34,18 +34,6 @@ const formatMinutes = (minutesFromMidnight: number) => {
 };
 
 const getLagosNowParts = () => {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: LAGOS_TIMEZONE,
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(new Date());
-
-  const weekdayPart = parts.find((part) => part.type === "weekday")?.value ?? "Mon";
-  const hourPart = Number(parts.find((part) => part.type === "hour")?.value ?? "0");
-  const minutePart = Number(parts.find((part) => part.type === "minute")?.value ?? "0");
-
   const shortToDay: Record<string, DayKey> = {
     Sun: "sun",
     Mon: "mon",
@@ -56,10 +44,35 @@ const getLagosNowParts = () => {
     Sat: "sat",
   };
 
-  return {
-    day: shortToDay[weekdayPart] ?? "mon",
-    minutesNow: hourPart * 60 + minutePart,
-  };
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: LAGOS_TIMEZONE,
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(new Date());
+
+    const weekdayPart = parts.find((part) => part.type === "weekday")?.value ?? "Mon";
+    const hourPart = Number(parts.find((part) => part.type === "hour")?.value ?? "0");
+    const minutePart = Number(parts.find((part) => part.type === "minute")?.value ?? "0");
+
+    return {
+      day: shortToDay[weekdayPart] ?? "mon",
+      minutesNow: hourPart * 60 + minutePart,
+    };
+  } catch {
+    // Fallback if Intl/timeZone APIs are partially unavailable.
+    const now = new Date(Date.now() + 60 * 60 * 1000);
+    const utcDay = now.getUTCDay();
+    const utcHour = now.getUTCHours();
+    const utcMinute = now.getUTCMinutes();
+    const dayKeys: DayKey[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+    return {
+      day: dayKeys[utcDay] ?? "mon",
+      minutesNow: utcHour * 60 + utcMinute,
+    };
+  }
 };
 
 const getGreeting = (hour24: number) => {
