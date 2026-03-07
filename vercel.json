@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/googlecb9e51eb95e8bac4.html",
+      "destination": "/googlecb9e51eb95e8bac4.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
