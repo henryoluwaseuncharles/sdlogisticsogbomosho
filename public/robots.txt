@@ -1,4 +1,4 @@
-User-agent: Googlebot
+﻿User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
@@ -13,5 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-# Replace YOUR_DOMAIN with your real live domain (no trailing slash).
-Sitemap: https://YOUR_DOMAIN/sitemap.xml
+Sitemap: https://sdlogisticsogbomosho.vercel.app/sitemap.xml
