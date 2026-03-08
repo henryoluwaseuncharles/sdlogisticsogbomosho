@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Replace YOUR_DOMAIN with your real live domain (no trailing slash).
+Sitemap: https://YOUR_DOMAIN/sitemap.xml
