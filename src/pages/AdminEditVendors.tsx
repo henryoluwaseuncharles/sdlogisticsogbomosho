@@ -1,0 +1,292 @@
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
+import AdminShell from "@/components/admin/AdminShell";
+import { useRestaurants } from "@/contexts/RestaurantsContext";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+
+const AdminEditVendors = () => {
+  const { restaurants, updateRestaurant, removeRestaurant, addMenuItem, updateMenuItem, removeMenuItem } =
+    useRestaurants();
+
+  const [selectedId, setSelectedId] = useState<string | null>(restaurants[0]?.id ?? null);
+  const selectedRestaurant = useMemo(
+    () => restaurants.find((restaurant) => restaurant.id === selectedId) ?? null,
+    [restaurants, selectedId]
+  );
+
+  const [vendorName, setVendorName] = useState("");
+  const [vendorCuisine, setVendorCuisine] = useState("");
+  const [vendorRating, setVendorRating] = useState("4.5");
+  const [vendorTime, setVendorTime] = useState("20-30");
+  const [vendorTag, setVendorTag] = useState("");
+  const [vendorImage, setVendorImage] = useState("");
+  const [vendorDescription, setVendorDescription] = useState("");
+  const [vendorDescriptionOnly, setVendorDescriptionOnly] = useState(false);
+
+  const [newItemName, setNewItemName] = useState("");
+  const [newItemCategory, setNewItemCategory] = useState("General");
+  const [newItemPrice, setNewItemPrice] = useState("0");
+  const [newItemDescription, setNewItemDescription] = useState("");
+
+  useEffect(() => {
+    if (!restaurants.length) {
+      setSelectedId(null);
+      return;
+    }
+    if (!selectedId || !restaurants.some((restaurant) => restaurant.id === selectedId)) {
+      setSelectedId(restaurants[0].id);
+    }
+  }, [restaurants, selectedId]);
+
+  useEffect(() => {
+    if (!selectedRestaurant) return;
+    setVendorName(selectedRestaurant.name);
+    setVendorCuisine(selectedRestaurant.cuisine);
+    setVendorRating(String(selectedRestaurant.rating));
+    setVendorTime(selectedRestaurant.time);
+    setVendorTag(selectedRestaurant.tag ?? "");
+    setVendorImage(selectedRestaurant.img);
+    setVendorDescription(selectedRestaurant.description);
+    setVendorDescriptionOnly(!!selectedRestaurant.isDescriptionOnly);
+  }, [selectedRestaurant]);
+
+  const handleSaveVendor = () => {
+    if (!selectedRestaurant) return;
+    const updatedName = vendorName.trim() || selectedRestaurant.name;
+    updateRestaurant(selectedRestaurant.id, {
+      name: updatedName,
+      cuisine: vendorCuisine.trim() || selectedRestaurant.cuisine,
+      rating: Number(vendorRating) || selectedRestaurant.rating,
+      time: vendorTime.trim() || selectedRestaurant.time,
+      tag: vendorTag.trim() || null,
+      img: vendorImage.trim() || selectedRestaurant.img,
+      description: vendorDescription.trim(),
+      isDescriptionOnly: vendorDescriptionOnly,
+    });
+    toast.success(`Website updated: ${updatedName} saved.`);
+  };
+
+  const handleAddMenuItem = () => {
+    if (!selectedRestaurant) return;
+    const itemName = newItemName.trim() || "New Item";
+    addMenuItem(selectedRestaurant.id, {
+      name: itemName,
+      category: newItemCategory.trim() || "General",
+      price: Number(newItemPrice) || 0,
+      description: newItemDescription.trim(),
+    });
+    setNewItemName("");
+    setNewItemCategory("General");
+    setNewItemPrice("0");
+    setNewItemDescription("");
+    toast.success(`Website updated: ${itemName} added to ${selectedRestaurant.name}.`);
+  };
+
+  const handleUpdateMenuItem = (
+    restaurantId: string,
+    itemId: string,
+    updates: {
+      name?: string;
+      category?: string;
+      price?: number;
+      description?: string;
+      popular?: boolean;
+    },
+    message: string
+  ) => {
+    updateMenuItem(restaurantId, itemId, updates);
+    toast.success(`Website updated: ${message}.`);
+  };
+
+  return (
+    <AdminShell title="Edit Vendors & Price List">
+      <div className="grid grid-cols-1 lg:grid-cols-[320px,1fr] gap-6">
+        <div className="bg-card border border-border rounded-xl p-4 space-y-4 h-fit">
+          <h2 className="font-heading font-bold text-foreground">Vendors</h2>
+          <div className="space-y-2 max-h-[60vh] overflow-y-auto">
+            {restaurants.map((vendor) => (
+              <button
+                key={vendor.id}
+                onClick={() => setSelectedId(vendor.id)}
+                className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                  selectedId === vendor.id ? "border-primary bg-primary/10" : "border-border hover:bg-muted"
+                }`}
+              >
+                <p className="font-semibold text-sm text-foreground">{vendor.name}</p>
+                <p className="text-xs text-muted-foreground">{vendor.cuisine}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {selectedRestaurant ? (
+          <div className="bg-card border border-border rounded-xl p-4 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-heading font-bold text-foreground">Edit Vendor: {selectedRestaurant.name}</h2>
+              <Button
+                variant="destructive"
+                onClick={() => {
+                  removeRestaurant(selectedRestaurant.id);
+                  toast.success(`Website updated: ${selectedRestaurant.name} removed.`);
+                }}
+              >
+                Delete Vendor
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <Label>Name</Label>
+                <Input value={vendorName} onChange={(e) => setVendorName(e.target.value)} />
+              </div>
+              <div className="space-y-1">
+                <Label>Cuisine</Label>
+                <Input value={vendorCuisine} onChange={(e) => setVendorCuisine(e.target.value)} />
+              </div>
+              <div className="space-y-1">
+                <Label>Rating</Label>
+                <Input value={vendorRating} onChange={(e) => setVendorRating(e.target.value)} />
+              </div>
+              <div className="space-y-1">
+                <Label>Delivery Time</Label>
+                <Input value={vendorTime} onChange={(e) => setVendorTime(e.target.value)} />
+              </div>
+              <div className="space-y-1">
+                <Label>Tag</Label>
+                <Input value={vendorTag} onChange={(e) => setVendorTag(e.target.value)} />
+              </div>
+              <div className="space-y-1">
+                <Label>Image</Label>
+                <Input value={vendorImage} onChange={(e) => setVendorImage(e.target.value)} />
+              </div>
+            </div>
+            <div className="space-y-1">
+              <Label>Description</Label>
+              <Textarea value={vendorDescription} onChange={(e) => setVendorDescription(e.target.value)} />
+            </div>
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input
+                type="checkbox"
+                checked={vendorDescriptionOnly}
+                onChange={(e) => setVendorDescriptionOnly(e.target.checked)}
+              />
+              Description-only vendor (no listed menu)
+            </label>
+            <Button onClick={handleSaveVendor}>Save Vendor</Button>
+
+            <div className="pt-3 border-t border-border space-y-3">
+              <h3 className="font-heading font-bold text-foreground">Add Menu Item</h3>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
+                <Input placeholder="Name" value={newItemName} onChange={(e) => setNewItemName(e.target.value)} />
+                <Input
+                  placeholder="Category"
+                  value={newItemCategory}
+                  onChange={(e) => setNewItemCategory(e.target.value)}
+                />
+                <Input placeholder="Price" value={newItemPrice} onChange={(e) => setNewItemPrice(e.target.value)} />
+                <Button onClick={handleAddMenuItem}>Add Item</Button>
+              </div>
+              <Textarea
+                placeholder="Description"
+                value={newItemDescription}
+                onChange={(e) => setNewItemDescription(e.target.value)}
+              />
+            </div>
+
+            <div className="pt-3 border-t border-border space-y-2">
+              <h3 className="font-heading font-bold text-foreground">
+                Menu Items ({selectedRestaurant.menu.length})
+              </h3>
+              <div className="space-y-3">
+                {selectedRestaurant.menu.map((item) => (
+                  <div key={item.id} className="border border-border rounded-lg p-3 space-y-2">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
+                      <Input
+                        defaultValue={item.name}
+                        onBlur={(e) =>
+                          handleUpdateMenuItem(
+                            selectedRestaurant.id,
+                            item.id,
+                            { name: e.target.value.trim() || item.name },
+                            `${item.name} name changed`
+                          )
+                        }
+                      />
+                      <Input
+                        defaultValue={item.category}
+                        onBlur={(e) =>
+                          handleUpdateMenuItem(
+                            selectedRestaurant.id,
+                            item.id,
+                            { category: e.target.value.trim() || item.category },
+                            `${item.name} category changed`
+                          )
+                        }
+                      />
+                      <Input
+                        type="number"
+                        defaultValue={item.price}
+                        onBlur={(e) =>
+                          handleUpdateMenuItem(
+                            selectedRestaurant.id,
+                            item.id,
+                            { price: Number(e.target.value) },
+                            `${item.name} price changed`
+                          )
+                        }
+                      />
+                      <Button
+                        variant="destructive"
+                        onClick={() => {
+                          removeMenuItem(selectedRestaurant.id, item.id);
+                          toast.success(`Website updated: ${item.name} removed.`);
+                        }}
+                      >
+                        Delete Item
+                      </Button>
+                    </div>
+                    <Textarea
+                      defaultValue={item.description}
+                      onBlur={(e) =>
+                        handleUpdateMenuItem(
+                          selectedRestaurant.id,
+                          item.id,
+                          { description: e.target.value },
+                          `${item.name} description changed`
+                        )
+                      }
+                    />
+                    <div className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={!!item.popular}
+                        onChange={(e) =>
+                          handleUpdateMenuItem(
+                            selectedRestaurant.id,
+                            item.id,
+                            { popular: e.target.checked },
+                            `${item.name} popularity updated`
+                          )
+                        }
+                      />
+                      <span>Popular item</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="bg-card border border-border rounded-xl p-6">
+            <p className="text-sm text-muted-foreground">No vendor available. Add one from the Add Vendor page.</p>
+          </div>
+        )}
+      </div>
+    </AdminShell>
+  );
+};
+
+export default AdminEditVendors;

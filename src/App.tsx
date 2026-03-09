@@ -9,7 +9,11 @@ import Index from "./pages/Index";
 import RestaurantDetail from "./pages/RestaurantDetail";
 import NotFound from "./pages/NotFound";
 import Admin from "./pages/Admin";
+import AdminEditVendors from "./pages/AdminEditVendors";
+import AdminAddVendor from "./pages/AdminAddVendor";
+import AdminVendorAvailability from "./pages/AdminVendorAvailability";
 import InstallAppButton from "@/components/InstallAppButton";
+import FoodReminderNotifications from "@/components/FoodReminderNotifications";
 
 const queryClient = new QueryClient();
 
@@ -25,9 +29,13 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/restaurant/:id" element={<RestaurantDetail />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/admin/vendors/edit" element={<AdminEditVendors />} />
+              <Route path="/admin/vendors/new" element={<AdminAddVendor />} />
+              <Route path="/admin/vendors/availability" element={<AdminVendorAvailability />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <InstallAppButton />
+            <FoodReminderNotifications />
           </BrowserRouter>
         </CartProvider>
       </RestaurantsProvider>

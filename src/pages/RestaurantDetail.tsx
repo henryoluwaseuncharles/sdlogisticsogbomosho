@@ -23,6 +23,7 @@ const RestaurantDetail = () => {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerLocation, setCustomerLocation] = useState("");
+  const isVendorClosed = restaurant?.isOpen === false;
 
   const categories = useMemo(() => {
     if (!restaurant) return [];
@@ -48,6 +49,13 @@ const RestaurantDetail = () => {
       <div className="relative h-64 md:h-80">
         <img src={restaurant.img} alt={restaurant.name} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
+        {isVendorClosed && (
+          <div className="absolute inset-0 bg-foreground/50 flex items-center justify-center">
+            <span className="rounded-full bg-destructive px-4 py-1.5 text-sm font-bold text-destructive-foreground">
+              Not Available
+            </span>
+          </div>
+        )}
         <Link
           to="/"
           className="absolute top-4 left-4 w-10 h-10 rounded-full bg-card/90 backdrop-blur flex items-center justify-center hover:bg-card transition-colors"
@@ -76,13 +84,25 @@ const RestaurantDetail = () => {
 
       <div className="container mx-auto px-4 py-2">
         <p className="text-sm text-muted-foreground max-w-2xl">{restaurant.description}</p>
+        {isVendorClosed && (
+          <p className="mt-2 text-sm font-semibold text-destructive">
+            This vendor is currently closed. Prices are unavailable until the vendor reopens.
+          </p>
+        )}
       </div>
 
       {/* Menu + Cart */}
       <div className="container mx-auto px-4 py-6 flex gap-8">
         {/* Menu */}
         <div className="flex-1 min-w-0">
-          {restaurant.isDescriptionOnly ? (
+          {isVendorClosed ? (
+            <div className="max-w-lg bg-card border border-border rounded-xl p-6">
+              <h2 className="font-heading text-xl font-bold text-foreground">Vendor Not Available</h2>
+              <p className="text-sm text-muted-foreground mt-2">
+                This vendor is currently closed. Please check back later.
+              </p>
+            </div>
+          ) : restaurant.isDescriptionOnly ? (
             <div className="max-w-lg">
               <h2 className="font-heading text-xl font-bold text-foreground mb-2">What do you need?</h2>
               <p className="text-sm text-muted-foreground mb-6">

@@ -18,6 +18,7 @@ interface RestaurantsContextType {
     updates: Partial<Omit<Restaurant["menu"][number], "id">>
   ) => void;
   removeMenuItem: (restaurantId: string, itemId: string) => void;
+  syncWithSeedVendors: () => number;
   resetRestaurants: () => void;
 }
 
@@ -61,26 +62,52 @@ const ensureRequiredMenuPatches = (restaurant: Restaurant): Restaurant => {
   return { ...restaurant, menu: [...restaurant.menu, ...missing] };
 };
 
+const normalizeRestaurant = (restaurant: Restaurant): Restaurant => ({
+  ...restaurant,
+  isOpen: restaurant.isOpen !== false,
+});
+
+const alignRestaurantWithSeedRules = (restaurant: Restaurant): Restaurant => {
+  if (restaurant.id !== "iya-samad") {
+    return normalizeRestaurant(ensureRequiredMenuPatches(restaurant));
+  }
+
+  const seededIyaSamad = seedRestaurants.find((r) => r.id === "iya-samad");
+  if (!seededIyaSamad) return normalizeRestaurant(ensureRequiredMenuPatches(restaurant));
+
+  // Keep admin edits, but always align this vendor's image with current seed asset.
+  return normalizeRestaurant(ensureRequiredMenuPatches({ ...restaurant, img: seededIyaSamad.img }));
+};
+
+const mergeWithSeedVendors = (currentRestaurants: Restaurant[]) => {
+  const base = currentRestaurants.map(alignRestaurantWithSeedRules);
+  const existingIds = new Set(base.map((restaurant) => restaurant.id));
+  const missingSeedVendors = seedRestaurants
+    .filter((restaurant) => !existingIds.has(restaurant.id))
+    .map((restaurant) => alignRestaurantWithSeedRules(restaurant));
+
+  return {
+    merged: [...base, ...missingSeedVendors],
+    addedCount: missingSeedVendors.length,
+  };
+};
+
 const loadInitialRestaurants = (): Restaurant[] => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return seedRestaurants;
+    if (!raw) return seedRestaurants.map(normalizeRestaurant);
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return seedRestaurants;
-    return parsed.map((restaurant) => {
+    if (!Array.isArray(parsed)) return seedRestaurants.map(normalizeRestaurant);
+    const storedRestaurants = parsed.map((restaurant) => {
       if (!restaurant || typeof restaurant !== "object") return restaurant;
-      if (restaurant.id !== "iya-samad") {
-        return ensureRequiredMenuPatches(restaurant as Restaurant);
-      }
-
-      const seededIyaSamad = seedRestaurants.find((r) => r.id === "iya-samad");
-      if (!seededIyaSamad) return ensureRequiredMenuPatches(restaurant as Restaurant);
-
-      // Keep admin edits, but always align this vendor's image with current seed asset.
-      return ensureRequiredMenuPatches({ ...restaurant, img: seededIyaSamad.img } as Restaurant);
+      return alignRestaurantWithSeedRules(restaurant as Restaurant);
     });
+    const safeRestaurants = storedRestaurants.filter(
+      (restaurant): restaurant is Restaurant => !!restaurant && typeof restaurant === "object" && "id" in restaurant
+    );
+    return mergeWithSeedVendors(safeRestaurants).merged;
   } catch {
-    return seedRestaurants;
+    return seedRestaurants.map(normalizeRestaurant);
   }
 };
 
@@ -107,6 +134,7 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
       rating: Number.isFinite(input.rating) ? input.rating : 4.5,
       time: input.time || "20-30",
       tag: input.tag ?? null,
+      isOpen: input.isOpen !== false,
       img: input.img || "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&h=800&fit=crop",
       description: input.description || "",
       isDescriptionOnly: !!input.isDescriptionOnly,
@@ -186,9 +214,15 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
     saveRestaurants(next);
   };
 
+  const syncWithSeedVendors = () => {
+    const { merged, addedCount } = mergeWithSeedVendors(restaurants);
+    saveRestaurants(merged);
+    return addedCount;
+  };
+
   const resetRestaurants = () => {
     localStorage.removeItem(STORAGE_KEY);
-    setRestaurants(seedRestaurants);
+    setRestaurants(seedRestaurants.map(normalizeRestaurant));
   };
 
   const value = useMemo(
@@ -200,6 +234,7 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
       addMenuItem,
       updateMenuItem,
       removeMenuItem,
+      syncWithSeedVendors,
       resetRestaurants,
     }),
     [restaurants]

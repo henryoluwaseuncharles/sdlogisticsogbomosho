@@ -82,6 +82,13 @@ const Restaurants = ({ selectedCategory }: RestaurantsProps) => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
+                  {r.isOpen === false && (
+                    <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
+                      <span className="rounded-full bg-destructive px-3 py-1 text-xs font-bold text-destructive-foreground">
+                        Not Available
+                      </span>
+                    </div>
+                  )}
                   {r.tag && (
                     <Badge className="absolute top-3 left-3 bg-primary text-primary-foreground border-0">
                       {r.tag}

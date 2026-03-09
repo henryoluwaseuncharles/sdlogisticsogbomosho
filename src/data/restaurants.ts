@@ -8,6 +8,7 @@ import chickenRepublicImg from "@/assets/chicken-republic.jpg";
 import perozonaImg from "@/assets/perozona.jpg";
 import augustBrotherImg from "@/assets/August brother.jpg";
 import iyaSamadImg from "@/assets/iya-samad.jpg";
+import kinoraImage from "@/assets/Kinora iamge.jpg";
 
 export interface MenuItem {
   id: string;
@@ -26,6 +27,7 @@ export interface Restaurant {
   rating: number;
   time: string;
   tag: string | null;
+  isOpen?: boolean;
   isDescriptionOnly?: boolean;
   img: string;
   description: string;
@@ -615,6 +617,80 @@ export const restaurants: Restaurant[] = [
       { id: "ag-33", name: "Monster", description: "Energy drink", price: 1500, category: "Drinks" },
       { id: "ag-34", name: "Water", description: "Bottled water", price: 250, category: "Drinks" },
       { id: "ag-35", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
+    ],
+  },
+  {
+    id: "kinora",
+    name: "Kinora",
+    cuisine: "Afro-American Meals & Homeland Mains",
+    rating: 4.7,
+    time: "25-40",
+    tag: "New",
+    img: kinoraImage,
+    description: "Kinora serves Afro-American dishes, rich mains, sweets, and signature drinks.",
+    menu: [
+      // To Start
+      { id: "kn-1", name: "Yam/Plantain Croquettes", description: "Golden-fried yam mash, crispy outside and soft inside.", price: 2000, category: "To Start" },
+      { id: "kn-2", name: "Asun Skewers with Pineapple Glaze", description: "Spicy grilled goat meat skewers with sweet pineapple glaze.", price: 2500, category: "To Start" },
+      { id: "kn-3", name: "Plantain Boat", description: "Baked plantain with savory filling.", price: 2000, category: "To Start" },
+      { id: "kn-4", name: "Smash Burgers", description: "Nigerian fusion smash burger.", price: 3500, category: "To Start", popular: true },
+      { id: "kn-5", name: "Meat Pie", description: "Simple crispy pastry with meat filling.", price: 700, category: "To Start" },
+      { id: "kn-6", name: "Sausage Roll", description: "Simple crispy roll with sausage.", price: 700, category: "To Start" },
+
+      // Drinks - Kinora Royale
+      { id: "kn-7", name: "Zobo Mojito", description: "Zobo base with mint and lime.", price: 2000, category: "Drinks - Kinora Royale" },
+      { id: "kn-8", name: "Chapman Royale", description: "Classic chapman with bitters and citrus.", price: 2500, category: "Drinks - Kinora Royale", popular: true },
+      { id: "kn-9", name: "Tigernut Drink", description: "Sweet and creamy traditional blend.", price: 3000, category: "Drinks - Kinora Royale" },
+      { id: "kn-10", name: "Pineapple-Ginger Juice", description: "Fresh pineapple juice with ginger fizz.", price: 2500, category: "Drinks - Kinora Royale" },
+      { id: "kn-11", name: "Earl Grey Lemonade", description: "Citrusy tea infusion, cold and refreshing.", price: 2000, category: "Drinks - Kinora Royale" },
+      { id: "kn-12", name: "Coconut-Banana Smoothie", description: "Banana, coconut milk, and dates smoothie.", price: 3000, category: "Drinks - Kinora Royale" },
+
+      // Everyday Favourites
+      { id: "kn-13", name: "Chi Exotic Drink", description: "Fruit drink.", price: 1000, category: "Everyday Favourites" },
+      { id: "kn-14", name: "Maltina", description: "Malt drink.", price: 800, category: "Everyday Favourites" },
+      { id: "kn-15", name: "Schweppes", description: "Soft drink.", price: 700, category: "Everyday Favourites" },
+      { id: "kn-16", name: "Coca-Cola", description: "Soft drink.", price: 700, category: "Everyday Favourites" },
+      { id: "kn-17", name: "Fanta", description: "Soft drink.", price: 700, category: "Everyday Favourites" },
+      { id: "kn-18", name: "FreshYo", description: "Yoghurt drink.", price: 800, category: "Everyday Favourites" },
+      { id: "kn-19", name: "Bottled Water", description: "Water.", price: 300, category: "Everyday Favourites" },
+      { id: "kn-20", name: "Yoghurt", description: "Chilled yoghurt.", price: 2500, category: "Everyday Favourites" },
+      { id: "kn-21", name: "Chi Exotic Drink (Big)", description: "Large fruit drink.", price: 2500, category: "Everyday Favourites" },
+
+      // Kinora Sweets
+      { id: "kn-22", name: "Coconut Puff-Puff with Pineapple Glaze", description: "Fluffy puff-puff with coconut milk and pineapple glaze.", price: 2000, category: "Kinora Sweets" },
+      { id: "kn-23", name: "Fruit Bowl & Date Syrup", description: "Seasonal fruits with mint and date syrup.", price: 2500, category: "Kinora Sweets" },
+      { id: "kn-24", name: "Banana Bread Slice", description: "Warm spiced banana bread slice.", price: 2000, category: "Kinora Sweets" },
+      { id: "kn-25", name: "Parfait", description: "Creamy yoghurt parfait with fruit and granola.", price: 4000, category: "Kinora Sweets", popular: true },
+      { id: "kn-26", name: "Red Velvet Cake", description: "Moist red velvet cake slice.", price: 2000, category: "Kinora Sweets" },
+
+      // Afro-American Meals
+      { id: "kn-27", name: "Chef Priss's Chicken Soup", description: "Rich chicken soup with vegetables.", price: 3500, category: "Afro-American Meals" },
+      { id: "kn-28", name: "Stir-Fry Pasta", description: "Pasta tossed in savory stir-fry sauce.", price: 4000, category: "Afro-American Meals" },
+      { id: "kn-29", name: "Chinese Fried Rice with Shrimps", description: "Fried rice with shrimp and vegetables.", price: 7000, category: "Afro-American Meals", popular: true },
+      { id: "kn-30", name: "Quesabirria", description: "Birria taco style meal with melted cheese.", price: 5000, category: "Afro-American Meals" },
+      { id: "kn-31", name: "Stir Fry Vermicelli Noodles with Shrimps", description: "Vermicelli noodles with shrimp and veggies.", price: 6000, category: "Afro-American Meals" },
+      { id: "kn-32", name: "Creamy Penne Pasta with Shredded Chicken", description: "Penne pasta in creamy sauce with chicken.", price: 8000, category: "Afro-American Meals" },
+      { id: "kn-33", name: "Creamy Shrimps Fettuccine Pasta", description: "Fettuccine in rich creamy shrimp sauce.", price: 15000, category: "Afro-American Meals" },
+
+      // Homeland Mains
+      { id: "kn-34", name: "Coconut Jollof Rice", description: "Jollof rice cooked in coconut milk.", price: 3500, category: "Homeland Mains" },
+      { id: "kn-35", name: "Asun Fried Rice", description: "Fried rice with asun chunks and peppers.", price: 4000, category: "Homeland Mains" },
+      { id: "kn-36", name: "Smokey Ofada Fried Rice with Shrimp", description: "Smoky ofada rice with shrimp.", price: 6000, category: "Homeland Mains" },
+      { id: "kn-37", name: "Coconut Asun Pasta", description: "Pasta with coconut and asun fusion.", price: 3500, category: "Homeland Mains" },
+      { id: "kn-38", name: "Jollof Rice", description: "Classic jollof rice.", price: 3000, category: "Homeland Mains" },
+      { id: "kn-39", name: "Pepper Soup (Goat Meat, Fish, or Chicken)", description: "Spicy local pepper soup.", price: 3000, category: "Homeland Mains" },
+      { id: "kn-40", name: "Coconut Rice and Shredded Beef", description: "Coconut rice served with shredded beef.", price: 4000, category: "Homeland Mains" },
+
+      // Salads / Protein Additions
+      { id: "kn-41", name: "Pineapple Cabbage Salad", description: "Crunchy cabbage with pineapple and creamy dressing.", price: 2000, category: "Salads / Protein Additions" },
+      { id: "kn-42", name: "Coleslaw Spiced with Lemon and Mint", description: "Fresh coleslaw with citrus and mint.", price: 2000, category: "Salads / Protein Additions" },
+      { id: "kn-43", name: "Chicken (Small)", description: "Chicken protein add-on.", price: 2000, category: "Salads / Protein Additions" },
+      { id: "kn-44", name: "Chicken (Medium)", description: "Chicken protein add-on.", price: 3000, category: "Salads / Protein Additions" },
+      { id: "kn-45", name: "Chicken (Big)", description: "Chicken protein add-on.", price: 4000, category: "Salads / Protein Additions" },
+      { id: "kn-46", name: "Fish", description: "Fish protein add-on.", price: 2000, category: "Salads / Protein Additions" },
+      { id: "kn-47", name: "Beef", description: "Beef protein add-on.", price: 1200, category: "Salads / Protein Additions" },
+      { id: "kn-48", name: "Goat Meat", description: "Goat meat protein add-on.", price: 1500, category: "Salads / Protein Additions" },
+      { id: "kn-49", name: "Turkey", description: "Turkey protein add-on.", price: 5000, category: "Salads / Protein Additions" },
     ],
   },
 ];
