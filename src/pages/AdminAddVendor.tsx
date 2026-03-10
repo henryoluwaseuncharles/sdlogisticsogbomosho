@@ -6,8 +6,8 @@ import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { readImageFileAsDataUrl } from "@/lib/imageUpload";
 
 const COMMON_MENU_CATEGORIES = [
   "Rice & Grains",
@@ -43,6 +43,7 @@ const AdminAddVendor = () => {
   const [createImage, setCreateImage] = useState("");
   const [createDescription, setCreateDescription] = useState("");
   const [createDescriptionOnly, setCreateDescriptionOnly] = useState(false);
+  const [isReadingImage, setIsReadingImage] = useState(false);
 
   const [itemName, setItemName] = useState("");
   const [itemCategory, setItemCategory] = useState(COMMON_MENU_CATEGORIES[0]);
@@ -158,6 +159,28 @@ const AdminAddVendor = () => {
     navigate(`/admin/vendors/edit?vendor=${newId}`);
   };
 
+  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Select an image file.");
+      return;
+    }
+
+    setIsReadingImage(true);
+    try {
+      const imageDataUrl = await readImageFileAsDataUrl(file);
+      setCreateImage(imageDataUrl);
+      toast.success("Image loaded.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not load image.");
+    } finally {
+      setIsReadingImage(false);
+      event.target.value = "";
+    }
+  };
+
   return (
     <AdminShell title="Add Vendor & Price List">
       <div className="grid grid-cols-1 xl:grid-cols-[1.2fr,1fr] gap-6">
@@ -182,6 +205,19 @@ const AdminAddVendor = () => {
               value={createImage}
               onChange={(e) => setCreateImage(e.target.value)}
             />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="vendor-image-upload">Vendor image from device</Label>
+            <Input
+              id="vendor-image-upload"
+              type="file"
+              accept="image/*"
+              onChange={(e) => void handleImageUpload(e)}
+              disabled={isReadingImage}
+            />
+            {createImage && (
+              <img src={createImage} alt="Vendor preview" className="h-32 w-full rounded-lg object-cover border border-border" />
+            )}
           </div>
           <Textarea
             placeholder="Vendor description"
@@ -233,19 +269,18 @@ const AdminAddVendor = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             <Input placeholder="Item name" value={itemName} onChange={(e) => setItemName(e.target.value)} />
-            <Select value={itemCategory} onValueChange={setItemCategory}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select category" />
-              </SelectTrigger>
-              <SelectContent>
-                {availableCategories.map((category) => (
-                  <SelectItem key={category} value={category}>
-                    {category}
-                  </SelectItem>
-                ))}
-                <SelectItem value="__custom__">Custom category</SelectItem>
-              </SelectContent>
-            </Select>
+            <select
+              value={itemCategory}
+              onChange={(e) => setItemCategory(e.target.value)}
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+            >
+              {availableCategories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+              <option value="__custom__">Custom category</option>
+            </select>
             <Input placeholder="Price" value={itemPrice} onChange={(e) => setItemPrice(e.target.value)} />
             <Button onClick={handleAddDraftItem}>Add to Price List</Button>
           </div>

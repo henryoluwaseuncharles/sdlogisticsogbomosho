@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { readImageFileAsDataUrl } from "@/lib/imageUpload";
 
 const COMMON_MENU_CATEGORIES = [
   "Rice & Grains",
@@ -109,6 +110,7 @@ const AdminEditVendors = () => {
   const [vendorImage, setVendorImage] = useState("");
   const [vendorDescription, setVendorDescription] = useState("");
   const [vendorDescriptionOnly, setVendorDescriptionOnly] = useState(false);
+  const [isReadingImage, setIsReadingImage] = useState(false);
 
   const [newItemName, setNewItemName] = useState("");
   const [newItemCategory, setNewItemCategory] = useState(COMMON_MENU_CATEGORIES[0]);
@@ -170,6 +172,28 @@ const AdminEditVendors = () => {
       isDescriptionOnly: vendorDescriptionOnly,
     });
     toast.success(`Website updated: ${updatedName} saved.`);
+  };
+
+  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Select an image file.");
+      return;
+    }
+
+    setIsReadingImage(true);
+    try {
+      const imageDataUrl = await readImageFileAsDataUrl(file);
+      setVendorImage(imageDataUrl);
+      toast.success("Image loaded.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not load image.");
+    } finally {
+      setIsReadingImage(false);
+      event.target.value = "";
+    }
   };
 
   const handleAddMenuItem = () => {
@@ -274,6 +298,19 @@ const AdminEditVendors = () => {
                 <Label>Image</Label>
                 <Input value={vendorImage} onChange={(e) => setVendorImage(e.target.value)} />
               </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-vendor-image-upload">Upload vendor image</Label>
+              <Input
+                id="edit-vendor-image-upload"
+                type="file"
+                accept="image/*"
+                onChange={(e) => void handleImageUpload(e)}
+                disabled={isReadingImage}
+              />
+              {vendorImage && (
+                <img src={vendorImage} alt="Vendor preview" className="h-32 w-full rounded-lg object-cover border border-border" />
+              )}
             </div>
             <div className="space-y-1">
               <Label>Description</Label>
