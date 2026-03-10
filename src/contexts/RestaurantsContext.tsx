@@ -1,7 +1,7 @@
-import { createContext, ReactNode, useContext, useMemo, useState } from "react";
+import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import { doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { Restaurant, restaurants as seedRestaurants } from "@/data/restaurants";
-
-const STORAGE_KEY = "sd_restaurants_v1";
+import { db } from "@/lib/firebase";
 
 type RestaurantInput = Omit<Restaurant, "id" | "menu"> & { id?: string; menu?: Restaurant["menu"] };
 type MenuItemInput = Omit<Restaurant["menu"][number], "id"> & { id?: string };
@@ -23,6 +23,8 @@ interface RestaurantsContextType {
 }
 
 const RestaurantsContext = createContext<RestaurantsContextType | undefined>(undefined);
+
+const RESTAURANTS_DOC_PATH = ["appData", "restaurants"] as const;
 
 const slugify = (value: string) =>
   value
@@ -93,31 +95,53 @@ const mergeWithSeedVendors = (currentRestaurants: Restaurant[]) => {
   };
 };
 
-const loadInitialRestaurants = (): Restaurant[] => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return seedRestaurants.map(normalizeRestaurant);
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return seedRestaurants.map(normalizeRestaurant);
-    const storedRestaurants = parsed.map((restaurant) => {
-      if (!restaurant || typeof restaurant !== "object") return restaurant;
-      return alignRestaurantWithSeedRules(restaurant as Restaurant);
-    });
-    const safeRestaurants = storedRestaurants.filter(
-      (restaurant): restaurant is Restaurant => !!restaurant && typeof restaurant === "object" && "id" in restaurant
-    );
-    return mergeWithSeedVendors(safeRestaurants).merged;
-  } catch {
-    return seedRestaurants.map(normalizeRestaurant);
-  }
-};
-
 export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
-  const [restaurants, setRestaurants] = useState<Restaurant[]>(loadInitialRestaurants);
+  const [restaurants, setRestaurants] = useState<Restaurant[]>(seedRestaurants.map(normalizeRestaurant));
+  const [isLoaded, setIsLoaded] = useState(false);
+  const restaurantsDocRef = useMemo(() => doc(db, ...RESTAURANTS_DOC_PATH), []);
+
+  useEffect(() => {
+    const unsubscribe = onSnapshot(
+      restaurantsDocRef,
+      (snapshot) => {
+        if (!snapshot.exists()) {
+          setRestaurants(seedRestaurants.map(normalizeRestaurant));
+          setIsLoaded(true);
+          void setDoc(
+            restaurantsDocRef,
+            { restaurants: seedRestaurants.map(normalizeRestaurant), updatedAt: serverTimestamp() },
+            { merge: true }
+          );
+          return;
+        }
+
+        const data = snapshot.data();
+        const rawRestaurants = Array.isArray(data?.restaurants) ? data.restaurants : [];
+        const aligned = rawRestaurants
+          .map((restaurant) => {
+            if (!restaurant || typeof restaurant !== "object") return null;
+            return alignRestaurantWithSeedRules(restaurant as Restaurant);
+          })
+          .filter((restaurant): restaurant is Restaurant => !!restaurant && "id" in restaurant);
+
+        const merged = mergeWithSeedVendors(aligned).merged;
+        setRestaurants(merged);
+        setIsLoaded(true);
+      },
+      (error) => {
+        console.error("Failed to load restaurants from Firestore.", error);
+        setRestaurants(seedRestaurants.map(normalizeRestaurant));
+        setIsLoaded(true);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [restaurantsDocRef]);
 
   const saveRestaurants = (next: Restaurant[]) => {
     setRestaurants(next);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    if (!isLoaded) return;
+    void setDoc(restaurantsDocRef, { restaurants: next, updatedAt: serverTimestamp() }, { merge: true });
   };
 
   const addRestaurant = (input: RestaurantInput) => {
@@ -222,8 +246,10 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const resetRestaurants = () => {
-    localStorage.removeItem(STORAGE_KEY);
-    setRestaurants(seedRestaurants.map(normalizeRestaurant));
+    const next = seedRestaurants.map(normalizeRestaurant);
+    setRestaurants(next);
+    if (!isLoaded) return;
+    void setDoc(restaurantsDocRef, { restaurants: next, updatedAt: serverTimestamp() }, { merge: true });
   };
 
   const value = useMemo(

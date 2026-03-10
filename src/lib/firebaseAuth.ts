@@ -1,51 +1,28 @@
-const FIREBASE_API_KEY = import.meta.env.VITE_FIREBASE_API_KEY;
-
-interface FirebaseAuthSuccess {
-  idToken: string;
-  email: string;
-  refreshToken: string;
-  expiresIn: string;
-  localId: string;
-}
-
-interface FirebaseAuthErrorResponse {
-  error?: {
-    message?: string;
-  };
-}
+import { browserSessionPersistence, onAuthStateChanged, setPersistence, signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
 export const signInWithFirebaseEmailPassword = async (email: string, password: string) => {
-  if (!FIREBASE_API_KEY) {
-    throw new Error("Missing VITE_FIREBASE_API_KEY in .env");
-  }
+  await setPersistence(auth, browserSessionPersistence);
+  const credential = await signInWithEmailAndPassword(auth, email, password);
+  const idToken = await credential.user.getIdToken();
 
-  const response = await fetch(
-    `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        password,
-        returnSecureToken: true,
-      }),
-    }
-  );
-
-  if (!response.ok) {
-    const errorData = (await response.json()) as FirebaseAuthErrorResponse;
-    const code = errorData?.error?.message || "AUTH_FAILED";
-    throw new Error(code);
-  }
-
-  return (await response.json()) as FirebaseAuthSuccess;
+  return {
+    idToken,
+    email: credential.user.email || email,
+  };
 };
+
+export const observeFirebaseAuth = (callback: (email: string | null) => void) =>
+  onAuthStateChanged(auth, (user) => callback(user?.email ?? null));
+
+export const signOutFirebaseAuth = () => auth.signOut();
 
 export const toFirebaseAuthErrorMessage = (errorCode: string) => {
   switch (errorCode) {
     case "EMAIL_NOT_FOUND":
     case "INVALID_EMAIL":
     case "INVALID_LOGIN_CREDENTIALS":
+    case "INVALID_CREDENTIAL":
       return "Invalid email or password.";
     case "INVALID_PASSWORD":
       return "Invalid email or password.";

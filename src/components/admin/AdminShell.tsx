@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
+  observeFirebaseAuth,
   signInWithFirebaseEmailPassword,
+  signOutFirebaseAuth,
   toFirebaseAuthErrorMessage,
 } from "@/lib/firebaseAuth";
 
@@ -26,11 +28,24 @@ const AdminShell = ({ title, children }: AdminShellProps) => {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
 
   useEffect(() => {
-    const unlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
     const savedEmail = sessionStorage.getItem(ADMIN_EMAIL_KEY) || "";
-    setIsUnlocked(unlocked);
-    setCurrentAdminEmail(savedEmail);
     setLoginEmail(savedEmail);
+    const unsubscribe = observeFirebaseAuth((email) => {
+      if (email) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+        sessionStorage.setItem(ADMIN_EMAIL_KEY, email);
+        setIsUnlocked(true);
+        setCurrentAdminEmail(email);
+      } else {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        sessionStorage.removeItem(ADMIN_EMAIL_KEY);
+        sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+        setIsUnlocked(false);
+        setCurrentAdminEmail("");
+      }
+    });
+
+    return () => unsubscribe();
   }, []);
 
   const handleLogin = async () => {
@@ -61,11 +76,7 @@ const AdminShell = ({ title, children }: AdminShellProps) => {
   };
 
   const handleLogout = () => {
-    sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    sessionStorage.removeItem(ADMIN_EMAIL_KEY);
-    sessionStorage.removeItem(ADMIN_TOKEN_KEY);
-    setIsUnlocked(false);
-    setCurrentAdminEmail("");
+    void signOutFirebaseAuth();
     setLoginPassword("");
   };
 
