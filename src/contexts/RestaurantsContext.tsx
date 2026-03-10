@@ -97,7 +97,6 @@ const mergeWithSeedVendors = (currentRestaurants: Restaurant[]) => {
 
 export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
   const [restaurants, setRestaurants] = useState<Restaurant[]>(seedRestaurants.map(normalizeRestaurant));
-  const [isLoaded, setIsLoaded] = useState(false);
   const restaurantsDocRef = useMemo(() => doc(db, ...RESTAURANTS_DOC_PATH), []);
 
   useEffect(() => {
@@ -106,7 +105,6 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
       (snapshot) => {
         if (!snapshot.exists()) {
           setRestaurants(seedRestaurants.map(normalizeRestaurant));
-          setIsLoaded(true);
           void setDoc(
             restaurantsDocRef,
             { restaurants: seedRestaurants.map(normalizeRestaurant), updatedAt: serverTimestamp() },
@@ -126,12 +124,10 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
 
         const merged = mergeWithSeedVendors(aligned).merged;
         setRestaurants(merged);
-        setIsLoaded(true);
       },
       (error) => {
         console.error("Failed to load restaurants from Firestore.", error);
         setRestaurants(seedRestaurants.map(normalizeRestaurant));
-        setIsLoaded(true);
       }
     );
 
@@ -140,8 +136,11 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
 
   const saveRestaurants = (next: Restaurant[]) => {
     setRestaurants(next);
-    if (!isLoaded) return;
-    void setDoc(restaurantsDocRef, { restaurants: next, updatedAt: serverTimestamp() }, { merge: true });
+    void setDoc(restaurantsDocRef, { restaurants: next, updatedAt: serverTimestamp() }, { merge: true }).catch(
+      (error) => {
+        console.error("Failed to save restaurants to Firestore.", error);
+      }
+    );
   };
 
   const addRestaurant = (input: RestaurantInput) => {
@@ -248,8 +247,11 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
   const resetRestaurants = () => {
     const next = seedRestaurants.map(normalizeRestaurant);
     setRestaurants(next);
-    if (!isLoaded) return;
-    void setDoc(restaurantsDocRef, { restaurants: next, updatedAt: serverTimestamp() }, { merge: true });
+    void setDoc(restaurantsDocRef, { restaurants: next, updatedAt: serverTimestamp() }, { merge: true }).catch(
+      (error) => {
+        console.error("Failed to reset restaurants in Firestore.", error);
+      }
+    );
   };
 
   const value = useMemo(
