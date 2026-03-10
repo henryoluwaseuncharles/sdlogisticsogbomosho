@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import AdminShell from "@/components/admin/AdminShell";
@@ -117,6 +117,10 @@ const AdminEditVendors = () => {
   const [newItemCustomCategory, setNewItemCustomCategory] = useState("");
   const [newItemPrice, setNewItemPrice] = useState("0");
   const [newItemDescription, setNewItemDescription] = useState("");
+  const [addedItemId, setAddedItemId] = useState<string | null>(null);
+  const [addedItemBanner, setAddedItemBanner] = useState("");
+
+  const menuItemRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const availableCategories = useMemo(() => {
     const vendorCategories = selectedRestaurant?.menu.map((item) => item.category) ?? [];
@@ -156,7 +160,24 @@ const AdminEditVendors = () => {
     setVendorDescriptionOnly(!!selectedRestaurant.isDescriptionOnly);
     setNewItemCategory(selectedRestaurant.menu[0]?.category ?? COMMON_MENU_CATEGORIES[0]);
     setNewItemCustomCategory("");
+    setAddedItemId(null);
+    setAddedItemBanner("");
   }, [selectedRestaurant]);
+
+  useEffect(() => {
+    if (!addedItemId) return;
+    const node = menuItemRefs.current[addedItemId];
+    if (!node) return;
+    node.scrollIntoView({ behavior: "smooth", block: "center" });
+    const timer = window.setTimeout(() => setAddedItemId(null), 3000);
+    return () => window.clearTimeout(timer);
+  }, [addedItemId]);
+
+  useEffect(() => {
+    if (!addedItemBanner) return;
+    const timer = window.setTimeout(() => setAddedItemBanner(""), 4000);
+    return () => window.clearTimeout(timer);
+  }, [addedItemBanner]);
 
   const handleSaveVendor = () => {
     if (!selectedRestaurant) return;
@@ -207,7 +228,7 @@ const AdminEditVendors = () => {
       return;
     }
 
-    addMenuItem(selectedRestaurant.id, {
+    const newId = addMenuItem(selectedRestaurant.id, {
       name: itemName,
       category: resolvedCategory,
       price: Number(newItemPrice) || 0,
@@ -218,6 +239,8 @@ const AdminEditVendors = () => {
     setNewItemCustomCategory("");
     setNewItemPrice("0");
     setNewItemDescription("");
+    setAddedItemId(newId);
+    setAddedItemBanner(`Added "${itemName}" to ${selectedRestaurant.name}.`);
     toast.success(`Website updated: ${itemName} added to ${selectedRestaurant.name}.`);
   };
 
@@ -364,9 +387,22 @@ const AdminEditVendors = () => {
               <h3 className="font-heading font-bold text-foreground">
                 Menu Items ({selectedRestaurant.menu.length})
               </h3>
+              {addedItemBanner && (
+                <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+                  {addedItemBanner}
+                </div>
+              )}
               <div className="space-y-3">
                 {selectedRestaurant.menu.map((item) => (
-                  <div key={item.id} className="border border-border rounded-lg p-3 space-y-2">
+                  <div
+                    key={item.id}
+                    ref={(node) => {
+                      menuItemRefs.current[item.id] = node;
+                    }}
+                    className={`border border-border rounded-lg p-3 space-y-2 transition-shadow ${
+                      addedItemId === item.id ? "ring-2 ring-emerald-400 shadow-sm" : ""
+                    }`}
+                  >
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
                       <Input
                         defaultValue={item.name}
