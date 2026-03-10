@@ -45,6 +45,7 @@ const REQUIRED_MENU_PATCHES: Record<string, Restaurant["menu"][number][]> = {
     { id: "ww-27", name: "Egusi", description: "Soup", price: 0, category: "Soups" },
   ],
   "august-kitchen": [{ id: "ag-35", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
+  perozona: [{ id: "pz-20", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" }],
 };
 
 const ensureRequiredMenuPatches = (restaurant: Restaurant): Restaurant => {
