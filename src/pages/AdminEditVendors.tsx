@@ -1,15 +1,99 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import AdminShell from "@/components/admin/AdminShell";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+
+const COMMON_MENU_CATEGORIES = [
+  "Rice & Grains",
+  "Swallow",
+  "Protein",
+  "Extras",
+  "Drinks",
+  "Soups",
+  "Snacks",
+  "Bread",
+  "Desserts",
+  "Containers",
+  "General",
+];
+
+type MenuItemCategoryEditorProps = {
+  currentCategory: string;
+  availableCategories: string[];
+  onSave: (nextCategory: string) => void;
+};
+
+const MenuItemCategoryEditor = ({
+  currentCategory,
+  availableCategories,
+  onSave,
+}: MenuItemCategoryEditorProps) => {
+  const hasExistingCategory = availableCategories.includes(currentCategory);
+  const [selectedCategory, setSelectedCategory] = useState(hasExistingCategory ? currentCategory : "__custom__");
+  const [customCategory, setCustomCategory] = useState(hasExistingCategory ? "" : currentCategory);
+
+  useEffect(() => {
+    const categoryExists = availableCategories.includes(currentCategory);
+    setSelectedCategory(categoryExists ? currentCategory : "__custom__");
+    setCustomCategory(categoryExists ? "" : currentCategory);
+  }, [availableCategories, currentCategory]);
+
+  const commitCategory = () => {
+    const nextCategory =
+      selectedCategory === "__custom__" ? customCategory.trim() || currentCategory : selectedCategory;
+    onSave(nextCategory);
+  };
+
+  return (
+    <div className="space-y-2">
+      <Select
+        value={selectedCategory}
+        onValueChange={(value) => {
+          setSelectedCategory(value);
+          if (value !== "__custom__") {
+            onSave(value);
+          }
+        }}
+      >
+        <SelectTrigger>
+          <SelectValue placeholder="Select category" />
+        </SelectTrigger>
+        <SelectContent>
+          {availableCategories.map((category) => (
+            <SelectItem key={category} value={category}>
+              {category}
+            </SelectItem>
+          ))}
+          <SelectItem value="__custom__">Custom category</SelectItem>
+        </SelectContent>
+      </Select>
+      {selectedCategory === "__custom__" && (
+        <Input
+          value={customCategory}
+          placeholder="Enter custom category"
+          onChange={(e) => setCustomCategory(e.target.value)}
+          onBlur={commitCategory}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.currentTarget.blur();
+            }
+          }}
+        />
+      )}
+    </div>
+  );
+};
 
 const AdminEditVendors = () => {
   const { restaurants, updateRestaurant, removeRestaurant, addMenuItem, updateMenuItem, removeMenuItem } =
     useRestaurants();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [selectedId, setSelectedId] = useState<string | null>(restaurants[0]?.id ?? null);
   const selectedRestaurant = useMemo(
@@ -27,11 +111,28 @@ const AdminEditVendors = () => {
   const [vendorDescriptionOnly, setVendorDescriptionOnly] = useState(false);
 
   const [newItemName, setNewItemName] = useState("");
-  const [newItemCategory, setNewItemCategory] = useState("General");
+  const [newItemCategory, setNewItemCategory] = useState(COMMON_MENU_CATEGORIES[0]);
+  const [newItemCustomCategory, setNewItemCustomCategory] = useState("");
   const [newItemPrice, setNewItemPrice] = useState("0");
   const [newItemDescription, setNewItemDescription] = useState("");
 
+  const availableCategories = useMemo(() => {
+    const vendorCategories = selectedRestaurant?.menu.map((item) => item.category) ?? [];
+    return [...new Set([...vendorCategories, ...COMMON_MENU_CATEGORIES])];
+  }, [selectedRestaurant]);
+
   useEffect(() => {
+    const requestedVendorId = searchParams.get("vendor");
+    if (requestedVendorId && restaurants.some((restaurant) => restaurant.id === requestedVendorId)) {
+      setSelectedId(requestedVendorId);
+      setSearchParams((previous) => {
+        const next = new URLSearchParams(previous);
+        next.delete("vendor");
+        return next;
+      });
+      return;
+    }
+
     if (!restaurants.length) {
       setSelectedId(null);
       return;
@@ -39,7 +140,7 @@ const AdminEditVendors = () => {
     if (!selectedId || !restaurants.some((restaurant) => restaurant.id === selectedId)) {
       setSelectedId(restaurants[0].id);
     }
-  }, [restaurants, selectedId]);
+  }, [restaurants, searchParams, selectedId, setSearchParams]);
 
   useEffect(() => {
     if (!selectedRestaurant) return;
@@ -51,6 +152,8 @@ const AdminEditVendors = () => {
     setVendorImage(selectedRestaurant.img);
     setVendorDescription(selectedRestaurant.description);
     setVendorDescriptionOnly(!!selectedRestaurant.isDescriptionOnly);
+    setNewItemCategory(selectedRestaurant.menu[0]?.category ?? COMMON_MENU_CATEGORIES[0]);
+    setNewItemCustomCategory("");
   }, [selectedRestaurant]);
 
   const handleSaveVendor = () => {
@@ -72,14 +175,23 @@ const AdminEditVendors = () => {
   const handleAddMenuItem = () => {
     if (!selectedRestaurant) return;
     const itemName = newItemName.trim() || "New Item";
+    const resolvedCategory =
+      newItemCategory === "__custom__" ? newItemCustomCategory.trim() : newItemCategory.trim();
+
+    if (!resolvedCategory) {
+      toast.error("Select a category or enter a custom category.");
+      return;
+    }
+
     addMenuItem(selectedRestaurant.id, {
       name: itemName,
-      category: newItemCategory.trim() || "General",
+      category: resolvedCategory,
       price: Number(newItemPrice) || 0,
       description: newItemDescription.trim(),
     });
     setNewItemName("");
-    setNewItemCategory("General");
+    setNewItemCategory(availableCategories[0] ?? COMMON_MENU_CATEGORIES[0]);
+    setNewItemCustomCategory("");
     setNewItemPrice("0");
     setNewItemDescription("");
     toast.success(`Website updated: ${itemName} added to ${selectedRestaurant.name}.`);
@@ -181,14 +293,29 @@ const AdminEditVendors = () => {
               <h3 className="font-heading font-bold text-foreground">Add Menu Item</h3>
               <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
                 <Input placeholder="Name" value={newItemName} onChange={(e) => setNewItemName(e.target.value)} />
-                <Input
-                  placeholder="Category"
-                  value={newItemCategory}
-                  onChange={(e) => setNewItemCategory(e.target.value)}
-                />
+                <Select value={newItemCategory} onValueChange={setNewItemCategory}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {availableCategories.map((category) => (
+                      <SelectItem key={category} value={category}>
+                        {category}
+                      </SelectItem>
+                    ))}
+                    <SelectItem value="__custom__">Custom category</SelectItem>
+                  </SelectContent>
+                </Select>
                 <Input placeholder="Price" value={newItemPrice} onChange={(e) => setNewItemPrice(e.target.value)} />
                 <Button onClick={handleAddMenuItem}>Add Item</Button>
               </div>
+              {newItemCategory === "__custom__" && (
+                <Input
+                  placeholder="Enter custom category"
+                  value={newItemCustomCategory}
+                  onChange={(e) => setNewItemCustomCategory(e.target.value)}
+                />
+              )}
               <Textarea
                 placeholder="Description"
                 value={newItemDescription}
@@ -215,13 +342,14 @@ const AdminEditVendors = () => {
                           )
                         }
                       />
-                      <Input
-                        defaultValue={item.category}
-                        onBlur={(e) =>
+                      <MenuItemCategoryEditor
+                        currentCategory={item.category}
+                        availableCategories={availableCategories}
+                        onSave={(nextCategory) =>
                           handleUpdateMenuItem(
                             selectedRestaurant.id,
                             item.id,
-                            { category: e.target.value.trim() || item.category },
+                            { category: nextCategory },
                             `${item.name} category changed`
                           )
                         }

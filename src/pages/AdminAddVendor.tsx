@@ -1,10 +1,27 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import AdminShell from "@/components/admin/AdminShell";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+
+const COMMON_MENU_CATEGORIES = [
+  "Rice & Grains",
+  "Swallow",
+  "Protein",
+  "Extras",
+  "Drinks",
+  "Soups",
+  "Snacks",
+  "Bread",
+  "Desserts",
+  "Containers",
+  "General",
+];
 
 type DraftMenuItem = {
   id: string;
@@ -16,6 +33,7 @@ type DraftMenuItem = {
 
 const AdminAddVendor = () => {
   const { addRestaurant } = useRestaurants();
+  const navigate = useNavigate();
 
   const [createName, setCreateName] = useState("");
   const [createCuisine, setCreateCuisine] = useState("");
@@ -27,35 +45,81 @@ const AdminAddVendor = () => {
   const [createDescriptionOnly, setCreateDescriptionOnly] = useState(false);
 
   const [itemName, setItemName] = useState("");
-  const [itemCategory, setItemCategory] = useState("General");
+  const [itemCategory, setItemCategory] = useState(COMMON_MENU_CATEGORIES[0]);
+  const [itemCustomCategory, setItemCustomCategory] = useState("");
   const [itemPrice, setItemPrice] = useState("0");
   const [itemDescription, setItemDescription] = useState("");
   const [draftMenu, setDraftMenu] = useState<DraftMenuItem[]>([]);
+  const [localCategories, setLocalCategories] = useState<string[]>([]);
+  const [newCategoryName, setNewCategoryName] = useState("");
+
+  const availableCategories = useMemo(
+    () => [...new Set([...draftMenu.map((item) => item.category), ...localCategories, ...COMMON_MENU_CATEGORIES])],
+    [draftMenu, localCategories]
+  );
+
+  const handleAddCategory = () => {
+    const normalizedCategory = newCategoryName.trim();
+
+    if (!normalizedCategory) {
+      toast.error("Enter a category name.");
+      return;
+    }
+
+    if (availableCategories.some((category) => category.toLowerCase() === normalizedCategory.toLowerCase())) {
+      setItemCategory(
+        availableCategories.find((category) => category.toLowerCase() === normalizedCategory.toLowerCase()) ??
+          normalizedCategory
+      );
+      setNewCategoryName("");
+      toast.message("Category already exists.");
+      return;
+    }
+
+    setLocalCategories((previous) => [...previous, normalizedCategory]);
+    setItemCategory(normalizedCategory);
+    setNewCategoryName("");
+    toast.success(`Category ${normalizedCategory} added.`);
+  };
 
   const handleAddDraftItem = () => {
     const name = itemName.trim();
+    const resolvedCategory = itemCategory === "__custom__" ? itemCustomCategory.trim() : itemCategory.trim();
+
     if (!name) {
       toast.error("Enter an item name before adding to price list.");
+      return;
+    }
+
+    if (!resolvedCategory) {
+      toast.error("Select a category or enter a custom category.");
       return;
     }
 
     const nextItem: DraftMenuItem = {
       id: `draft-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       name,
-      category: itemCategory.trim() || "General",
+      category: resolvedCategory,
       price: Number(itemPrice) || 0,
       description: itemDescription.trim(),
     };
 
     setDraftMenu((previous) => [...previous, nextItem]);
     setItemName("");
-    setItemCategory("General");
+    setItemCategory(resolvedCategory);
+    setItemCustomCategory("");
     setItemPrice("0");
     setItemDescription("");
   };
 
   const handleCreateVendor = () => {
-    const name = createName.trim() || "New Vendor";
+    const name = createName.trim();
+
+    if (!name) {
+      toast.error("Enter the vendor name.");
+      return;
+    }
+
     const newId = addRestaurant({
       name,
       cuisine: createCuisine.trim() || "Cuisine",
@@ -67,13 +131,15 @@ const AdminAddVendor = () => {
         "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&h=800&fit=crop",
       description: createDescription.trim(),
       isDescriptionOnly: createDescriptionOnly,
-      menu: draftMenu.map((item, index) => ({
+      menu: draftMenu
+        .filter((item) => item.name !== "__category_placeholder__")
+        .map((item, index) => ({
         id: `${new Date().getTime()}-${index}`,
         name: item.name,
         category: item.category,
         price: item.price,
         description: item.description,
-      })),
+        })),
     });
 
     setCreateName("");
@@ -85,11 +151,11 @@ const AdminAddVendor = () => {
     setCreateDescription("");
     setCreateDescriptionOnly(false);
     setDraftMenu([]);
+    setLocalCategories([]);
+    setNewCategoryName("");
 
     toast.success(`Website updated: ${name} added.`);
-    toast.message(`You can now edit ${name} on the Edit Vendors page.`, {
-      description: `Vendor ID: ${newId}`,
-    });
+    navigate(`/admin/vendors/edit?vendor=${newId}`);
   };
 
   return (
@@ -135,12 +201,61 @@ const AdminAddVendor = () => {
 
         <div className="bg-card border border-border rounded-xl p-4 space-y-3">
           <h2 className="font-heading font-bold text-foreground">Initial Price List</h2>
+          <div className="rounded-lg border border-border bg-muted/30 p-3 space-y-3">
+            <Label>Categories</Label>
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2">
+              <Input
+                placeholder="Add new category, e.g. Grills"
+                value={newCategoryName}
+                onChange={(e) => setNewCategoryName(e.target.value)}
+              />
+              <Button type="button" variant="outline" onClick={handleAddCategory}>
+                Add Category
+              </Button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {availableCategories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setItemCategory(category)}
+                  className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                    itemCategory === category
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border bg-background text-foreground hover:bg-muted"
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             <Input placeholder="Item name" value={itemName} onChange={(e) => setItemName(e.target.value)} />
-            <Input placeholder="Category" value={itemCategory} onChange={(e) => setItemCategory(e.target.value)} />
+            <Select value={itemCategory} onValueChange={setItemCategory}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select category" />
+              </SelectTrigger>
+              <SelectContent>
+                {availableCategories.map((category) => (
+                  <SelectItem key={category} value={category}>
+                    {category}
+                  </SelectItem>
+                ))}
+                <SelectItem value="__custom__">Custom category</SelectItem>
+              </SelectContent>
+            </Select>
             <Input placeholder="Price" value={itemPrice} onChange={(e) => setItemPrice(e.target.value)} />
             <Button onClick={handleAddDraftItem}>Add to Price List</Button>
           </div>
+          {itemCategory === "__custom__" && (
+            <Input
+              placeholder="Enter custom category"
+              value={itemCustomCategory}
+              onChange={(e) => setItemCustomCategory(e.target.value)}
+            />
+          )}
           <Textarea
             placeholder="Item description"
             value={itemDescription}
