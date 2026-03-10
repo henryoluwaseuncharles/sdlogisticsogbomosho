@@ -95,6 +95,21 @@ const mergeWithSeedVendors = (currentRestaurants: Restaurant[]) => {
   };
 };
 
+const stripUndefined = <T,>(value: T): T => {
+  if (Array.isArray(value)) {
+    return value.map((item) => stripUndefined(item)) as T;
+  }
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .filter(([, entry]) => entry !== undefined)
+      .map(([key, entry]) => [key, stripUndefined(entry)]);
+    return Object.fromEntries(entries) as T;
+  }
+  return value;
+};
+
+const sanitizeRestaurantsForFirestore = (input: Restaurant[]) => stripUndefined(input);
+
 export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
   const [restaurants, setRestaurants] = useState<Restaurant[]>(seedRestaurants.map(normalizeRestaurant));
   const restaurantsDocRef = useMemo(() => doc(db, ...RESTAURANTS_DOC_PATH), []);
@@ -136,7 +151,8 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
 
   const saveRestaurants = (next: Restaurant[]) => {
     setRestaurants(next);
-    void setDoc(restaurantsDocRef, { restaurants: next, updatedAt: serverTimestamp() }, { merge: true }).catch(
+    const sanitized = sanitizeRestaurantsForFirestore(next);
+    void setDoc(restaurantsDocRef, { restaurants: sanitized, updatedAt: serverTimestamp() }, { merge: true }).catch(
       (error) => {
         console.error("Failed to save restaurants to Firestore.", error);
       }
@@ -203,7 +219,7 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
                 description: input.description || "",
                 price: Number.isFinite(input.price) ? input.price : 0,
                 category: input.category || "General",
-                image: input.image || undefined,
+                image: input.image || null,
                 popular: !!input.popular,
               },
             ],
