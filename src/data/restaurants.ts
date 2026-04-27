@@ -106,6 +106,7 @@ export const restaurants: Restaurant[] = [
     img: alicePlaceImg,
     description: "Authentic home-style Nigerian and continental dishes made with love. The best spot in Ogbomosho.",
     menu: [
+      { id: "ap-57", name: "Takeaway", description: "Takeaway pack", price: 400, category: "Containers" },
       // Swallow
       { id: "ap-1", name: "Semo", description: "Semovita served with soup", price: 400, category: "Swallow" },
       { id: "ap-2", name: "Eba", description: "Garri served with soup", price: 400, category: "Swallow" },
@@ -170,7 +171,6 @@ export const restaurants: Restaurant[] = [
       { id: "ap-55", name: "Chivita Exotic", description: "Chivita exotic juice", price: 2000, category: "Drinks" },
       // Desserts
       { id: "ap-56", name: "Ice Cream (Medium)", description: "Creamy ice cream - medium cup", price: 3000, category: "Desserts" },
-      { id: "ap-57", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -183,6 +183,7 @@ export const restaurants: Restaurant[] = [
     img: alataMilkHoneyImg,
     description: "Oja Tuntun's finest — continental and African dishes, snacks, and drinks. Quality meals at great prices.",
     menu: [
+      { id: "amh-56", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
       // Continental Dishes
       { id: "amh-1", name: "Jollof Rice", description: "Smoky party-style jollof rice", price: 500, category: "Continental Dishes", popular: true },
       { id: "amh-2", name: "Fried Rice", description: "Veggie fried rice", price: 500, category: "Continental Dishes", popular: true },
@@ -243,7 +244,6 @@ export const restaurants: Restaurant[] = [
       { id: "amh-53", name: "Plastic Takeaway", description: "Plastic takeaway container", price: 300, category: "Containers" },
       { id: "amh-54", name: "Foam Pack", description: "Foam takeaway pack", price: 100, category: "Containers" },
       { id: "amh-55", name: "Alata Designed Package", description: "Branded Alata packaging", price: 1000, category: "Containers" },
-      { id: "amh-56", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -257,6 +257,7 @@ export const restaurants: Restaurant[] = [
     img: lagosKitchenImg,
     description: "Bringing Lagos-style flavors to Ogbomosho. Affordable swallow, rice dishes, and proteins.",
     menu: [
+      { id: "lk-26", name: "Takeaway", description: "Takeaway pack", price: 400, category: "Containers" },
       // Swallow
       { id: "lk-1", name: "Amala", description: "Smooth amala with your choice of soup", price: 300, category: "Swallow", popular: true },
       { id: "lk-2", name: "Eba", description: "Garri served with your choice of soup", price: 300, category: "Swallow" },
@@ -287,7 +288,6 @@ export const restaurants: Restaurant[] = [
       { id: "lk-24", name: "Wara", description: "Local cheese (wara)", price: 600, category: "Protein" },
       // Sides
       { id: "lk-25", name: "Plantain", description: "Fried ripe plantain", price: 100, category: "Sides" },
-      { id: "lk-26", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -341,6 +341,7 @@ export const restaurants: Restaurant[] = [
     img: perozonaImg,
     description: "Continental dishes, pizza, burgers, shawarma, and cold drinks. Quality meals in Ogbomosho.",
     menu: [
+      { id: "pz-20", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
       // Meals
       { id: "pz-1", name: "Jollof/Fried Rice with Chicken", description: "Jollof or fried rice served with chicken", price: 5000, category: "Meals", popular: true },
       { id: "pz-2", name: "Pasta with Chicken", description: "Spaghetti or macaroni served with chicken", price: 6000, category: "Meals", popular: true },
@@ -362,7 +363,6 @@ export const restaurants: Restaurant[] = [
       { id: "pz-17", name: "Predator Energy", description: "Predator energy drink", price: 800, category: "Drinks" },
       { id: "pz-18", name: "Can Schweppes", description: "Schweppes in can", price: 700, category: "Drinks" },
       { id: "pz-19", name: "Bottle Water", description: "Bottled water", price: 350, category: "Drinks" },
-      { id: "pz-20", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -439,6 +439,7 @@ export const restaurants: Restaurant[] = [
     img: iyaSamadImg,
     description: "Mama's cooking at its finest. Hearty local meals with generous portions and unbeatable taste.",
     menu: [
+      { id: "is-28", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
       { id: "is-1", name: "Jollof Rice", description: "Single portion", price: 500, category: "Rice", popular: true },
       { id: "is-2", name: "Fried Rice", description: "Single portion", price: 500, category: "Rice" },
       { id: "is-3", name: "White Rice", description: "Single portion", price: 500, category: "Rice" },
@@ -471,7 +472,6 @@ export const restaurants: Restaurant[] = [
       { id: "is-25", name: "Ponmo", description: "Ponmo portion", price: 500, category: "Protein" },
       { id: "is-26", name: "Fried Beef", description: "Fried beef portion", price: 300, category: "Protein" },
       { id: "is-27", name: "Boiled Beef", description: "Boiled beef portion", price: 300, category: "Protein" },
-      { id: "is-28", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -495,6 +495,7 @@ export const restaurants: Restaurant[] = [
     img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&h=400&fit=crop",
     description: "Premium continental dishes, seafood, BBQ, and shawarma. Bangees — where taste meets excellence.",
     menu: [
+      { id: "bg-51", name: "Takeaway", description: "Takeaway pack", price: 700, category: "Containers" },
       // Main Course
       { id: "bg-1", name: "Stir Fry Pasta", description: "Pasta, onion, veggies, sausage, pepper", price: 3500, category: "Main Course", popular: true },
       { id: "bg-2", name: "Fried Rice", description: "Basmati rice, onions, veggies, sausages, liver", price: 3000, category: "Main Course", popular: true },
@@ -561,6 +562,7 @@ export const restaurants: Restaurant[] = [
     img: waWewoImg,
     description: "Affordable and quick local meals. Rice, beans, swallow, and more — always ready. Take out available.",
     menu: [
+      { id: "ww-23", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
       // Swallow
       { id: "ww-1", name: "Amala", description: "Smooth amala served with your choice of soup", price: 400, category: "Swallow", popular: true },
       { id: "ww-2", name: "Semo", description: "Semovita served with your choice of soup", price: 400, category: "Swallow" },
@@ -591,7 +593,6 @@ export const restaurants: Restaurant[] = [
       { id: "ww-25", name: "Ewedu", description: "Soup", price: 0, category: "Soups" },
       { id: "ww-26", name: "Abula", description: "Soup", price: 0, category: "Soups" },
       { id: "ww-27", name: "Egusi", description: "Soup", price: 0, category: "Soups" },
-      { id: "ww-23", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -667,6 +668,7 @@ export const restaurants: Restaurant[] = [
     img: augustBrotherImg,
     description: "Tasty rice specials, shawarma, pasta, protein, and drinks. Freshly made meals delivered fast in Ogbomosho.",
     menu: [
+      { id: "ag-35", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
       // Rice
       { id: "ag-1", name: "Chinese Rice", description: "Single portion", price: 1200, category: "Rice", popular: true },
       { id: "ag-2", name: "August Special Rice", description: "Single portion", price: 1000, category: "Rice", popular: true },
@@ -714,7 +716,6 @@ export const restaurants: Restaurant[] = [
       { id: "ag-32", name: "Can Schweppes", description: "Can soft drink", price: 700, category: "Drinks" },
       { id: "ag-33", name: "Monster", description: "Energy drink", price: 1500, category: "Drinks" },
       { id: "ag-34", name: "Water", description: "Bottled water", price: 250, category: "Drinks" },
-      { id: "ag-35", name: "Takeaway", description: "Takeaway pack", price: 300, category: "Containers" },
     ],
   },
   {
@@ -727,6 +728,7 @@ export const restaurants: Restaurant[] = [
     img: kinoraImage,
     description: "Kinora serves Afro-American dishes, rich mains, sweets, and signature drinks.",
     menu: [
+      { id: "kn-27", name: "Takeaway", description: "Takeaway pack", price: 500, category: "Containers" },
       // To Start
       { id: "kn-1", name: "Yam/Plantain Croquettes", description: "Golden-fried yam mash, crispy outside and soft inside.", price: 2000, category: "To Start" },
       { id: "kn-2", name: "Asun Skewers with Pineapple Glaze", description: "Spicy grilled goat meat skewers with sweet pineapple glaze.", price: 2500, category: "To Start" },
