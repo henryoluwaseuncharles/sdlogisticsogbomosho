@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
 import { doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { Restaurant, restaurants as seedRestaurants } from "@/data/restaurants";
-import { db } from "@/lib/firebase";
+import { db, isFirebaseConfigured } from "@/lib/firebase";
 
 type RestaurantInput = Omit<Restaurant, "id" | "menu"> & { id?: string; menu?: Restaurant["menu"] };
 type MenuItemInput = Omit<Restaurant["menu"][number], "id"> & { id?: string };
@@ -112,9 +112,18 @@ const sanitizeRestaurantsForFirestore = (input: Restaurant[]) => stripUndefined(
 
 export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
   const [restaurants, setRestaurants] = useState<Restaurant[]>(seedRestaurants.map(normalizeRestaurant));
-  const restaurantsDocRef = useMemo(() => doc(db, ...RESTAURANTS_DOC_PATH), []);
+  const restaurantsDocRef = useMemo(
+    () => (isFirebaseConfigured ? doc(db, ...RESTAURANTS_DOC_PATH) : null),
+    []
+  );
 
   useEffect(() => {
+    if (!restaurantsDocRef) {
+      // Offline/local mode: serve the bundled seed vendors.
+      setRestaurants(seedRestaurants.map(normalizeRestaurant));
+      return;
+    }
+
     const unsubscribe = onSnapshot(
       restaurantsDocRef,
       (snapshot) => {
@@ -151,6 +160,7 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
 
   const saveRestaurants = (next: Restaurant[]) => {
     setRestaurants(next);
+    if (!restaurantsDocRef) return;
     const sanitized = sanitizeRestaurantsForFirestore(next);
     void setDoc(restaurantsDocRef, { restaurants: sanitized, updatedAt: serverTimestamp() }, { merge: true }).catch(
       (error) => {
@@ -263,6 +273,7 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
   const resetRestaurants = () => {
     const next = seedRestaurants.map(normalizeRestaurant);
     setRestaurants(next);
+    if (!restaurantsDocRef) return;
     void setDoc(restaurantsDocRef, { restaurants: next, updatedAt: serverTimestamp() }, { merge: true }).catch(
       (error) => {
         console.error("Failed to reset restaurants in Firestore.", error);

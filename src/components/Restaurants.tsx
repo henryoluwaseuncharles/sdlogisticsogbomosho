@@ -27,6 +27,44 @@ const categoryKeywords: Record<Exclude<CategoryLabel, "All">, string[]> = {
   Drinks: ["drink", "water", "juice", "coke", "fanta", "sprite", "malt", "monster", "hollandia", "coffee", "tea"],
   Snacks: ["snack", "pastr", "pie", "roll", "doughnut", "donut", "chips", "fries", "burger", "cake", "pizza", "ice cream"],
   Packages: ["package", "pack", "combo", "platter", "takeaway", "container", "foam", "with sides", "family"],
+  "Main Dish": [
+    "main dish",
+    "dish",
+    "jollof",
+    "fried rice",
+    "native rice",
+    "ofada",
+    "pounded yam",
+    "amala",
+    "eba",
+    "semo",
+    "spaghetti",
+    "macaroni",
+    "noodles",
+    "indomie",
+    "porridge",
+    "soup",
+    "stew",
+    "beans",
+    "yam",
+    "swallow",
+  ],
+  Extras: [
+    "extra",
+    "extras",
+    "add-on",
+    "addon",
+    "sauce",
+    "meat",
+    "chicken",
+    "beef",
+    "turkey",
+    "egg",
+    "plantain",
+    "protein",
+    "sides",
+    "gari",
+  ],
 };
 
 interface RestaurantsProps {
@@ -54,7 +92,7 @@ const Restaurants = ({ selectedCategory }: RestaurantsProps) => {
   });
 
   return (
-    <section className="py-16 bg-muted/50">
+    <section id="vendors" className="py-16 bg-muted/50 scroll-mt-24">
       <div className="container mx-auto px-4">
         <div className="flex items-end justify-between">
           <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">

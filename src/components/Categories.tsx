@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Pizza, Salad, Beef, Coffee, IceCreamCone, Sandwich } from "lucide-react";
+import { Pizza, Salad, Beef, Coffee, IceCreamCone, Sandwich, UtensilsCrossed, Plus } from "lucide-react";
 
 export const categoryLabels = [
   "All",
@@ -9,6 +9,8 @@ export const categoryLabels = [
   "Drinks",
   "Snacks",
   "Packages",
+  "Main Dish",
+  "Extras",
 ] as const;
 
 export type CategoryLabel = (typeof categoryLabels)[number];
@@ -20,6 +22,8 @@ const categories = [
   { icon: Coffee, label: "Drinks", color: "bg-orange-100 text-orange-700" },
   { icon: IceCreamCone, label: "Snacks", color: "bg-pink-100 text-pink-600" },
   { icon: Sandwich, label: "Packages", color: "bg-sky-100 text-sky-600" },
+  { icon: UtensilsCrossed, label: "Main Dish", color: "bg-violet-100 text-violet-600" },
+  { icon: Plus, label: "Extras", color: "bg-teal-100 text-teal-600" },
  ] as const;
 
 interface CategoriesProps {
@@ -29,7 +33,7 @@ interface CategoriesProps {
 
 const Categories = ({ selectedCategory, onSelectCategory }: CategoriesProps) => {
   return (
-    <section className="py-16 container mx-auto px-4">
+    <section id="menu" className="py-16 container mx-auto px-4 scroll-mt-24">
       <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
         What are you craving?
       </h2>
@@ -46,7 +50,7 @@ const Categories = ({ selectedCategory, onSelectCategory }: CategoriesProps) => 
           All Vendors
         </button>
       </div>
-      <div className="mt-4 grid grid-cols-3 md:grid-cols-6 gap-4">
+      <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-4">
         {categories.map((cat, i) => (
           <motion.button
             key={cat.label}

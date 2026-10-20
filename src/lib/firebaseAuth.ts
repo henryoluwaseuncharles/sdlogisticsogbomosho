@@ -1,7 +1,11 @@
 import { browserSessionPersistence, onAuthStateChanged, setPersistence, signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { auth, isFirebaseConfigured } from "@/lib/firebase";
 
 export const signInWithFirebaseEmailPassword = async (email: string, password: string) => {
+  if (!isFirebaseConfigured) {
+    throw new Error("Firebase is not configured. Add the VITE_FIREBASE_* keys to enable admin login.");
+  }
+
   await setPersistence(auth, browserSessionPersistence);
   const credential = await signInWithEmailAndPassword(auth, email, password);
   const idToken = await credential.user.getIdToken();
@@ -12,10 +16,19 @@ export const signInWithFirebaseEmailPassword = async (email: string, password: s
   };
 };
 
-export const observeFirebaseAuth = (callback: (email: string | null) => void) =>
-  onAuthStateChanged(auth, (user) => callback(user?.email ?? null));
+export const observeFirebaseAuth = (callback: (email: string | null) => void) => {
+  if (!isFirebaseConfigured) {
+    callback(null);
+    return () => {};
+  }
 
-export const signOutFirebaseAuth = () => auth.signOut();
+  return onAuthStateChanged(auth, (user) => callback(user?.email ?? null));
+};
+
+export const signOutFirebaseAuth = () => {
+  if (!isFirebaseConfigured) return Promise.resolve();
+  return auth.signOut();
+};
 
 export const toFirebaseAuthErrorMessage = (errorCode: string) => {
   switch (errorCode) {
