@@ -7,7 +7,6 @@ import CartSidebar from "@/components/CartSidebar";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { getStoreStatus } from "@/lib/storeHours";
 import { useEffect, useState } from "react";
-import NavSearch from "@/components/NavSearch";
 
 const Navbar = () => {
   const { totalItems } = useCart();
@@ -36,11 +35,8 @@ const Navbar = () => {
           </div>
         </Link>
 
-        {/* Search */}
-        <NavSearch className="flex-1 min-w-0 max-w-xs" />
-
         {/* Location pill */}
-        <div className="hidden xl:flex items-center gap-1 text-sm text-muted-foreground bg-muted rounded-full px-4 py-2 shrink-0">
+        <div className="hidden sm:flex items-center gap-1 text-sm text-muted-foreground bg-muted rounded-full px-4 py-2 shrink-0">
           <MapPin className="w-4 h-4 text-primary" />
           <span>{status.label}</span>
         </div>

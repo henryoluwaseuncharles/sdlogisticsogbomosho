@@ -3,93 +3,9 @@ import { Star, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
-import { CategoryLabel } from "@/components/Categories";
 
-const categoryKeywords: Record<Exclude<CategoryLabel, "All">, string[]> = {
-  "Local Food": [
-    "local",
-    "nigerian",
-    "african",
-    "rice",
-    "swallow",
-    "amala",
-    "eba",
-    "semo",
-    "egusi",
-    "ewedu",
-    "gbegiri",
-    "beans",
-    "yam",
-    "native",
-  ],
-  Grills: ["grill", "grilled", "bbq", "peppered", "asun", "shawarma", "wings", "catfish", "protein"],
-  Healthy: ["healthy", "salad", "smoothie", "fruit", "veggie", "vegetable", "boiled", "yoghurt", "fish"],
-  Drinks: ["drink", "water", "juice", "coke", "fanta", "sprite", "malt", "monster", "hollandia", "coffee", "tea"],
-  Snacks: ["snack", "pastr", "pie", "roll", "doughnut", "donut", "chips", "fries", "burger", "cake", "pizza", "ice cream"],
-  Packages: ["package", "pack", "combo", "platter", "takeaway", "container", "foam", "with sides", "family"],
-  "Main Dish": [
-    "main dish",
-    "dish",
-    "jollof",
-    "fried rice",
-    "native rice",
-    "ofada",
-    "pounded yam",
-    "amala",
-    "eba",
-    "semo",
-    "spaghetti",
-    "macaroni",
-    "noodles",
-    "indomie",
-    "porridge",
-    "soup",
-    "stew",
-    "beans",
-    "yam",
-    "swallow",
-  ],
-  Extras: [
-    "extra",
-    "extras",
-    "add-on",
-    "addon",
-    "sauce",
-    "meat",
-    "chicken",
-    "beef",
-    "turkey",
-    "egg",
-    "plantain",
-    "protein",
-    "sides",
-    "gari",
-  ],
-};
-
-interface RestaurantsProps {
-  selectedCategory: CategoryLabel;
-}
-
-const restaurantMatchesCategory = (restaurantText: string, selectedCategory: CategoryLabel) => {
-  if (selectedCategory === "All") return true;
-  return categoryKeywords[selectedCategory].some((keyword) => restaurantText.includes(keyword));
-};
-
-const Restaurants = ({ selectedCategory }: RestaurantsProps) => {
+const Restaurants = () => {
   const { restaurants } = useRestaurants();
-
-  const filteredRestaurants = restaurants.filter((restaurant) => {
-    const restaurantText = [
-      restaurant.cuisine,
-      restaurant.description,
-      ...restaurant.menu.map((item) => `${item.name} ${item.category}`),
-    ]
-      .join(" ")
-      .toLowerCase();
-
-    return restaurantMatchesCategory(restaurantText, selectedCategory);
-  });
 
   return (
     <section id="vendors" className="py-16 bg-muted/50 scroll-mt-24">
@@ -101,7 +17,7 @@ const Restaurants = ({ selectedCategory }: RestaurantsProps) => {
         </div>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredRestaurants.map((r, i) => (
+          {restaurants.map((r, i) => (
             <motion.div
               key={r.id}
               initial={{ opacity: 0, y: 20 }}
@@ -153,10 +69,8 @@ const Restaurants = ({ selectedCategory }: RestaurantsProps) => {
           ))}
         </div>
 
-        {filteredRestaurants.length === 0 && (
-          <p className="mt-8 text-sm text-muted-foreground">
-            No vendors found for {selectedCategory}. Try another category.
-          </p>
+        {restaurants.length === 0 && (
+          <p className="mt-8 text-sm text-muted-foreground">No vendors available right now.</p>
         )}
       </div>
     </section>
