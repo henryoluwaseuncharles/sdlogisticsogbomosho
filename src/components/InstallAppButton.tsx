@@ -64,7 +64,7 @@ const InstallAppButton = () => {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+    <div className="fixed bottom-20 right-4 z-50 flex flex-col items-end gap-2">
       {showIOSHelp && (
         <div className="w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-border bg-card p-3 shadow-xl">
           <p className="text-sm font-semibold text-foreground">Add SD Logistics to your iPhone home screen</p>

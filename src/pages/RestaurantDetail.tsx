@@ -44,7 +44,7 @@ const RestaurantDetail = () => {
   const getItemQuantity = (itemId: string) => items.find((i) => i.id === itemId)?.quantity || 0;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-24">
       {/* Header image */}
       <div className="relative h-64 md:h-80">
         <img src={restaurant.img} alt={restaurant.name} className="w-full h-full object-cover" />
@@ -251,7 +251,7 @@ const RestaurantDetail = () => {
         </div>
       </div>
 
-      <div className="fixed bottom-4 right-4 z-50">
+      <div className="fixed bottom-20 right-4 z-50">
         <MobileCartDrawer buttonClassName="lg:inline-flex shadow-lg" />
       </div>
     </div>
