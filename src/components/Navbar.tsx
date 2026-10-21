@@ -1,4 +1,4 @@
-import { MapPin, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
@@ -25,21 +25,12 @@ const Navbar = () => {
             <div className="font-heading text-lg md:text-2xl font-bold flex items-center gap-2">
               <span className="text-primary">SD</span>
               <span className="text-foreground">Logistics</span>
-              <span className={`hidden sm:inline text-[10px] font-semibold px-2 py-0.5 rounded-full ${status.isOpen ? "bg-green-500/15 text-green-600" : "bg-destructive/15 text-destructive"}`}>
-                {status.isOpen ? "Open" : "Closed"}
-              </span>
             </div>
             <span className="hidden sm:block text-xs md:text-sm font-bold text-foreground">
               {status.greeting}
             </span>
           </div>
         </Link>
-
-        {/* Location pill */}
-        <div className="hidden sm:flex items-center gap-1 text-sm text-muted-foreground bg-muted rounded-full px-4 py-2 shrink-0">
-          <MapPin className="w-4 h-4 text-primary" />
-          <span>{status.label}</span>
-        </div>
 
         <div className="flex items-center gap-2 shrink-0">
           {/* Desktop cart button */}
