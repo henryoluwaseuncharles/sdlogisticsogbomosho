@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Package, Store, CheckCircle2, MapPin, Clock, Bike } from "lucide-react";
+import { Package, CheckCircle2, MapPin, Clock, Bike } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const WHATSAPP_LINK = "https://wa.link/uy3e6z";
@@ -19,20 +19,6 @@ const services = [
     cta: "Send a Package",
     iconColor: "bg-sky-100 text-sky-600",
   },
-  {
-    icon: Store,
-    title: "Order & Pickup",
-    description:
-      "Prefer to collect yourself? Order from any vendor on SD Logistics and pick it up at your convenience — no delivery fee, no waiting around.",
-    points: [
-      "Skip the delivery fee entirely",
-      "Order ahead and pick a time that works",
-      "Same menu prices as delivery",
-      "We notify you the moment it's ready",
-    ],
-    cta: "Arrange a Pickup",
-    iconColor: "bg-teal-100 text-teal-600",
-  },
 ];
 
 const PackageDelivery = () => {
@@ -41,15 +27,14 @@ const PackageDelivery = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-2xl">
           <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
-            Package delivery & pickup
+            Package delivery
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Beyond food — SD Logistics moves your packages across Ogbomosho, and lets you pick up
-            orders yourself when that suits you better.
+            Beyond food — SD Logistics moves your packages across Ogbomosho.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-8 grid grid-cols-1 max-w-2xl gap-6">
           {services.map((service, i) => (
             <motion.div
               key={service.title}

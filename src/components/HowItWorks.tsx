@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { MapPin, Store, Bike as BikeIcon } from "lucide-react";
 
 const steps = [
@@ -9,28 +8,27 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section className="py-20 container mx-auto px-4">
-      <h2 className="font-heading text-2xl md:text-3xl font-bold text-center text-foreground">
-        How it works
-      </h2>
-      <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-        {steps.map((s, i) => (
-          <motion.div
-            key={s.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.15 }}
-            className="text-center"
-          >
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
-              <s.icon className="w-8 h-8 text-primary" />
+    <section className="py-10 container mx-auto px-4">
+      <div className="bg-card border border-border rounded-2xl p-5 md:p-6">
+        <h2 className="font-heading text-lg md:text-xl font-bold text-foreground mb-4">
+          How it works
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+          {steps.map((s, i) => (
+            <div key={s.title} className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <s.icon className="w-5 h-5 text-primary" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-primary">
+                  Step {i + 1}
+                </p>
+                <h3 className="font-heading text-sm font-bold text-foreground">{s.title}</h3>
+                <p className="text-xs text-muted-foreground mt-1">{s.desc}</p>
+              </div>
             </div>
-            <div className="text-xs font-bold text-primary mb-2">Step {i + 1}</div>
-            <h3 className="font-heading text-lg font-bold text-foreground">{s.title}</h3>
-            <p className="text-sm text-muted-foreground mt-2 max-w-xs mx-auto">{s.desc}</p>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

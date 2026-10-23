@@ -27,7 +27,9 @@ const EXTRA_CATEGORIES = new Set([
 ]);
 
 const isDrinkCategory = (category: string) => category.toLowerCase().trim().startsWith("drink");
-const isExtraCategory = (category: string) => EXTRA_CATEGORIES.has(category.toLowerCase().trim());
+const isSoupCategory = (category: string) => category.toLowerCase().includes("soup");
+const isExtraCategory = (category: string) =>
+  EXTRA_CATEGORIES.has(category.toLowerCase().trim()) || isSoupCategory(category);
 const isAddOnItem = (item: MenuItem) => isExtraCategory(item.category) || isDrinkCategory(item.category);
 
 const RestaurantDetail = () => {
