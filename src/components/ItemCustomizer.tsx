@@ -14,6 +14,8 @@ interface ItemCustomizerProps {
   onAdd: (item: MenuItem, addOns: CartAddOn[], quantity: number) => void;
 }
 
+type AddOnTab = "extras" | "drinks";
+
 const Stepper = ({
   value,
   onChange,
@@ -48,13 +50,15 @@ const Stepper = ({
 const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: ItemCustomizerProps) => {
   const [plates, setPlates] = useState(1);
   const [selected, setSelected] = useState<Record<string, number>>({});
+  const [activeTab, setActiveTab] = useState<AddOnTab>("extras");
 
   useEffect(() => {
     if (open) {
       setPlates(1);
       setSelected({});
+      setActiveTab(extras.length > 0 || drinks.length === 0 ? "extras" : "drinks");
     }
-  }, [open, item?.id]);
+  }, [open, item?.id, extras.length, drinks.length]);
 
   if (!item) return null;
 
@@ -80,35 +84,24 @@ const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: Ite
     onOpenChange(false);
   };
 
-  const renderOptionGroup = (title: string, icon: ReactNode, group: MenuItem[]) => {
-    if (group.length === 0) return null;
-    return (
-      <div>
-        <h3 className="font-heading text-sm font-bold text-foreground mb-2 flex items-center gap-2">
-          {icon}
-          {title}
-        </h3>
-        <div className="space-y-1">
-          {group.map((option) => (
-            <div
-              key={option.id}
-              className="flex items-center justify-between gap-3 rounded-lg px-2 py-2 hover:bg-muted/60 transition-colors"
-            >
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-foreground truncate">{option.name}</p>
-                <p className="text-xs text-muted-foreground">+₦{option.price.toLocaleString()}</p>
-              </div>
-              <Stepper
-                value={selected[option.id] ?? 0}
-                onChange={(quantity) => updateOption(option.id, quantity)}
-                label={option.name}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  };
+  const tabs: { key: AddOnTab; label: string; icon: ReactNode; count: number; group: MenuItem[] }[] = [
+    {
+      key: "extras" as AddOnTab,
+      label: "Extras",
+      icon: <UtensilsCrossed className="w-4 h-4" />,
+      count: extras.filter((option) => (selected[option.id] ?? 0) > 0).length,
+      group: extras,
+    },
+    {
+      key: "drinks" as AddOnTab,
+      label: "Drinks",
+      icon: <CupSoda className="w-4 h-4" />,
+      count: drinks.filter((option) => (selected[option.id] ?? 0) > 0).length,
+      group: drinks,
+    },
+  ].filter((tab) => tab.group.length > 0);
+
+  const activeGroup = activeTab === "extras" ? extras : drinks;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -120,7 +113,7 @@ const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: Ite
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
           <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2.5">
             <div>
               <p className="text-sm font-semibold text-foreground">Number of plates</p>
@@ -133,8 +126,49 @@ const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: Ite
             <p className="text-sm text-muted-foreground">No extras or drinks available for this item.</p>
           ) : (
             <>
-              {renderOptionGroup("Extras", <UtensilsCrossed className="w-4 h-4 text-primary" />, extras)}
-              {renderOptionGroup("Drinks", <CupSoda className="w-4 h-4 text-primary" />, drinks)}
+              <div className="flex gap-2">
+                {tabs.map((tab) => (
+                  <Button
+                    key={tab.key}
+                    type="button"
+                    size="sm"
+                    variant={activeTab === tab.key ? "default" : "outline"}
+                    className="flex-1 rounded-full gap-1.5 font-semibold"
+                    onClick={() => setActiveTab(tab.key)}
+                  >
+                    {tab.icon}
+                    {tab.label}
+                    {tab.count > 0 && (
+                      <span className="ml-0.5 rounded-full bg-background/25 px-1.5 text-xs font-bold">
+                        {tab.count}
+                      </span>
+                    )}
+                  </Button>
+                ))}
+              </div>
+
+              <div className="space-y-1">
+                {activeGroup.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">Nothing available here.</p>
+                ) : (
+                  activeGroup.map((option) => (
+                    <div
+                      key={option.id}
+                      className="flex items-center justify-between gap-3 rounded-lg px-2 py-2 hover:bg-muted/60 transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground truncate">{option.name}</p>
+                        <p className="text-xs text-muted-foreground">+₦{option.price.toLocaleString()}</p>
+                      </div>
+                      <Stepper
+                        value={selected[option.id] ?? 0}
+                        onChange={(quantity) => updateOption(option.id, quantity)}
+                        label={option.name}
+                      />
+                    </div>
+                  ))
+                )}
+              </div>
             </>
           )}
         </div>
@@ -143,7 +177,7 @@ const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: Ite
           <Button className="w-full rounded-full font-bold gap-2" onClick={handleAdd}>
             <Plus className="w-4 h-4" />
             Add {plates} {plates === 1 ? "plate" : "plates"}
-            {hasAddOns ? " with extras" : ""} · ₦{total.toLocaleString()}
+            {hasAddOns ? " with add-ons" : ""} · ₦{total.toLocaleString()}
           </Button>
         </div>
       </DialogContent>
