@@ -1,5 +1,6 @@
 import { ShoppingBag, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
+import { getCartLineTotal } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import CheckoutDialog from "@/components/CheckoutDialog";
@@ -50,7 +51,7 @@ const CartSidebar = () => {
 
         {Object.entries(grouped).map(([restaurantId, groupItems]) => {
           const restaurant = restaurants.find((r) => r.id === restaurantId);
-          const groupTotal = groupItems.reduce((s, i) => s + i.price * i.quantity, 0);
+          const groupTotal = groupItems.reduce((s, i) => s + getCartLineTotal(i), 0);
           const itemCount = groupItems.reduce((s, i) => s + i.quantity, 0);
           const isCollapsed = collapsedGroups[restaurantId];
 
@@ -79,12 +80,18 @@ const CartSidebar = () => {
                 <div className="px-4 pb-4 space-y-3">
                   <div className="border-t border-border pt-3 space-y-2">
                     {groupItems.map((item) => (
-                      <div key={item.id} className="flex items-center justify-between text-sm">
+                      <div key={item.lineId} className="flex items-start justify-between text-sm gap-3">
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-foreground truncate">{item.name}</p>
                           <p className="text-xs text-muted-foreground">₦{item.price.toLocaleString()} × {item.quantity}</p>
+                          {item.addOns.map((addOn) => (
+                            <p key={addOn.id} className="text-xs text-muted-foreground pl-2">
+                              + {addOn.name} × {addOn.quantity * item.quantity} · ₦
+                              {(addOn.price * addOn.quantity * item.quantity).toLocaleString()}
+                            </p>
+                          ))}
                         </div>
-                        <span className="font-bold text-foreground ml-3">₦{(item.price * item.quantity).toLocaleString()}</span>
+                        <span className="font-bold text-foreground shrink-0">₦{getCartLineTotal(item).toLocaleString()}</span>
                       </div>
                     ))}
                   </div>

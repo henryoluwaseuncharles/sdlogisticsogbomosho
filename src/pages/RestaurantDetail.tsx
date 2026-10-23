@@ -3,9 +3,11 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Star, Clock, Plus, Minus, Flame, Send } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
+import { MenuItem } from "@/data/restaurants";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import CartSidebar from "@/components/CartSidebar";
+import ItemCustomizer from "@/components/ItemCustomizer";
 import { useMemo, useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -13,6 +15,20 @@ import { Input } from "@/components/ui/input";
 import MobileCartDrawer from "@/components/MobileCartDrawer";
 
 const WHATSAPP_NUMBER = "2348130999548";
+
+const EXTRA_CATEGORIES = new Set([
+  "extras",
+  "sides",
+  "protein",
+  "proteins",
+  "protein & assorted",
+  "salads / protein additions",
+  "containers",
+]);
+
+const isDrinkCategory = (category: string) => category.toLowerCase().trim().startsWith("drink");
+const isExtraCategory = (category: string) => EXTRA_CATEGORIES.has(category.toLowerCase().trim());
+const isAddOnItem = (item: MenuItem) => isExtraCategory(item.category) || isDrinkCategory(item.category);
 
 const RestaurantDetail = () => {
   const { id } = useParams();
@@ -23,12 +39,25 @@ const RestaurantDetail = () => {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerLocation, setCustomerLocation] = useState("");
+  const [customizingItem, setCustomizingItem] = useState<MenuItem | null>(null);
   const isVendorClosed = restaurant?.isOpen === false;
 
   const categories = useMemo(() => {
     if (!restaurant) return [];
     return [...new Set(restaurant.menu.map((m) => m.category))];
   }, [restaurant]);
+
+  const addOnExtras = useMemo(
+    () => (restaurant ? restaurant.menu.filter((m) => isExtraCategory(m.category)) : []),
+    [restaurant]
+  );
+
+  const addOnDrinks = useMemo(
+    () => (restaurant ? restaurant.menu.filter((m) => isDrinkCategory(m.category)) : []),
+    [restaurant]
+  );
+
+  const hasAddOns = addOnExtras.length + addOnDrinks.length > 0;
 
   if (!restaurant) {
     return (
@@ -41,7 +70,8 @@ const RestaurantDetail = () => {
     );
   }
 
-  const getItemQuantity = (itemId: string) => items.find((i) => i.id === itemId)?.quantity || 0;
+  const getItemQuantity = (itemId: string) =>
+    items.filter((i) => i.id === itemId).reduce((sum, i) => sum + i.quantity, 0);
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -180,6 +210,7 @@ const RestaurantDetail = () => {
                     .filter((m) => m.category === cat)
                     .map((item, i) => {
                       const qty = getItemQuantity(item.id);
+                      const customizable = hasAddOns && !isAddOnItem(item);
                       return (
                         <motion.div
                           key={item.id}
@@ -206,7 +237,16 @@ const RestaurantDetail = () => {
                             </div>
                             <div className="flex items-center justify-between mt-3">
                               <span className="font-bold text-foreground">₦{item.price.toLocaleString()}</span>
-                              {qty === 0 ? (
+                              {customizable ? (
+                                <Button
+                                  size="sm"
+                                  className="rounded-full h-8 gap-1 text-xs"
+                                  onClick={() => setCustomizingItem(item)}
+                                >
+                                  <Plus className="w-3.5 h-3.5" />
+                                  {qty > 0 ? `Add more (${qty})` : "Add"}
+                                </Button>
+                              ) : qty === 0 ? (
                                 <Button
                                   size="sm"
                                   className="rounded-full h-8 gap-1 text-xs"
@@ -254,6 +294,17 @@ const RestaurantDetail = () => {
       <div className="fixed bottom-20 right-4 z-50">
         <MobileCartDrawer buttonClassName="lg:inline-flex shadow-lg" />
       </div>
+
+      <ItemCustomizer
+        item={customizingItem}
+        extras={addOnExtras}
+        drinks={addOnDrinks}
+        open={!!customizingItem}
+        onOpenChange={(open) => { if (!open) setCustomizingItem(null); }}
+        onAdd={(customItem, addOns, quantity) =>
+          addItem(customItem, restaurant.id, { addOns, quantity })
+        }
+      />
     </div>
   );
 };

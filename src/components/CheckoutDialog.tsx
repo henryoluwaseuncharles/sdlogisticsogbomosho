@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useCart } from "@/contexts/CartContext";
+import { getCartLineTotal } from "@/lib/cart";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { MapPin, Send } from "lucide-react";
 
@@ -32,7 +33,7 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
 
   const vendorItems = items.filter((i) => i.restaurantId === restaurantId);
   const restaurant = restaurants.find((r) => r.id === restaurantId);
-  const vendorTotal = vendorItems.reduce((s, i) => s + i.price * i.quantity, 0);
+  const vendorTotal = vendorItems.reduce((s, i) => s + getCartLineTotal(i), 0);
 
   useEffect(() => {
     const saved = localStorage.getItem(LOCATION_KEY);
@@ -54,9 +55,19 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
       JSON.stringify({ name: name.trim(), phone: phone.trim(), location: location.trim() })
     );
 
-    const orderLines = vendorItems.map(
-      (item) => `• ${item.name} x${item.quantity} — ₦${(item.price * item.quantity).toLocaleString()}`
-    );
+    const orderLines = vendorItems.flatMap((item) => {
+      const lines = [
+        `• ${item.name} x${item.quantity} — ₦${getCartLineTotal(item).toLocaleString()}`,
+      ];
+      item.addOns.forEach((addOn) => {
+        lines.push(
+          `   + ${addOn.name} x${addOn.quantity * item.quantity} — ₦${(
+            addOn.price * addOn.quantity * item.quantity
+          ).toLocaleString()}`
+        );
+      });
+      return lines;
+    });
 
     const message = [
       `🛒 *New Order — SD Logistics*`,
@@ -76,7 +87,7 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank");
 
     // Only remove items from this vendor
-    vendorItems.forEach((item) => removeItem(item.id));
+    vendorItems.forEach((item) => removeItem(item.lineId));
     onOpenChange(false);
   };
 
@@ -132,9 +143,21 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
           {vendorItems.length > 0 && (
             <div className="bg-muted rounded-lg p-3 text-sm space-y-1">
               {vendorItems.map((item) => (
-                <div key={item.id} className="flex justify-between">
-                  <span className="text-muted-foreground">{item.name} ×{item.quantity}</span>
-                  <span className="font-medium text-foreground">₦{(item.price * item.quantity).toLocaleString()}</span>
+                <div key={item.lineId} className="space-y-0.5">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">{item.name} ×{item.quantity}</span>
+                    <span className="font-medium text-foreground">₦{getCartLineTotal(item).toLocaleString()}</span>
+                  </div>
+                  {item.addOns.map((addOn) => (
+                    <div key={addOn.id} className="flex justify-between pl-3 text-xs">
+                      <span className="text-muted-foreground">
+                        + {addOn.name} ×{addOn.quantity * item.quantity}
+                      </span>
+                      <span className="text-muted-foreground">
+                        ₦{(addOn.price * addOn.quantity * item.quantity).toLocaleString()}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               ))}
               <div className="flex justify-between font-bold text-foreground pt-2 border-t border-border">
