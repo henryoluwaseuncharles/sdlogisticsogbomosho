@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { Package, CheckCircle2, MapPin, Clock, Bike } from "lucide-react";
+﻿import { motion } from "framer-motion";
+import { Package, Truck, CheckCircle2, MapPin, Clock, Bike, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const WHATSAPP_LINK = "https://wa.link/uy3e6z";
@@ -7,9 +7,8 @@ const WHATSAPP_LINK = "https://wa.link/uy3e6z";
 const services = [
   {
     icon: Package,
-    title: "Package Delivery",
-    description:
-      "Send parcels, documents, groceries and packages anywhere within Ogbomosho — picked up from your door and dropped off at the destination.",
+    title: "Ogbomosho Delivery",
+    description: "Send parcels, documents, groceries and packages anywhere within Ogbomosho — picked up from your door and dropped off at the destination.",
     points: [
       "Fast pickup within minutes of your request",
       "Affordable, transparent delivery fees",
@@ -18,6 +17,29 @@ const services = [
     ],
     cta: "Send a Package",
     iconColor: "bg-sky-100 text-sky-600",
+    badges: [
+      { icon: MapPin, label: "Anywhere in Ogbomosho" },
+      { icon: Clock, label: "7 days a week" },
+      { icon: Bike, label: "Ready riders" },
+    ],
+  },
+  {
+    icon: Truck,
+    title: "Interstate Delivery",
+    description: "Send parcels, documents and packages from Ogbomosho to other states across Nigeria. We handle pickup, logistics and safe delivery to your recipient.",
+    points: [
+      "Reliable interstate delivery",
+      "Secure handling of your parcels",
+      "Clear pricing discussed on WhatsApp",
+      "Tracking updates throughout delivery",
+    ],
+    cta: "Send an Interstate Package",
+    iconColor: "bg-amber-100 text-amber-600",
+    badges: [
+      { icon: Globe, label: "Across Nigeria" },
+      { icon: Clock, label: "7 days a week" },
+      { icon: Bike, label: "Ready riders" },
+    ],
   },
 ];
 
@@ -26,15 +48,13 @@ const PackageDelivery = () => {
     <section id="delivery-pickup" className="py-16 scroll-mt-24">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
-            Package delivery
-          </h2>
+          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">Package Delivery</h2>
           <p className="mt-3 text-muted-foreground">
-            Beyond food — SD Logistics moves your packages across Ogbomosho.
+            Send parcels and packages anywhere in Ogbomosho or to other states across Nigeria.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 max-w-2xl gap-6">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
@@ -60,15 +80,11 @@ const PackageDelivery = () => {
               </ul>
 
               <div className="mt-6 pt-4 border-t border-border flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-primary" /> Anywhere in Ogbomosho
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-primary" /> 7 days a week
-                </span>
-                <span className="flex items-center gap-1">
-                  <Bike className="w-3.5 h-3.5 text-primary" /> Ready riders
-                </span>
+                {service.badges.map((badge) => (
+                  <span key={badge.label} className="flex items-center gap-1">
+                    <badge.icon className="w-3.5 h-3.5 text-primary" /> {badge.label}
+                  </span>
+                ))}
               </div>
 
               <Button asChild className="mt-6 rounded-full font-semibold gap-2 self-start">
