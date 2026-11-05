@@ -13,6 +13,7 @@ interface CartContextType {
   items: CartItem[];
   addItem: (item: MenuItem, restaurantId: string, options?: AddItemOptions) => void;
   removeItem: (lineId: string) => void;
+  removeVendor: (restaurantId: string) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
   totalItems: number;
   totalPrice: number;
@@ -63,13 +64,28 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
+  const removeVendor = useCallback((restaurantId: string) => {
+    setItems((prev) => prev.filter((i) => i.restaurantId !== restaurantId));
+  }, []);
+
   const clearCart = useCallback(() => setItems([]), []);
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
   const totalPrice = items.reduce((sum, i) => sum + getCartLineTotal(i), 0);
 
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem, updateQuantity, totalItems, totalPrice, clearCart }}>
+    <CartContext.Provider
+      value={{
+        items,
+        addItem,
+        removeItem,
+        removeVendor,
+        updateQuantity,
+        totalItems,
+        totalPrice,
+        clearCart,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );

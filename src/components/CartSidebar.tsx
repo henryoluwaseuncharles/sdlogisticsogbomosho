@@ -1,4 +1,4 @@
-import { ShoppingBag, Trash2, ChevronDown, ChevronUp } from "lucide-react";
+import { ShoppingBag, Trash2, ChevronDown, ChevronUp, PencilLine } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { getCartLineTotal } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { Link } from "react-router-dom";
 
 const CartSidebar = () => {
-  const { items, totalItems, totalPrice, clearCart } = useCart();
+  const { items, totalItems, clearCart, removeVendor } = useCart();
   const { restaurants } = useRestaurants();
   const [checkoutRestaurantId, setCheckoutRestaurantId] = useState<string | null>(null);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
@@ -30,14 +30,12 @@ const CartSidebar = () => {
     return acc;
   }, {} as Record<string, typeof items>);
 
+  const groupEntries = Object.entries(grouped);
+  const canManageVendors = groupEntries.length >= 2;
+
   const toggleGroup = (id: string) => {
     setCollapsedGroups((prev) => ({ ...prev, [id]: !prev[id] }));
   };
-
-  const checkoutItems = checkoutRestaurantId ? grouped[checkoutRestaurantId] || [] : [];
-  const checkoutRestaurant = checkoutRestaurantId
-    ? restaurants.find((r) => r.id === checkoutRestaurantId)
-    : null;
 
   return (
     <>
@@ -49,7 +47,7 @@ const CartSidebar = () => {
           </button>
         </div>
 
-        {Object.entries(grouped).map(([restaurantId, groupItems]) => {
+        {groupEntries.map(([restaurantId, groupItems]) => {
           const restaurant = restaurants.find((r) => r.id === restaurantId);
           const groupTotal = groupItems.reduce((s, i) => s + getCartLineTotal(i), 0);
           const itemCount = groupItems.reduce((s, i) => s + i.quantity, 0);
@@ -58,7 +56,7 @@ const CartSidebar = () => {
           return (
             <div key={restaurantId} className="bg-card border border-border rounded-2xl overflow-hidden">
               {/* Vendor header */}
-              <div className="p-4 flex items-center justify-between">
+              <div className="p-4 flex items-center justify-between gap-2">
                 <Link to={`/restaurant/${restaurantId}`} className="flex-1 min-w-0">
                   <h4 className="font-heading font-bold text-foreground text-sm truncate hover:text-primary transition-colors">
                     {restaurant?.name || restaurantId}
@@ -67,13 +65,27 @@ const CartSidebar = () => {
                     {itemCount} {itemCount === 1 ? "Item" : "Items"} · ₦{groupTotal.toLocaleString()}
                   </p>
                 </Link>
-                <button
-                  onClick={() => toggleGroup(restaurantId)}
-                  className="text-xs text-primary flex items-center gap-1 shrink-0"
-                >
-                  {isCollapsed ? "View" : "Hide"}
-                  {isCollapsed ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  {canManageVendors && (
+                    <button
+                      onClick={() => {
+                        if (window.confirm("Remove all items from this vendor?")) {
+                          removeVendor(restaurantId);
+                        }
+                      }}
+                      className="text-xs text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" /> Remove
+                    </button>
+                  )}
+                  <button
+                    onClick={() => toggleGroup(restaurantId)}
+                    className="text-xs text-primary flex items-center gap-1"
+                  >
+                    {isCollapsed ? "View" : "Hide"}
+                    {isCollapsed ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
               </div>
 
               {!isCollapsed && (
@@ -96,6 +108,26 @@ const CartSidebar = () => {
                     ))}
                   </div>
 
+                  <div className="flex items-center justify-between text-xs">
+                    <Link
+                      to={`/restaurant/${restaurantId}`}
+                      className="text-primary hover:underline flex items-center gap-1"
+                    >
+                      <PencilLine className="w-3.5 h-3.5" /> Edit or add items
+                    </Link>
+                    {canManageVendors && (
+                      <button
+                        onClick={() => {
+                          if (window.confirm("Remove all items from this vendor?")) {
+                            removeVendor(restaurantId);
+                          }
+                        }}
+                        className="text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Remove vendor
+                      </button>
+                    )}
+                  </div>
 
                   <Button
                     className="w-full rounded-full font-bold text-sm"
