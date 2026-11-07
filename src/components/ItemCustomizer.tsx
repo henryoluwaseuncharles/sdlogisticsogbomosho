@@ -116,10 +116,10 @@ const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: Ite
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
           <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2.5">
             <div>
-              <p className="text-sm font-semibold text-foreground">How many?</p>
-              <p className="text-xs text-muted-foreground">Select quantity</p>
+              <p className="text-sm font-semibold text-foreground">How many {item.name}?</p>
+              <p className="text-xs text-muted-foreground">Choose 1, 2, 3...</p>
             </div>
-            <Stepper value={plates} onChange={(value) => setPlates(Math.max(1, value))} label="item" />
+            <Stepper value={plates} onChange={(value) => setPlates(Math.max(1, value))} label={item.name} />
           </div>
 
           {options.length === 0 ? (
@@ -176,7 +176,7 @@ const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: Ite
         <div className="p-5 pt-3 border-t border-border">
           <Button className="w-full rounded-full font-bold gap-2" onClick={handleAdd}>
             <Plus className="w-4 h-4" />
-            Add to order{hasAddOns ? " with extras" : ""} · ₦{total.toLocaleString()}
+            Add {plates} {item.name}{hasAddOns ? " + extras" : ""} · ₦{total.toLocaleString()}
           </Button>
         </div>
       </DialogContent>
