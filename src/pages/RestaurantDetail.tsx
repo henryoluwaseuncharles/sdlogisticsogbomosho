@@ -72,8 +72,11 @@ const RestaurantDetail = () => {
     );
   }
 
+  const getItemLines = (itemId: string) =>
+    items.filter((i) => i.id === itemId && i.restaurantId === restaurant?.id);
+
   const getItemQuantity = (itemId: string) =>
-    items.filter((i) => i.id === itemId).reduce((sum, i) => sum + i.quantity, 0);
+    getItemLines(itemId).reduce((sum, i) => sum + i.quantity, 0);
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -240,14 +243,37 @@ const RestaurantDetail = () => {
                             <div className="flex items-center justify-between mt-3">
                               <span className="font-bold text-foreground">₦{item.price.toLocaleString()}</span>
                               {customizable ? (
-                                <Button
-                                  size="sm"
-                                  className="rounded-full h-8 gap-1 text-xs"
-                                  onClick={() => setCustomizingItem(item)}
-                                >
-                                  <Plus className="w-3.5 h-3.5" />
-                                  {qty > 0 ? `Add more (${qty})` : "Add"}
-                                </Button>
+                                qty === 0 ? (
+                                  <Button
+                                    size="sm"
+                                    className="rounded-full h-8 gap-1 text-xs"
+                                    onClick={() => setCustomizingItem(item)}
+                                  >
+                                    <Plus className="w-3.5 h-3.5" /> Add
+                                  </Button>
+                                ) : (
+                                  <div className="flex items-center gap-2">
+                                    <button
+                                      onClick={() => {
+                                        const lines = getItemLines(item.id);
+                                        const last = lines[lines.length - 1];
+                                        if (last) updateQuantity(last.lineId, last.quantity - 1);
+                                      }}
+                                      className="w-7 h-7 rounded-full bg-muted flex items-center justify-center hover:bg-border transition-colors"
+                                      aria-label={`Remove one ${item.name}`}
+                                    >
+                                      <Minus className="w-3.5 h-3.5 text-foreground" />
+                                    </button>
+                                    <span className="text-sm font-bold text-foreground min-w-[1rem] text-center">{qty}</span>
+                                    <button
+                                      onClick={() => setCustomizingItem(item)}
+                                      className="w-7 h-7 rounded-full bg-primary flex items-center justify-center hover:opacity-90 transition-opacity"
+                                      aria-label={`Add ${item.name}`}
+                                    >
+                                      <Plus className="w-3.5 h-3.5 text-primary-foreground" />
+                                    </button>
+                                  </div>
+                                )
                               ) : qty === 0 ? (
                                 <Button
                                   size="sm"

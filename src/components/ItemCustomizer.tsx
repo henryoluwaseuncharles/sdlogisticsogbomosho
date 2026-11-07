@@ -109,17 +109,17 @@ const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: Ite
         <DialogHeader className="p-5 pb-3 border-b border-border pr-12">
           <DialogTitle className="font-heading">{item.name}</DialogTitle>
           <DialogDescription>
-            ₦{item.price.toLocaleString()} per plate · {item.description}
+            ₦{item.price.toLocaleString()} each · {item.description}
           </DialogDescription>
         </DialogHeader>
 
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
           <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2.5">
             <div>
-              <p className="text-sm font-semibold text-foreground">Number of plates</p>
-              <p className="text-xs text-muted-foreground">Same extras on each plate</p>
+              <p className="text-sm font-semibold text-foreground">How many?</p>
+              <p className="text-xs text-muted-foreground">Select quantity</p>
             </div>
-            <Stepper value={plates} onChange={(value) => setPlates(Math.max(1, value))} label="plate" />
+            <Stepper value={plates} onChange={(value) => setPlates(Math.max(1, value))} label="item" />
           </div>
 
           {options.length === 0 ? (
@@ -176,8 +176,7 @@ const ItemCustomizer = ({ item, extras, drinks, open, onOpenChange, onAdd }: Ite
         <div className="p-5 pt-3 border-t border-border">
           <Button className="w-full rounded-full font-bold gap-2" onClick={handleAdd}>
             <Plus className="w-4 h-4" />
-            Add {plates} {plates === 1 ? "plate" : "plates"}
-            {hasAddOns ? " with add-ons" : ""} · ₦{total.toLocaleString()}
+            Add to order{hasAddOns ? " with extras" : ""} · ₦{total.toLocaleString()}
           </Button>
         </div>
       </DialogContent>
