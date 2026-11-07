@@ -20,14 +20,8 @@ interface CartContextType {
   clearCart: () => void;
 }
 
-const getLineId = (itemId: string, addOns: CartAddOn[]) => {
-  if (addOns.length === 0) return itemId;
-  const signature = addOns
-    .map((addOn) => `${addOn.id}x${addOn.quantity}`)
-    .sort()
-    .join("|");
-  return `${itemId}::${signature}`;
-};
+let lineSeq = 0;
+const getLineId = () => `line_${Date.now()}_${++lineSeq}`;
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -37,19 +31,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const addItem = useCallback((item: MenuItem, restaurantId: string, options: AddItemOptions = {}) => {
     const addOns = (options.addOns ?? []).filter((addOn) => addOn.quantity > 0);
     const quantity = options.quantity && options.quantity > 0 ? options.quantity : 1;
-    const lineId = getLineId(item.id, addOns);
+    const lineId = getLineId();
 
-    setItems((prev) => {
-      const existing = prev.find((i) => i.lineId === lineId && i.restaurantId === restaurantId);
-      if (existing) {
-        return prev.map((i) =>
-          i.lineId === lineId && i.restaurantId === restaurantId
-            ? { ...i, quantity: i.quantity + quantity }
-            : i
-        );
-      }
-      return [...prev, { ...item, quantity, restaurantId, lineId, addOns }];
-    });
+    setItems((prev) => [...prev, { ...item, quantity, restaurantId, lineId, addOns }]);
   }, []);
 
   const removeItem = useCallback((lineId: string) => {

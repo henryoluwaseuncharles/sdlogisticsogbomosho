@@ -285,14 +285,23 @@ const RestaurantDetail = () => {
                               ) : (
                                 <div className="flex items-center gap-2">
                                   <button
-                                    onClick={() => updateQuantity(item.id, qty - 1)}
+                                    onClick={() => {
+                                      const lines = getItemLines(item.id);
+                                      const last = lines[lines.length - 1];
+                                      if (last) updateQuantity(last.lineId, last.quantity - 1);
+                                    }}
                                     className="w-7 h-7 rounded-full bg-muted flex items-center justify-center hover:bg-border transition-colors"
                                   >
                                     <Minus className="w-3.5 h-3.5 text-foreground" />
                                   </button>
                                   <span className="text-sm font-bold text-foreground w-4 text-center">{qty}</span>
                                   <button
-                                    onClick={() => updateQuantity(item.id, qty + 1)}
+                                    onClick={() => {
+                                      const lines = getItemLines(item.id);
+                                      const last = lines[lines.length - 1];
+                                      if (last) updateQuantity(last.lineId, last.quantity + 1);
+                                      else addItem(item, restaurant.id);
+                                    }}
                                     className="w-7 h-7 rounded-full bg-primary flex items-center justify-center hover:opacity-90 transition-opacity"
                                   >
                                     <Plus className="w-3.5 h-3.5 text-primary-foreground" />
