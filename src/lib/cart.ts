@@ -12,6 +12,7 @@ export interface CartItem extends MenuItem {
   restaurantId: string;
   lineId: string;
   addOns: CartAddOn[];
+  bundleId: string;
 }
 
 export const getCartLineUnitPrice = (item: Pick<CartItem, "price" | "addOns">) =>

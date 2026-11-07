@@ -7,6 +7,7 @@ export type { CartAddOn, CartItem } from "@/lib/cart";
 interface AddItemOptions {
   quantity?: number;
   addOns?: CartAddOn[];
+  bundleId?: string;
 }
 
 interface CartContextType {
@@ -32,8 +33,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     const addOns = (options.addOns ?? []).filter((addOn) => addOn.quantity > 0);
     const quantity = options.quantity && options.quantity > 0 ? options.quantity : 1;
     const lineId = getLineId();
+    const bundleId = options.bundleId ?? lineId;
 
-    setItems((prev) => [...prev, { ...item, quantity, restaurantId, lineId, addOns }]);
+    setItems((prev) => [...prev, { ...item, quantity, restaurantId, lineId, addOns, bundleId }]);
   }, []);
 
   const removeItem = useCallback((lineId: string) => {

@@ -63,9 +63,10 @@ const RestaurantDetail = () => {
   }, 0);
 
   const handleAddToCart = () => {
+    const bundleId = `bundle_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     pendingEntries.forEach(([itemId, qty]) => {
       const menuItem = restaurant.menu.find((m) => m.id === itemId);
-      if (menuItem) addItem(menuItem, restaurant.id, { quantity: qty });
+      if (menuItem) addItem(menuItem, restaurant.id, { quantity: qty, bundleId });
     });
     setPending({});
   };

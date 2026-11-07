@@ -90,22 +90,35 @@ const CartSidebar = () => {
 
               {!isCollapsed && (
                 <div className="px-4 pb-4 space-y-3">
-                  <div className="border-t border-border pt-3 space-y-2">
-                    {groupItems.map((item) => (
-                      <div key={item.lineId} className="flex items-start justify-between text-sm gap-3">
-                        <div className="flex-1 min-w-0">
-                          <p className="font-medium text-foreground truncate">{item.name}</p>
-                          <p className="text-xs text-muted-foreground">₦{item.price.toLocaleString()} × {item.quantity}</p>
-                          {item.addOns.map((addOn) => (
-                            <p key={addOn.id} className="text-xs text-muted-foreground pl-2">
-                              + {addOn.name} × {addOn.quantity * item.quantity} · ₦
-                              {(addOn.price * addOn.quantity * item.quantity).toLocaleString()}
-                            </p>
+                  <div className="border-t border-border pt-3 space-y-3">
+                    {(() => {
+                      const bundles = groupItems.reduce((acc, item) => {
+                        const key = item.bundleId || item.lineId;
+                        if (!acc.some((b) => b.id === key)) acc.push({ id: key, items: [] as typeof groupItems });
+                        acc.find((b) => b.id === key)!.items.push(item);
+                        return acc;
+                      }, [] as { id: string; items: typeof groupItems }[]);
+                      return bundles.map((bundle, idx) => (
+                        <div key={bundle.id} className={bundles.length > 1 ? "rounded-md bg-muted/50 p-2 space-y-2" : "space-y-2"}>
+                          {bundles.length > 1 && <p className="text-xs font-bold text-foreground">Order {idx + 1}</p>}
+                          {bundle.items.map((item) => (
+                            <div key={item.lineId} className="flex items-start justify-between text-sm gap-3">
+                              <div className="flex-1 min-w-0">
+                                <p className="font-medium text-foreground truncate">{item.name}</p>
+                                <p className="text-xs text-muted-foreground">₦{item.price.toLocaleString()} × {item.quantity}</p>
+                                {item.addOns.map((addOn) => (
+                                  <p key={addOn.id} className="text-xs text-muted-foreground pl-2">
+                                    + {addOn.name} × {addOn.quantity * item.quantity} · ₦
+                                    {(addOn.price * addOn.quantity * item.quantity).toLocaleString()}
+                                  </p>
+                                ))}
+                              </div>
+                              <span className="font-bold text-foreground shrink-0">₦{getCartLineTotal(item).toLocaleString()}</span>
+                            </div>
                           ))}
                         </div>
-                        <span className="font-bold text-foreground shrink-0">₦{getCartLineTotal(item).toLocaleString()}</span>
-                      </div>
-                    ))}
+                      ));
+                    })()}
                   </div>
 
                   <div className="flex items-center justify-between text-xs">
