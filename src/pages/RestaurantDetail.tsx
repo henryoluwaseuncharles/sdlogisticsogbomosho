@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, Star, Clock, Plus, Minus, Flame, Send } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, Star, Clock, Plus, Minus, Flame, Send, ShoppingCart } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { Button } from "@/components/ui/button";
@@ -18,11 +18,12 @@ const RestaurantDetail = () => {
   const { id } = useParams();
   const { restaurants } = useRestaurants();
   const restaurant = restaurants.find((r) => r.id === id);
-  const { items, addItem, updateQuantity } = useCart();
+  const { addItem } = useCart();
   const [orderDescription, setOrderDescription] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerLocation, setCustomerLocation] = useState("");
+  const [pending, setPending] = useState<Record<string, number>>({});
   const isVendorClosed = restaurant?.isOpen === false;
 
   const categories = useMemo(() => {
@@ -43,11 +44,31 @@ const RestaurantDetail = () => {
     );
   }
 
-  const getItemLines = (itemId: string) =>
-    items.filter((i) => i.id === itemId && i.restaurantId === restaurant?.id);
+  const getPendingQty = (itemId: string) => pending[itemId] ?? 0;
 
-  const getItemQuantity = (itemId: string) =>
-    getItemLines(itemId).reduce((sum, i) => sum + i.quantity, 0);
+  const setPendingQty = (itemId: string, qty: number) => {
+    setPending((prev) => {
+      const next = { ...prev };
+      if (qty <= 0) delete next[itemId];
+      else next[itemId] = qty;
+      return next;
+    });
+  };
+
+  const pendingEntries = Object.entries(pending).filter(([, q]) => q > 0);
+  const pendingCount = pendingEntries.reduce((s, [, q]) => s + q, 0);
+  const pendingTotal = pendingEntries.reduce((sum, [itemId, qty]) => {
+    const menuItem = restaurant.menu.find((m) => m.id === itemId);
+    return sum + (menuItem ? menuItem.price * qty : 0);
+  }, 0);
+
+  const handleAddToCart = () => {
+    pendingEntries.forEach(([itemId, qty]) => {
+      const menuItem = restaurant.menu.find((m) => m.id === itemId);
+      if (menuItem) addItem(menuItem, restaurant.id, { quantity: qty });
+    });
+    setPending({});
+  };
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -185,7 +206,7 @@ const RestaurantDetail = () => {
                   {restaurant.menu
                     .filter((m) => m.category === cat)
                     .map((item, i) => {
-                      const qty = getItemQuantity(item.id);
+                      const qty = getPendingQty(item.id);
                       return (
                         <motion.div
                           key={item.id}
@@ -216,30 +237,21 @@ const RestaurantDetail = () => {
                                 <Button
                                   size="sm"
                                   className="rounded-full h-8 gap-1 text-xs"
-                                  onClick={() => addItem(item, restaurant.id)}
+                                  onClick={() => setPendingQty(item.id, 1)}
                                 >
                                   <Plus className="w-3.5 h-3.5" /> Add
                                 </Button>
                               ) : (
                                 <div className="flex items-center gap-2">
                                   <button
-                                    onClick={() => {
-                                      const lines = getItemLines(item.id);
-                                      const last = lines[lines.length - 1];
-                                      if (last) updateQuantity(last.lineId, last.quantity - 1);
-                                    }}
+                                    onClick={() => setPendingQty(item.id, qty - 1)}
                                     className="w-7 h-7 rounded-full bg-muted flex items-center justify-center hover:bg-border transition-colors"
                                   >
                                     <Minus className="w-3.5 h-3.5 text-foreground" />
                                   </button>
                                   <span className="text-sm font-bold text-foreground w-4 text-center">{qty}</span>
                                   <button
-                                    onClick={() => {
-                                      const lines = getItemLines(item.id);
-                                      const last = lines[lines.length - 1];
-                                      if (last) updateQuantity(last.lineId, last.quantity + 1);
-                                      else addItem(item, restaurant.id);
-                                    }}
+                                    onClick={() => setPendingQty(item.id, qty + 1)}
                                     className="w-7 h-7 rounded-full bg-primary flex items-center justify-center hover:opacity-90 transition-opacity"
                                   >
                                     <Plus className="w-3.5 h-3.5 text-primary-foreground" />
@@ -266,9 +278,45 @@ const RestaurantDetail = () => {
         </div>
       </div>
 
-      <div className="fixed bottom-20 right-4 z-50">
-        <MobileCartDrawer buttonClassName="lg:inline-flex shadow-lg" />
-      </div>
+      <AnimatePresence>
+        {pendingCount > 0 && (
+          <motion.div
+            initial={{ y: 80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 80, opacity: 0 }}
+            className="fixed bottom-[4.5rem] left-0 right-0 z-50 px-4 lg:bottom-6 lg:left-auto lg:right-[26rem] lg:w-auto lg:max-w-md lg:px-0"
+          >
+            <motion.button
+              type="button"
+              onClick={handleAddToCart}
+              animate={{
+                boxShadow: [
+                  "0 0 0 0 rgba(249,115,22,0.2)",
+                  "0 0 0 14px rgba(249,115,22,0)",
+                  "0 0 0 0 rgba(249,115,22,0.2)",
+                ],
+                opacity: [0.85, 1, 0.85],
+              }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              className="w-full rounded-full bg-primary text-primary-foreground font-bold py-3.5 px-5 flex items-center justify-between shadow-xl gap-3"
+            >
+              <span className="flex items-center gap-2">
+                <ShoppingCart className="w-5 h-5" />
+                Add to cart
+              </span>
+              <span className="bg-primary-foreground/20 rounded-full px-3 py-1 text-sm whitespace-nowrap">
+                {pendingCount} · ₦{pendingTotal.toLocaleString()}
+              </span>
+            </motion.button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {!pendingCount && (
+        <div className="fixed bottom-20 right-4 z-50">
+          <MobileCartDrawer buttonClassName="lg:inline-flex shadow-lg" />
+        </div>
+      )}
 
     </div>
   );
