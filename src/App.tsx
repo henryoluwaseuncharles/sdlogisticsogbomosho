@@ -13,6 +13,9 @@ import Admin from "./pages/Admin";
 import AdminEditVendors from "./pages/AdminEditVendors";
 import AdminAddVendor from "./pages/AdminAddVendor";
 import AdminVendorAvailability from "./pages/AdminVendorAvailability";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
+import RefundPolicy from "./pages/RefundPolicy";
 import InstallAppButton from "@/components/InstallAppButton";
 import FoodReminderNotifications from "@/components/FoodReminderNotifications";
 import BottomNav from "@/components/BottomNav";
@@ -50,6 +53,9 @@ const App = () => (
               <Route path="/admin/vendors/edit" element={<AdminEditVendors />} />
               <Route path="/admin/vendors/new" element={<AdminAddVendor />} />
               <Route path="/admin/vendors/availability" element={<AdminVendorAvailability />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+              <Route path="/refund-policy" element={<RefundPolicy />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AppChrome />
