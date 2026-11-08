@@ -157,28 +157,36 @@ const CheckoutDialog = ({ open, onOpenChange, restaurantId }: CheckoutDialogProp
             <div className="bg-muted rounded-lg p-3 text-sm space-y-2">
               <div className="space-y-3">
                 {bundles.map((bundle, idx) => (
-                  <div key={bundle.id} className={bundles.length > 1 ? "space-y-1 rounded-md bg-background/60 p-2" : "space-y-1"}>
-                    {bundles.length > 1 && (
-                      <p className="text-xs font-bold text-foreground">Order {idx + 1}</p>
-                    )}
-                    {bundle.items.map((item) => (
-                      <div key={item.lineId} className="space-y-0.5">
-                        <div className="flex justify-between">
-                          <span className="text-muted-foreground">{item.name} ×{item.quantity}</span>
-                          <span className="font-medium text-foreground">₦{getCartLineTotal(item).toLocaleString()}</span>
-                        </div>
-                        {item.addOns.map((addOn) => (
-                          <div key={addOn.id} className="flex justify-between pl-3 text-xs">
-                            <span className="text-muted-foreground">
-                              + {addOn.name} ×{addOn.quantity * item.quantity}
-                            </span>
-                            <span className="text-muted-foreground">
-                              ₦{(addOn.price * addOn.quantity * item.quantity).toLocaleString()}
-                            </span>
-                          </div>
-                        ))}
+                  <div key={bundle.id} className="space-y-1">
+                    {idx > 0 && bundles.length > 1 && (
+                      <div className="py-2 space-y-1" aria-hidden="true">
+                        <div className="border-t-2 border-foreground/70" />
+                        <div className="border-t-2 border-foreground/70" />
                       </div>
-                    ))}
+                    )}
+                    <div className={bundles.length > 1 ? "space-y-1 rounded-md bg-background/60 p-2.5" : "space-y-1"}>
+                      {bundles.length > 1 && (
+                        <p className="text-xs font-bold text-foreground uppercase tracking-wide">Order {idx + 1}</p>
+                      )}
+                      {bundle.items.map((item) => (
+                        <div key={item.lineId} className="space-y-0.5">
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">{item.name} ×{item.quantity}</span>
+                            <span className="font-medium text-foreground">₦{getCartLineTotal(item).toLocaleString()}</span>
+                          </div>
+                          {item.addOns.map((addOn) => (
+                            <div key={addOn.id} className="flex justify-between pl-3 text-xs">
+                              <span className="text-muted-foreground">
+                                + {addOn.name} ×{addOn.quantity * item.quantity}
+                              </span>
+                              <span className="text-muted-foreground">
+                                ₦{(addOn.price * addOn.quantity * item.quantity).toLocaleString()}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
