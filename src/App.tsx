@@ -16,6 +16,8 @@ import AdminVendorAvailability from "./pages/AdminVendorAvailability";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import RefundPolicy from "./pages/RefundPolicy";
+import About from "./pages/About";
+import FAQ from "./pages/FAQ";
 import InstallAppButton from "@/components/InstallAppButton";
 import FoodReminderNotifications from "@/components/FoodReminderNotifications";
 import BottomNav from "@/components/BottomNav";
@@ -56,6 +58,8 @@ const App = () => (
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/refund-policy" element={<RefundPolicy />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/faq" element={<FAQ />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <AppChrome />

@@ -14,17 +14,13 @@ const Footer = () => {
           <div>
             <h5 className="font-semibold text-background text-sm mb-3">Company</h5>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-primary transition-colors">About us</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Careers</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Blog</a></li>
+              <li><Link to="/about" className="hover:text-primary transition-colors">About us</Link></li>
             </ul>
           </div>
           <div>
             <h5 className="font-semibold text-background text-sm mb-3">Support</h5>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-primary transition-colors">Help center</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Contact us</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">FAQ</a></li>
+              <li><Link to="/faq" className="hover:text-primary transition-colors">FAQ</Link></li>
             </ul>
           </div>
           <div>
