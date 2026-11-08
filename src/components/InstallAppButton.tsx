@@ -11,7 +11,8 @@ const InstallAppButton = () => {
   const [installPromptEvent, setInstallPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [isStandalone, setIsStandalone] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
-  const [showIOSHelp, setShowIOSHelp] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const [canInstallUI, setCanInstallUI] = useState(false);
 
   useEffect(() => {
     const checkStandaloneMode = () => {
@@ -32,8 +33,15 @@ const InstallAppButton = () => {
       setInstallPromptEvent(event as BeforeInstallPromptEvent);
     };
 
+    const checkInstallUI = () => {
+      const hasManifest = !!document.querySelector('link[rel="manifest"]');
+      const hasSW = "serviceWorker" in navigator;
+      setCanInstallUI(hasManifest || hasSW);
+    };
+
     checkStandaloneMode();
     detectIOS();
+    checkInstallUI();
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", checkStandaloneMode);
 
@@ -58,38 +66,43 @@ const InstallAppButton = () => {
   }
 
   const canUseNativePrompt = !!installPromptEvent;
-  const showIOSInstallButton = isIOS && !canUseNativePrompt;
+  const showButton = canUseNativePrompt || isIOS || canInstallUI;
 
-  if (!canUseNativePrompt && !showIOSInstallButton) {
+  if (!showButton) {
     return null;
   }
 
+  const helpText = isIOS
+    ? 'iPhone/Safari doesn\'t allow automatic install. Tap Share, then "Add to Home Screen".'
+    : canUseNativePrompt
+      ? null
+      : 'If your browser supports installing apps, open the browser menu (⋮) and tap "Install app" or "Add to Home screen".';
+
+  const onInstallClick = () => {
+    if (canUseNativePrompt) void handleInstall();
+    else setShowHelp((prev) => !prev);
+  };
+
   return (
     <div className="fixed bottom-20 left-4 z-40 flex flex-col items-start gap-2">
-      {showIOSHelp && (
+      {showHelp && helpText && (
         <div className="w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-border bg-card p-3 shadow-xl relative">
           <button
             type="button"
-            onClick={() => setShowIOSHelp(false)}
+            onClick={() => setShowHelp(false)}
             className="absolute top-2 right-2 text-muted-foreground hover:text-foreground"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
-          <p className="text-sm font-semibold text-foreground pr-6">Install on iPhone</p>
-          <p className="mt-2 text-xs text-muted-foreground">iPhone/Safari doesn't allow automatic install. Tap Share, then "Add to Home Screen".</p>
+          <p className="text-sm font-semibold text-foreground pr-6">Install App</p>
+          <p className="mt-2 text-xs text-muted-foreground">{helpText}</p>
         </div>
       )}
 
-      {canUseNativePrompt ? (
-        <Button onClick={handleInstall} className="shadow-lg gap-1.5 rounded-full">
-          <Download className="w-4 h-4" /> Install App
-        </Button>
-      ) : (
-        <Button onClick={() => setShowIOSHelp((prev) => !prev)} className="shadow-lg gap-1.5 rounded-full">
-          <Download className="w-4 h-4" /> Install App
-        </Button>
-      )}
+      <Button onClick={onInstallClick} className="shadow-lg gap-1.5 rounded-full">
+        <Download className="w-4 h-4" /> Install App
+      </Button>
     </div>
   );
 };
