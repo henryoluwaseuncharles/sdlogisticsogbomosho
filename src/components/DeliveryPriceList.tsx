@@ -122,8 +122,8 @@ const DeliveryPriceList = () => {
     <section id="price-list" className="py-14 scroll-mt-24 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">Interstate Park Pickup Price List</h2>
-          <p className="mt-2 text-muted-foreground text-sm">Check delivery rates to different destinations. Search by location.</p>
+          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">Interstate Delivery Price List</h2>
+          <p className="mt-2 text-muted-foreground text-sm">Check interstate delivery rates to different destinations. Search by location.</p>
         </div>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
