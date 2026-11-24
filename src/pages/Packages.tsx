@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import PackageDelivery from "@/components/PackageDelivery";
 import HowItWorks from "@/components/HowItWorks";
+import DeliveryPriceList from "@/components/DeliveryPriceList";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 
@@ -11,6 +12,7 @@ const Packages = () => {
       <div className="pt-20">
         <PackageDelivery />
         <HowItWorks />
+        <DeliveryPriceList />
         <CTA />
         <Footer />
       </div>
