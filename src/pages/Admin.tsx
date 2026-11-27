@@ -33,6 +33,16 @@ const Admin = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         <div className="bg-card border border-border rounded-xl p-6 space-y-3">
+          <h2 className="font-heading text-xl font-bold text-foreground">Interstate Delivery Prices</h2>
+          <p className="text-sm text-muted-foreground">
+            Edit interstate delivery destinations, prices, and notes shown on the website.
+          </p>
+          <Link to="/admin/delivery-prices">
+            <Button>Edit Delivery Prices</Button>
+          </Link>
+        </div>
+
+        <div className="bg-card border border-border rounded-xl p-6 space-y-3">
           <h2 className="font-heading text-xl font-bold text-foreground">Edit Existing Vendor</h2>
           <p className="text-sm text-muted-foreground">
             Update vendor details, edit menu items, and change price lists.

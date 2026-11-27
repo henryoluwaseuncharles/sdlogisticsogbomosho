@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { RestaurantsProvider } from "@/contexts/RestaurantsContext";
+import { DeliveryRatesProvider } from "@/contexts/DeliveryRatesContext";
 import Index from "./pages/Index";
 import Packages from "./pages/Packages";
 import RestaurantDetail from "./pages/RestaurantDetail";
@@ -13,6 +14,7 @@ import Admin from "./pages/Admin";
 import AdminEditVendors from "./pages/AdminEditVendors";
 import AdminAddVendor from "./pages/AdminAddVendor";
 import AdminVendorAvailability from "./pages/AdminVendorAvailability";
+import AdminDeliveryPrices from "./pages/AdminDeliveryPrices";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import RefundPolicy from "./pages/RefundPolicy";
@@ -43,11 +45,12 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <RestaurantsProvider>
-        <CartProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <Routes>
+        <DeliveryRatesProvider>
+          <CartProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/packages" element={<Packages />} />
               <Route path="/restaurant/:id" element={<RestaurantDetail />} />
@@ -55,6 +58,7 @@ const App = () => (
               <Route path="/admin/vendors/edit" element={<AdminEditVendors />} />
               <Route path="/admin/vendors/new" element={<AdminAddVendor />} />
               <Route path="/admin/vendors/availability" element={<AdminVendorAvailability />} />
+              <Route path="/admin/delivery-prices" element={<AdminDeliveryPrices />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/refund-policy" element={<RefundPolicy />} />
@@ -65,6 +69,7 @@ const App = () => (
             <AppChrome />
           </BrowserRouter>
         </CartProvider>
+        </DeliveryRatesProvider>
       </RestaurantsProvider>
     </TooltipProvider>
   </QueryClientProvider>

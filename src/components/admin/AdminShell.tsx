@@ -146,6 +146,9 @@ const AdminShell = ({ title, children }: AdminShellProps) => {
             <Link to="/admin/vendors/availability">
               <Button variant="outline">Vendor Availability</Button>
             </Link>
+            <Link to="/admin/delivery-prices">
+              <Button variant="outline">Delivery Prices</Button>
+            </Link>
             <Button variant="outline" onClick={handleLogout}>
               Logout
             </Button>
