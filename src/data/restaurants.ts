@@ -793,4 +793,30 @@ export const restaurants: Restaurant[] = [
       { id: "kn-49", name: "Turkey", description: "Turkey protein add-on.", price: 5000, category: "Salads / Protein Additions" },
     ],
   },
+  {
+    id: "superbite-shawarma",
+    name: "Superbite Shawarma & Grills",
+    cuisine: "Shawarma & Grills",
+    rating: 4.7,
+    time: "15-25",
+    tag: "New",
+    img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1200&h=800&fit=crop",
+    description: "Welcome to Superbite Shawarma & Grills! Get ready to enjoy delicious meals with exceptional taste.",
+    menu: [
+      // Chicken Shawarma
+      { id: "sb-1", name: "Chicken Shawarma (Single Sausage)", description: "Chicken shawarma with single sausage.", price: 2500, category: "Chicken Shawarma", popular: true },
+      { id: "sb-2", name: "Chicken Shawarma (Double Sausage)", description: "Chicken shawarma with double sausage.", price: 3000, category: "Chicken Shawarma" },
+      { id: "sb-3", name: "Chicken Shawarma (With Extra Chicken)", description: "Chicken shawarma with extra chicken.", price: 5000, category: "Chicken Shawarma", popular: true },
+      { id: "sb-4", name: "Extra Sausage", description: "Add extra sausage.", price: 500, category: "Chicken Shawarma" },
+
+      // Beef Shawarma
+      { id: "sb-5", name: "Beef Shawarma (Single Sausage)", description: "Beef shawarma with single sausage.", price: 3000, category: "Beef Shawarma" },
+      { id: "sb-6", name: "Beef Shawarma (Double Sausage)", description: "Beef shawarma with double sausage.", price: 3500, category: "Beef Shawarma" },
+      { id: "sb-7", name: "Mixed Chicken & Beef Shawarma", description: "Mixed chicken and beef shawarma.", price: 6000, category: "Beef Shawarma", popular: true },
+
+      // Chicken & Chips
+      { id: "sb-8", name: "Chicken & Chips", description: "Chicken served with chips.", price: 3500, category: "Chicken & Chips", popular: true },
+      { id: "sb-9", name: "Only Chicken", description: "Chicken only.", price: 2500, category: "Chicken & Chips" },
+    ],
+  },
 ];
