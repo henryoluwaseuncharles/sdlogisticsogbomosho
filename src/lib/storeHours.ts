@@ -3,16 +3,17 @@ const LAGOS_TIMEZONE = "Africa/Lagos";
 type DayKey = "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
 
 const dayOrder: DayKey[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const SUNDAY_OPEN_VENDOR_IDS = new Set(["item7go"]);
 
 // Minutes from midnight in Lagos time.
-const storeSchedule: Record<DayKey, { open: number; close: number }> = {
-  sun: { open: 10 * 60, close: 20 * 60 }, // 10:00 AM - 8:00 PM
-  mon: { open: 8 * 60, close: 20 * 60 }, // 8:00 AM - 8:00 PM
-  tue: { open: 8 * 60, close: 20 * 60 },
-  wed: { open: 8 * 60, close: 20 * 60 },
-  thu: { open: 8 * 60, close: 20 * 60 },
-  fri: { open: 8 * 60, close: 20 * 60 },
-  sat: { open: 8 * 60, close: 20 * 60 },
+const storeSchedule: Record<DayKey, { open: number; close: number } | null> = {
+  sun: null, // Closed on Sundays (except Item7go)
+  mon: { open: 8 * 60 + 30, close: 19 * 60 + 45 }, // 8:30 AM - 7:45 PM
+  tue: { open: 8 * 60 + 30, close: 19 * 60 + 45 },
+  wed: { open: 8 * 60 + 30, close: 19 * 60 + 45 },
+  thu: { open: 8 * 60 + 30, close: 19 * 60 + 45 },
+  fri: { open: 8 * 60 + 30, close: 19 * 60 + 45 },
+  sat: { open: 8 * 60 + 30, close: 19 * 60 + 45 },
 };
 
 const dayName: Record<DayKey, string> = {
@@ -81,13 +82,33 @@ const getGreeting = (hour24: number) => {
   return "Good evening";
 };
 
+const isScheduleOpen = (day: DayKey, minutesNow: number) => {
+  const schedule = storeSchedule[day];
+  return !!schedule && minutesNow >= schedule.open && minutesNow < schedule.close;
+};
+
+const getNextOpenLabel = (day: DayKey, minutesNow: number) => {
+  const todaySchedule = storeSchedule[day];
+  if (todaySchedule && minutesNow < todaySchedule.open) {
+    return `Opens today at ${formatMinutes(todaySchedule.open)} WAT`;
+  }
+
+  const todayIndex = dayOrder.indexOf(day);
+  for (let offset = 1; offset <= 7; offset += 1) {
+    const nextDay = dayOrder[(todayIndex + offset) % 7];
+    const nextSchedule = storeSchedule[nextDay];
+    if (nextSchedule) return `Opens ${dayName[nextDay]} at ${formatMinutes(nextSchedule.open)} WAT`;
+  }
+  return "Closed";
+};
+
 export function getStoreStatus(): { isOpen: boolean; label: string; greeting: string } {
   const { day, minutesNow } = getLagosNowParts();
   const greeting = getGreeting(Math.floor(minutesNow / 60));
   const todaySchedule = storeSchedule[day];
-  const isOpen = minutesNow >= todaySchedule.open && minutesNow < todaySchedule.close;
+  const isOpen = isScheduleOpen(day, minutesNow);
 
-  if (isOpen) {
+  if (isOpen && todaySchedule) {
     return {
       isOpen: true,
       label: `Open now - Closes ${formatMinutes(todaySchedule.close)} WAT`,
@@ -95,27 +116,59 @@ export function getStoreStatus(): { isOpen: boolean; label: string; greeting: st
     };
   }
 
-  if (minutesNow < todaySchedule.open) {
+  // Sunday special case: store is generally closed, but Item7go is open during normal hours.
+  if (day === "sun") {
+    const sundayHours = { open: 8 * 60 + 30, close: 19 * 60 + 45 };
+    const item7goOpen = minutesNow >= sundayHours.open && minutesNow < sundayHours.close;
+    if (item7goOpen) {
+      return {
+        isOpen: true,
+        label: `Open now (Sundays: Item7go only) - Closes ${formatMinutes(sundayHours.close)} WAT`,
+        greeting,
+      };
+    }
+    if (minutesNow < sundayHours.open) {
+      return {
+        isOpen: false,
+        label: `Closed - Opens today at ${formatMinutes(sundayHours.open)} WAT (Item7go only on Sundays)`,
+        greeting,
+      };
+    }
     return {
       isOpen: false,
-      label: `Closed - Opens today at ${formatMinutes(todaySchedule.open)} WAT`,
+      label: `Closed - ${getNextOpenLabel(day, minutesNow)}`,
       greeting,
     };
   }
 
-  const todayIndex = dayOrder.indexOf(day);
+  return {
+    isOpen: false,
+    label: `Closed - ${getNextOpenLabel(day, minutesNow)}`,
+    greeting,
+  };
+}
 
-  for (let offset = 1; offset <= 7; offset += 1) {
-    const nextDay = dayOrder[(todayIndex + offset) % 7];
-    const nextSchedule = storeSchedule[nextDay];
-    if (!nextSchedule) continue;
+export function getVendorOpenStatus(restaurantId: string, manualIsOpen?: boolean): {
+  isOpen: boolean;
+  label: string;
+} {
+  const { day, minutesNow } = getLagosNowParts();
 
-    return {
-      isOpen: false,
-      label: `Closed - Opens ${dayName[nextDay]} at ${formatMinutes(nextSchedule.open)} WAT`,
-      greeting,
-    };
+  if (day === "sun") {
+    if (!SUNDAY_OPEN_VENDOR_IDS.has(restaurantId)) {
+      return { isOpen: false, label: "Closed on Sundays" };
+    }
+    const sundayHours = { open: 8 * 60 + 30, close: 19 * 60 + 45 };
+    const open = minutesNow >= sundayHours.open && minutesNow < sundayHours.close;
+    return open
+      ? { isOpen: true, label: `Open now - Closes ${formatMinutes(sundayHours.close)} WAT` }
+      : { isOpen: false, label: `Closed - ${minutesNow < sundayHours.open ? `Opens today at ${formatMinutes(sundayHours.open)} WAT` : getNextOpenLabel(day, minutesNow)}` };
   }
 
-  return { isOpen: false, label: "Closed", greeting };
+  const schedule = storeSchedule[day];
+  if (!schedule) return { isOpen: false, label: "Closed today" };
+  const open = minutesNow >= schedule.open && minutesNow < schedule.close;
+  if (!open) return { isOpen: false, label: `Closed - ${getNextOpenLabel(day, minutesNow)}` };
+  if (manualIsOpen === false) return { isOpen: false, label: "Currently unavailable" };
+  return { isOpen: true, label: `Open now - Closes ${formatMinutes(schedule.close)} WAT` };
 }

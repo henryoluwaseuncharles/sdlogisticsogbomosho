@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Star, Clock, Plus, Minus, Flame, Send, ShoppingCart } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
+import { getVendorOpenStatus } from "@/lib/storeHours";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import CartSidebar from "@/components/CartSidebar";
@@ -24,7 +25,8 @@ const RestaurantDetail = () => {
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerLocation, setCustomerLocation] = useState("");
   const [pending, setPending] = useState<Record<string, number>>({});
-  const isVendorClosed = restaurant?.isOpen === false;
+  const vendorStatus = restaurant ? getVendorOpenStatus(restaurant.id, restaurant.isOpen) : null;
+  const isVendorClosed = vendorStatus ? !vendorStatus.isOpen : false;
 
   const categories = useMemo(() => {
     if (!restaurant) return [];
@@ -80,7 +82,7 @@ const RestaurantDetail = () => {
         {isVendorClosed && (
           <div className="absolute inset-0 bg-foreground/50 flex items-center justify-center">
             <span className="rounded-full bg-destructive px-4 py-1.5 text-sm font-bold text-destructive-foreground">
-              Not Available
+              Closed
             </span>
           </div>
         )}
@@ -114,7 +116,7 @@ const RestaurantDetail = () => {
         <p className="text-sm text-muted-foreground max-w-2xl">{restaurant.description}</p>
         {isVendorClosed && (
           <p className="mt-2 text-sm font-semibold text-destructive">
-            This vendor is currently closed. Prices are unavailable until the vendor reopens.
+            {vendorStatus?.label || "This vendor is currently closed."}
           </p>
         )}
       </div>
@@ -125,9 +127,9 @@ const RestaurantDetail = () => {
         <div className="flex-1 min-w-0">
           {isVendorClosed ? (
             <div className="max-w-lg bg-card border border-border rounded-xl p-6">
-              <h2 className="font-heading text-xl font-bold text-foreground">Vendor Not Available</h2>
+              <h2 className="font-heading text-xl font-bold text-foreground">Vendor Closed</h2>
               <p className="text-sm text-muted-foreground mt-2">
-                This vendor is currently closed. Please check back later.
+                {vendorStatus?.label || "This vendor is currently closed."} Please check back later.
               </p>
             </div>
           ) : restaurant.isDescriptionOnly ? (

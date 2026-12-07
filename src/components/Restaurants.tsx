@@ -3,6 +3,7 @@ import { Star, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
+import { getVendorOpenStatus } from "@/lib/storeHours";
 
 const Restaurants = () => {
   const { restaurants } = useRestaurants();
@@ -36,10 +37,10 @@ const Restaurants = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
-                  {r.isOpen === false && (
+                  {!getVendorOpenStatus(r.id, r.isOpen).isOpen && (
                     <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
                       <span className="rounded-full bg-destructive px-3 py-1 text-xs font-bold text-destructive-foreground">
-                        Not Available
+                        Closed
                       </span>
                     </div>
                   )}
