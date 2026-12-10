@@ -9,18 +9,24 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { readImageFileAsDataUrl } from "@/lib/imageUpload";
+import { sortMenuCategories } from "@/lib/menuOrder";
 
 const COMMON_MENU_CATEGORIES = [
   "Rice & Grains",
+  "Chicken Plates",
+  "Beef Plates",
+  "Fish Plates",
+  "Shawarma",
   "Swallow",
   "Protein",
-  "Extras",
-  "Drinks",
   "Soups",
   "Snacks",
   "Bread",
   "Desserts",
+  "Extras",
+  "Sides",
   "Containers",
+  "Drinks",
   "General",
 ];
 
@@ -124,7 +130,7 @@ const AdminEditVendors = () => {
 
   const availableCategories = useMemo(() => {
     const vendorCategories = selectedRestaurant?.menu.map((item) => item.category) ?? [];
-    return [...new Set([...vendorCategories, ...COMMON_MENU_CATEGORIES])];
+    return sortMenuCategories([...vendorCategories, ...COMMON_MENU_CATEGORIES]);
   }, [selectedRestaurant]);
 
   useEffect(() => {

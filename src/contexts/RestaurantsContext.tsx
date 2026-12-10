@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
-import { doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { doc, getDocFromServer, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { Restaurant, restaurants as seedRestaurants } from "@/data/restaurants";
 import { db, isFirebaseConfigured } from "@/lib/firebase";
 
@@ -25,6 +25,12 @@ interface RestaurantsContextType {
 const RestaurantsContext = createContext<RestaurantsContextType | undefined>(undefined);
 
 const RESTAURANTS_DOC_PATH = ["appData", "restaurants"] as const;
+
+// Bump a vendor's menuVersion here when their seed menu changes in a release.
+// Stored data with an older version gets the new seed menu once, then admin edits are preserved.
+const SEED_MENU_VERSION_BY_RESTAURANT: Record<string, number> = {
+  item7go: 2,
+};
 
 const slugify = (value: string) =>
   value
@@ -70,17 +76,48 @@ const normalizeRestaurant = (restaurant: Restaurant): Restaurant => ({
   isOpen: restaurant.isOpen !== false,
 });
 
+const upgradeMenuIfNeeded = (restaurant: Restaurant): Restaurant => {
+  const seedVersion = SEED_MENU_VERSION_BY_RESTAURANT[restaurant.id];
+  if (!seedVersion || (restaurant.menuVersion ?? 0) >= seedVersion) return restaurant;
+
+  const seeded = seedRestaurants.find((item) => item.id === restaurant.id);
+  if (!seeded) return restaurant;
+
+  return { ...restaurant, menu: seeded.menu, menuVersion: seedVersion };
+};
+
 const alignRestaurantWithSeedRules = (restaurant: Restaurant): Restaurant => {
-  if (restaurant.id !== "iya-samad") {
-    return normalizeRestaurant(ensureRequiredMenuPatches(restaurant));
+  const upgraded = upgradeMenuIfNeeded(restaurant);
+
+  if (upgraded.id !== "iya-samad") {
+    return normalizeRestaurant(ensureRequiredMenuPatches(upgraded));
   }
 
   const seededIyaSamad = seedRestaurants.find((r) => r.id === "iya-samad");
-  if (!seededIyaSamad) return normalizeRestaurant(ensureRequiredMenuPatches(restaurant));
+  if (!seededIyaSamad) return normalizeRestaurant(ensureRequiredMenuPatches(upgraded));
 
   // Keep admin edits, but always align this vendor's image with current seed asset.
-  return normalizeRestaurant(ensureRequiredMenuPatches({ ...restaurant, img: seededIyaSamad.img }));
+  return normalizeRestaurant(ensureRequiredMenuPatches({ ...upgraded, img: seededIyaSamad.img }));
 };
+
+const buildAlignedRestaurants = (rawRestaurants: unknown[]) => {
+  const aligned = rawRestaurants
+    .map((restaurant) => {
+      if (!restaurant || typeof restaurant !== "object") return null;
+      return alignRestaurantWithSeedRules(restaurant as Restaurant);
+    })
+    .filter((restaurant): restaurant is Restaurant => !!restaurant && "id" in restaurant);
+
+  return mergeWithSeedVendors(aligned).merged;
+};
+
+const hasPendingMenuUpgrade = (rawRestaurants: unknown[]) =>
+  rawRestaurants.some((raw) => {
+    if (!raw || typeof raw !== "object") return false;
+    const restaurant = raw as Restaurant;
+    const seedVersion = SEED_MENU_VERSION_BY_RESTAURANT[restaurant.id];
+    return !!seedVersion && (restaurant.menuVersion ?? 0) < seedVersion;
+  });
 
 const mergeWithSeedVendors = (currentRestaurants: Restaurant[]) => {
   const base = currentRestaurants.map(alignRestaurantWithSeedRules);
@@ -139,15 +176,18 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
 
         const data = snapshot.data();
         const rawRestaurants = Array.isArray(data?.restaurants) ? data.restaurants : [];
-        const aligned = rawRestaurants
-          .map((restaurant) => {
-            if (!restaurant || typeof restaurant !== "object") return null;
-            return alignRestaurantWithSeedRules(restaurant as Restaurant);
-          })
-          .filter((restaurant): restaurant is Restaurant => !!restaurant && "id" in restaurant);
-
-        const merged = mergeWithSeedVendors(aligned).merged;
+        const merged = buildAlignedRestaurants(rawRestaurants);
         setRestaurants(merged);
+
+        if (hasPendingMenuUpgrade(rawRestaurants)) {
+          void setDoc(
+            restaurantsDocRef,
+            { restaurants: sanitizeRestaurantsForFirestore(merged), updatedAt: serverTimestamp() },
+            { merge: true }
+          ).catch((error) => {
+            console.error("Failed to save upgraded menus to Firestore.", error);
+          });
+        }
       },
       (error) => {
         console.error("Failed to load restaurants from Firestore.", error);
@@ -156,6 +196,42 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
     );
 
     return () => unsubscribe();
+  }, [restaurantsDocRef]);
+
+  // Keep installed and backgrounded devices in sync with the latest admin edits.
+  useEffect(() => {
+    if (!restaurantsDocRef) return;
+
+    let cancelled = false;
+
+    const refreshFromServer = async () => {
+      try {
+        const snapshot = await getDocFromServer(restaurantsDocRef);
+        if (cancelled || !snapshot.exists()) return;
+        const data = snapshot.data();
+        const rawRestaurants = Array.isArray(data?.restaurants) ? data.restaurants : [];
+        setRestaurants(buildAlignedRestaurants(rawRestaurants));
+      } catch {
+        // Keep the currently displayed data when the device is offline.
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") void refreshFromServer();
+    };
+
+    window.addEventListener("focus", refreshFromServer);
+    window.addEventListener("online", refreshFromServer);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    const interval = window.setInterval(() => void refreshFromServer(), 5 * 60 * 1000);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", refreshFromServer);
+      window.removeEventListener("online", refreshFromServer);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.clearInterval(interval);
+    };
   }, [restaurantsDocRef]);
 
   const saveRestaurants = (next: Restaurant[]) => {

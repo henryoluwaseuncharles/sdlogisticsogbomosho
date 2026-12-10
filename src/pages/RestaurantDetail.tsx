@@ -4,6 +4,7 @@ import { ArrowLeft, Star, Clock, Plus, Minus, Flame, Send, ShoppingCart } from "
 import { useCart } from "@/contexts/CartContext";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
 import { getVendorOpenStatus } from "@/lib/storeHours";
+import { sortMenuCategories } from "@/lib/menuOrder";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import CartSidebar from "@/components/CartSidebar";
@@ -30,7 +31,7 @@ const RestaurantDetail = () => {
 
   const categories = useMemo(() => {
     if (!restaurant) return [];
-    return [...new Set(restaurant.menu.map((m) => m.category))];
+    return sortMenuCategories(restaurant.menu.map((m) => m.category));
   }, [restaurant]);
 
 

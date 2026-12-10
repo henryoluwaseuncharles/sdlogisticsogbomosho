@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import AdminShell from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { useRestaurants } from "@/contexts/RestaurantsContext";
+import { isFirebaseConfigured } from "@/lib/firebase";
 import { toast } from "sonner";
 
 const Admin = () => {
@@ -10,6 +11,16 @@ const Admin = () => {
   return (
     <AdminShell title="Admin Dashboard">
       <div className="space-y-4">
+        {!isFirebaseConfigured && (
+          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            <p className="font-semibold">Live sync is off</p>
+            <p className="mt-1">
+              Admin edits are saved only in this browser. Add the VITE_FIREBASE_* environment
+              variables in Vercel to sync every edit to all customer devices automatically.
+            </p>
+          </div>
+        )}
+
         <div className="bg-card border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground">Vendor Sync</h2>

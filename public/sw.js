@@ -1,5 +1,5 @@
-const CACHE_NAME = "sd-logistics-v3";
-const APP_SHELL = ["/manifest.webmanifest", "/web-icon.png"];
+const CACHE_NAME = "sd-logistics-v4";
+const APP_SHELL = ["/manifest.webmanifest", "/web-icon.png", "/favicon.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -21,6 +21,21 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    void self.skipWaiting();
+  }
+});
+
+const putInCache = (request, response) => {
+  if (!response || response.status !== 200 || response.type !== "basic") {
+    return response;
+  }
+  const responseClone = response.clone();
+  void caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+  return response;
+};
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") {
     return;
@@ -31,6 +46,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Navigation: always try the network so the newest app shell is used.
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request).catch(async () => {
@@ -43,34 +59,37 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache static assets, but avoid caching HTML responses to reduce stale app shell issues.
-  const cacheableDestinations = ["script", "style", "image", "font"];
+  // Scripts and styles use network-first so deployed updates reach installed apps quickly.
+  const isCode = event.request.destination === "script" || event.request.destination === "style";
+  if (isCode) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => putInCache(event.request, response))
+        .catch(() => caches.match(event.request).then((cached) => cached || Response.error()))
+    );
+    return;
+  }
+
+  const cacheableDestinations = ["image", "font"];
   const shouldCacheResponse =
     cacheableDestinations.includes(event.request.destination) ||
-    event.request.url.endsWith(".webmanifest") ||
-    event.request.url.endsWith(".ico") ||
-    event.request.url.endsWith(".svg");
+    requestUrl.pathname.endsWith(".webmanifest") ||
+    requestUrl.pathname.endsWith(".ico") ||
+    requestUrl.pathname.endsWith(".svg") ||
+    requestUrl.pathname.endsWith(".png");
 
   if (!shouldCacheResponse) {
     event.respondWith(fetch(event.request));
     return;
   }
 
+  // Images, fonts, and icons: serve fast, then refresh the cache in the background.
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) {
-        return cached;
-      }
-      return fetch(event.request)
-        .then((response) => {
-          if (!response || response.status !== 200 || response.type !== "basic") {
-            return response;
-          }
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
-          return response;
-        })
-        .catch(() => Response.error());
+      const network = fetch(event.request)
+        .then((response) => putInCache(event.request, response))
+        .catch(() => cached || Response.error());
+      return cached || network;
     })
   );
 });

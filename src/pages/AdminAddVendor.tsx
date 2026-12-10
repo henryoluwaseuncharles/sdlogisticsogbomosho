@@ -8,18 +8,24 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { readImageFileAsDataUrl } from "@/lib/imageUpload";
+import { sortMenuCategories } from "@/lib/menuOrder";
 
 const COMMON_MENU_CATEGORIES = [
   "Rice & Grains",
+  "Chicken Plates",
+  "Beef Plates",
+  "Fish Plates",
+  "Shawarma",
   "Swallow",
   "Protein",
-  "Extras",
-  "Drinks",
   "Soups",
   "Snacks",
   "Bread",
   "Desserts",
+  "Extras",
+  "Sides",
   "Containers",
+  "Drinks",
   "General",
 ];
 
@@ -55,7 +61,7 @@ const AdminAddVendor = () => {
   const [newCategoryName, setNewCategoryName] = useState("");
 
   const availableCategories = useMemo(
-    () => [...new Set([...draftMenu.map((item) => item.category), ...localCategories, ...COMMON_MENU_CATEGORIES])],
+    () => sortMenuCategories([...draftMenu.map((item) => item.category), ...localCategories, ...COMMON_MENU_CATEGORIES]),
     [draftMenu, localCategories]
   );
 

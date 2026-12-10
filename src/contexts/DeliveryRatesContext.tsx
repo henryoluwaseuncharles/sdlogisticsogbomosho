@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { doc, getDocFromServer, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { db, isFirebaseConfigured } from "@/lib/firebase";
 import { seedDeliveryRates, type DeliveryRate } from "@/data/deliveryRates";
 
@@ -58,6 +58,42 @@ export const DeliveryRatesProvider = ({ children }: { children: ReactNode }) => 
     );
 
     return () => unsubscribe();
+  }, [ratesDocRef]);
+
+  // Keep installed and backgrounded devices in sync with the latest price edits.
+  useEffect(() => {
+    if (!ratesDocRef) return;
+
+    let cancelled = false;
+
+    const refreshFromServer = async () => {
+      try {
+        const snapshot = await getDocFromServer(ratesDocRef);
+        if (cancelled || !snapshot.exists()) return;
+        const data = snapshot.data();
+        const raw = Array.isArray(data?.rates) ? (data.rates as DeliveryRate[]) : [];
+        if (raw.length) setRates(raw);
+      } catch {
+        // Keep the current price list when the device is offline.
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") void refreshFromServer();
+    };
+
+    window.addEventListener("focus", refreshFromServer);
+    window.addEventListener("online", refreshFromServer);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    const interval = window.setInterval(() => void refreshFromServer(), 5 * 60 * 1000);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", refreshFromServer);
+      window.removeEventListener("online", refreshFromServer);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.clearInterval(interval);
+    };
   }, [ratesDocRef]);
 
   const saveRates = (next: DeliveryRate[]) => {
