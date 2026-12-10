@@ -29,7 +29,7 @@ const RESTAURANTS_DOC_PATH = ["appData", "restaurants"] as const;
 // Bump a vendor's menuVersion here when their seed menu changes in a release.
 // Stored data with an older version gets the new seed menu once, then admin edits are preserved.
 const SEED_MENU_VERSION_BY_RESTAURANT: Record<string, number> = {
-  item7go: 2,
+  item7go: 3,
 };
 
 const slugify = (value: string) =>

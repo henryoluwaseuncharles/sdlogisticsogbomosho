@@ -46,23 +46,24 @@ export const restaurants: Restaurant[] = [
     tag: "Popular",
     img: item7goImg,
     description: "Party rice, shawarma, and more — so good! Ogbomosho's go-to spot for delicious plates.",
-    menuVersion: 2,
+    menuVersion: 3,
     menu: [
-      // Chicken Plates
-      { id: "i7-chicken-mixed", name: "A Plate with Chicken (Mixed)", description: "A plate of mixed rice served with chicken.", price: 3500, category: "Chicken Plates", popular: true },
-      { id: "i7-chicken-jollof", name: "A Plate with Chicken (Jollof)", description: "A plate of jollof rice served with chicken.", price: 3500, category: "Chicken Plates", popular: true },
-      { id: "i7-chicken-fried", name: "A Plate with Chicken (Fried)", description: "A plate of fried rice served with chicken.", price: 3500, category: "Chicken Plates" },
-      // Beef Plates
-      { id: "i7-beef-mixed", name: "A Plate with Beef (Mixed)", description: "A plate of mixed rice served with beef.", price: 2300, category: "Beef Plates", popular: true },
-      { id: "i7-beef-jollof", name: "A Plate with Beef (Jollof)", description: "A plate of jollof rice served with beef.", price: 2300, category: "Beef Plates", popular: true },
-      { id: "i7-beef-fried", name: "A Plate with Beef (Fried)", description: "A plate of fried rice served with beef.", price: 2300, category: "Beef Plates" },
-      // Fish Plates
-      { id: "i7-fish-mixed", name: "A Plate with Fish (Mixed)", description: "A plate of mixed rice served with fish.", price: 3000, category: "Fish Plates" },
-      { id: "i7-fish-jollof", name: "A Plate with Fish (Jollof)", description: "A plate of jollof rice served with fish.", price: 3000, category: "Fish Plates" },
-      { id: "i7-fish-fried", name: "A Plate with Fish (Fried)", description: "A plate of fried rice served with fish.", price: 3500, category: "Fish Plates" },
-      { id: "i7-croaker-mixed", name: "A Plate with Croaker Fish (Mixed)", description: "A plate of mixed rice served with croaker fish.", price: 4500, category: "Fish Plates" },
-      { id: "i7-croaker-jollof", name: "A Plate with Croaker Fish (Jollof)", description: "A plate of jollof rice served with croaker fish.", price: 4500, category: "Fish Plates" },
-      { id: "i7-croaker-fried", name: "A Plate with Croaker Fish (Fried)", description: "A plate of fried rice served with croaker fish.", price: 4500, category: "Fish Plates" },
+      // Plate with Chicken
+      { id: "i7-chicken-mixed", name: "A Plate with Chicken (Mixed)", description: "A plate of mixed rice served with chicken.", price: 3500, category: "Plate with Chicken", popular: true },
+      { id: "i7-chicken-jollof", name: "A Plate with Chicken (Jollof)", description: "A plate of jollof rice served with chicken.", price: 3500, category: "Plate with Chicken", popular: true },
+      { id: "i7-chicken-fried", name: "A Plate with Chicken (Fried)", description: "A plate of fried rice served with chicken.", price: 3500, category: "Plate with Chicken" },
+      // Plate with Beef
+      { id: "i7-beef-mixed", name: "A Plate with Beef (Mixed)", description: "A plate of mixed rice served with beef.", price: 2300, category: "Plate with Beef", popular: true },
+      { id: "i7-beef-jollof", name: "A Plate with Beef (Jollof)", description: "A plate of jollof rice served with beef.", price: 2300, category: "Plate with Beef", popular: true },
+      { id: "i7-beef-fried", name: "A Plate with Beef (Fried)", description: "A plate of fried rice served with beef.", price: 2300, category: "Plate with Beef" },
+      // Plate with Fish
+      { id: "i7-fish-mixed", name: "A Plate with Fish (Mixed)", description: "A plate of mixed rice served with fish.", price: 3000, category: "Plate with Fish" },
+      { id: "i7-fish-jollof", name: "A Plate with Fish (Jollof)", description: "A plate of jollof rice served with fish.", price: 3000, category: "Plate with Fish" },
+      { id: "i7-fish-fried", name: "A Plate with Fish (Fried)", description: "A plate of fried rice served with fish.", price: 3500, category: "Plate with Fish" },
+      // Plate with Croaker
+      { id: "i7-croaker-mixed", name: "A Plate with Croaker Fish (Mixed)", description: "A plate of mixed rice served with croaker fish.", price: 4500, category: "Plate with Croaker" },
+      { id: "i7-croaker-jollof", name: "A Plate with Croaker Fish (Jollof)", description: "A plate of jollof rice served with croaker fish.", price: 4500, category: "Plate with Croaker" },
+      { id: "i7-croaker-fried", name: "A Plate with Croaker Fish (Fried)", description: "A plate of fried rice served with croaker fish.", price: 4500, category: "Plate with Croaker" },
       // Extras
       { id: "i7-5", name: "Extra Chicken", description: "Additional chicken portion", price: 1500, category: "Extras" },
       { id: "i7-6", name: "Extra Rice", description: "Additional rice portion", price: 700, category: "Extras" },

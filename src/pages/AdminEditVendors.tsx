@@ -13,9 +13,10 @@ import { sortMenuCategories } from "@/lib/menuOrder";
 
 const COMMON_MENU_CATEGORIES = [
   "Rice & Grains",
-  "Chicken Plates",
-  "Beef Plates",
-  "Fish Plates",
+  "Plate with Chicken",
+  "Plate with Beef",
+  "Plate with Fish",
+  "Plate with Croaker",
   "Shawarma",
   "Swallow",
   "Protein",
