@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
 import { doc, getDocFromServer, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { Restaurant, restaurants as seedRestaurants } from "@/data/restaurants";
-import { db, isFirebaseConfigured } from "@/lib/firebase";
+import { auth, db, isFirebaseConfigured } from "@/lib/firebase";
 
 type RestaurantInput = Omit<Restaurant, "id" | "menu"> & { id?: string; menu?: Restaurant["menu"] };
 type MenuItemInput = Omit<Restaurant["menu"][number], "id"> & { id?: string };
@@ -179,7 +179,9 @@ export const RestaurantsProvider = ({ children }: { children: ReactNode }) => {
         const merged = buildAlignedRestaurants(rawRestaurants);
         setRestaurants(merged);
 
-        if (hasPendingMenuUpgrade(rawRestaurants)) {
+        // Only signed-in admins may write. Visitors still see the upgraded menu in
+        // memory, and the admin's next save persists it for every device.
+        if (hasPendingMenuUpgrade(rawRestaurants) && auth?.currentUser) {
           void setDoc(
             restaurantsDocRef,
             { restaurants: sanitizeRestaurantsForFirestore(merged), updatedAt: serverTimestamp() },
